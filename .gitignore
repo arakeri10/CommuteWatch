@@ -1,6 +1,7 @@
-node_modules
+Lab**/node_modules
 .*
 !.github
 !.gitignore
 !.eslintignore
 !.eslintrc.json
+*/.idea

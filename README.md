@@ -17,7 +17,7 @@ This application is written on NodeJS and it uses Redis database.
 
 3. Install application
 
-Go to the root directory of the application (where `package.json` file located) and run:
+Go to the root directory of the application (where `Lab01/package.json` file located) and run:
 
 ```
 npm install 
