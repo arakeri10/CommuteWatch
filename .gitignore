@@ -1,7 +1,16 @@
-Lab**/node_modules
-.*
-!.github
-!.gitignore
-!.eslintignore
-!.eslintrc.json
-*/.idea
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+# Secrets
+.env
+# Tools
+.idea/
+.vscode/
+.vagrant/
+*.log
