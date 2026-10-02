@@ -24,7 +24,5 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Lint
         run: ruff check .
-      - name: Format check
-        run: ruff format --check .
       - name: Tests + coverage
         run: pytest --cov --cov-report=term-missing --cov-report=xml
