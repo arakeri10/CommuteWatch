@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.config import Config
 
 client = TestClient(app)
 
@@ -8,7 +9,7 @@ client = TestClient(app)
 def test_info():
     response = client.get("/info")
     assert response.status_code == 200
-    assert response.json() == {"name": "CommuteWatch", "version": "1.0.0"}
+    assert response.json() == Config.get_information()
 
 
 def test_health():
@@ -20,4 +21,4 @@ def test_health():
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == {"name": "CommuteWatch", "version": "1.0.0"}
+    assert response.json() == Config.get_information()
