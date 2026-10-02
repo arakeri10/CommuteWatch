@@ -1,0 +1,26 @@
+[project]
+name = "commutewatch"
+version = "1.0.0"
+description = "Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+addopts = "-ra --strict-config"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.md"]   # ruff >= 0.16 formats code blocks in Markdown; docs are not code
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]   # errors, pyflakes, import order, bugbear, modern syntax
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
