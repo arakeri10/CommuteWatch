@@ -2,11 +2,12 @@ from fastapi import FastAPI
 from app.config import Config
 
 app = FastAPI()
+config = Config()
 
 
 @app.get("/")
 def root():
-    return Config.get_information()
+    return config.get_information()
 
 
 @app.get("/health")
@@ -16,4 +17,4 @@ def health():
 
 @app.get("/info")
 def info():
-    return Config.get_information()
+    return config.get_information()
