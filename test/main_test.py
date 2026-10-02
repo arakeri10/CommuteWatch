@@ -10,10 +10,12 @@ def test_info():
     assert response.status_code == 200
     assert response.json() == {"name": "CommuteWatch", "version": "1.0.0"}
 
+
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "healthy"}
+
 
 def test_root():
     response = client.get("/")
