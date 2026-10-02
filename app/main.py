@@ -1,11 +1,12 @@
 from fastapi import FastAPI
+from app.config import Config
 
 app = FastAPI()
 
 
 @app.get("/")
 def root():
-    return {"name": "CommuteWatch", "version": "1.0.0"}
+    return Config.get_information()
 
 
 @app.get("/health")
@@ -15,4 +16,4 @@ def health():
 
 @app.get("/info")
 def info():
-    return {"name": "CommuteWatch", "version": "1.0.0"}
+    return Config.get_information()
