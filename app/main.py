@@ -16,3 +16,10 @@ def health():
     return {
         "status": "healthy"
     }
+
+@app.get("/info")
+def info():
+    return {
+        "name": "CommuteWatch",
+        "version": "1.0.0"
+    }
