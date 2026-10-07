@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
 from app.config import Config
+from app.main import app
 
 client = TestClient(app)
 config = Config()

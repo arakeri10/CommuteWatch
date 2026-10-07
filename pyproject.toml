@@ -24,3 +24,6 @@ branch = true
 
 [tool.coverage.report]
 show_missing = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]   # same import order on Windows and in CI

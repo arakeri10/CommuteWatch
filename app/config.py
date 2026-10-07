@@ -1,5 +1,6 @@
 import os
 
+
 class Config:
 
     _app_version: str = os.getenv("APP_VERSION", "1.0.0")

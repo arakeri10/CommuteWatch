@@ -1,4 +1,5 @@
 import pytest
+
 from app.delay import compute_delay
 
 # Rules tested here:
