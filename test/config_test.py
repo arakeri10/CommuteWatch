@@ -17,7 +17,7 @@ def test_missing_prim_api_key_raises(monkeypatch):
     config = Config()
 
     with pytest.raises(ValueError):
-        config.prim_api_key
+        _ = config.prim_api_key
 
 
 def test_empty_prim_api_key_raises(monkeypatch):
@@ -26,7 +26,7 @@ def test_empty_prim_api_key_raises(monkeypatch):
     config = Config()
 
     with pytest.raises(ValueError):
-        config.prim_api_key
+        _ = config.prim_api_key
 
 
 def test_prim_api_key_reads_current_environment_value(monkeypatch):

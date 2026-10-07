@@ -2,7 +2,6 @@ import os
 
 import httpx
 
-
 BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
 
 
