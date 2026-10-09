@@ -2,9 +2,56 @@ import os
 
 
 class Config:
-
     _app_version: str = os.getenv("APP_VERSION", "1.0.0")
     _app_name: str = "CommuteWatch"
+
+    _lign_number: dict[str, str] = {
+        # RER Lines
+        "A": "STIF:Line::C01742:",
+        "B": "STIF:Line::C01743:",
+        "C": "STIF:Line::C01727:",
+        "D": "STIF:Line::C01728:",
+        "E": "STIF:Line::C01729:",
+
+        # Transilien Lines
+        "H": "STIF:Line::C01737:",
+        "J": "STIF:Line::C01739:",
+        "K": "STIF:Line::C01738:",
+        "L": "STIF:Line::C01740:",
+        "N": "STIF:Line::C01736:",
+        "P": "STIF:Line::C01730:",
+        "R": "STIF:Line::C01731:",
+        "U": "STIF:Line::C01741:",
+
+        # Tram Lines
+
+        "T1": "STIF:Line::C01389:",
+        "T2": "STIF:Line::C01390:",
+        "T3a": "STIF:Line::C01391:",
+        "T3b": "STIF:Line::C01679:",
+        "T4": "STIF:Line::C01843:",
+        "T5": "STIF:Line::C01684:",
+
+        # Metro Lines
+        "1": "STIF:Line::C01371:",
+        "2": "STIF:Line::C01372:",
+        "3": "STIF:Line::C01373:",
+        "3bis": "STIF:Line::C01386:",
+        "4": "STIF:Line::C01374:",
+        "5": "STIF:Line::C01375:",
+        "6": "STIF:Line::C01376:",
+        "7": "STIF:Line::C01377:",
+        "7bis": "STIF:Line::C01387:",
+        "8": "STIF:Line::C01378:",
+        "9": "STIF:Line::C01379:",
+        "10": "STIF:Line::C01380:",
+        "11": "STIF:Line::C01381:",
+        "12": "STIF:Line::C01382:",
+        "13": "STIF:Line::C01383:",
+        "14": "STIF:Line::C01384:",
+    }
+
+    _lign_reference: dict[str, str] = {v: k for k, v in _lign_number.items()}
 
     @property
     def prim_api_key(self) -> str:
@@ -26,3 +73,6 @@ class Config:
             "name": self._get_name(),
             "version": self._get_version(),
         }
+
+    def get_ligne_reference(self, lign_number: str) -> str:
+        return self._lign_number[lign_number]
