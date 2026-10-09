@@ -5,9 +5,11 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import Config
+from app.prim_api import PRIMAPI
 
 app = FastAPI()
 config = Config()
+api = PRIMAPI()
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
@@ -24,3 +26,7 @@ def health():
 @app.get("/info")
 def info():
     return config.get_information()
+
+@app.get("/estimated-timetable")
+def estimated_timetable():
+    return api.get_estimated_timetable(config.get_ligne_reference("6"))
