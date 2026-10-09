@@ -1,14 +1,19 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from app.config import Config
 
 app = FastAPI()
 config = Config()
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
-@app.get("/")
-def root():
-    return config.get_information()
+@app.get("/", response_class=HTMLResponse)
+def root(request: Request):
+    return templates.TemplateResponse(request, "index.html", config.get_information())
 
 
 @app.get("/health")
