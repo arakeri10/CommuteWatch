@@ -22,4 +22,7 @@ def test_health():
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == config.get_information()
+    assert response.headers["content-type"].startswith("text/html")
+    info = config.get_information()
+    assert f"<title>{info['name']}</title>" in response.text
+    assert f"v{info['version']}" in response.text
