@@ -26,3 +26,9 @@ def test_root():
     info = config.get_information()
     assert f"<title>{info['name']}</title>" in response.text
     assert f"v{info['version']}" in response.text
+
+def test_estimated_timetable():
+    response = client.get("/estimated-timetable")
+    assert response.status_code == 200
+    data = response.json()
+    assert "EstimatedTimetable" in data
