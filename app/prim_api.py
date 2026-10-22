@@ -2,6 +2,7 @@ import os
 
 import httpx
 
+
 class PRIMAPI:
 
     _BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
