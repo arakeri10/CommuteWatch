@@ -31,7 +31,7 @@ def info():
 @app.get("/estimated-timetable", response_class=JSONResponse)
 def estimated_timetable(request: Request):
     request_data = request.query_params
-    if not request_data:
+    if not request_data or not request_data.get("line"):
         return JSONResponse(content="BAD REQUEST, 'line=' param is missing ", status_code=400)
 
     return api.get_estimated_timetable(config.get_line_reference(request_data["line"]))
