@@ -38,7 +38,7 @@ def test_prim_api_key_reads_current_environment_value(monkeypatch):
     assert config.prim_api_key == "second-key"
 
 def test_line_references_are_unique():
-    references = list(Config._lign_number.values())
+    references = list(Config._line_number.values())
 
     assert len(references) == len(set(references))
 
@@ -56,4 +56,4 @@ def test_line_references_are_unique():
     ],
 )
 def test_get_ligne_reference(line, reference):
-    assert Config().get_ligne_reference(line) == reference
+    assert Config().get_line_reference(line) == reference
