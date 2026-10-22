@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from starlette.responses import JSONResponse
 
 from app.config import Config
 from app.prim_api import PRIMAPI
@@ -27,6 +28,10 @@ def health():
 def info():
     return config.get_information()
 
-@app.get("/estimated-timetable")
-def estimated_timetable():
-    return api.get_estimated_timetable(config.get_ligne_reference("6"))
+@app.get("/estimated-timetable", response_class=JSONResponse)
+def estimated_timetable(request: Request):
+    request_data = request.query_params
+    if not request_data:
+        return JSONResponse(content="BAD REQUEST, 'line=' param is missing ", status_code=400)
+
+    return api.get_estimated_timetable(config.get_line_reference(request_data["line"]))

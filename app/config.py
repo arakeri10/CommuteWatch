@@ -5,7 +5,7 @@ class Config:
     _app_version: str = os.getenv("APP_VERSION", "1.0.0")
     _app_name: str = "CommuteWatch"
 
-    _lign_number: dict[str, str] = {
+    _line_number: dict[str, str] = {
         # RER Lines
         "A": "STIF:Line::C01742:",
         "B": "STIF:Line::C01743:",
@@ -51,7 +51,7 @@ class Config:
         "14": "STIF:Line::C01384:",
     }
 
-    _lign_reference: dict[str, str] = {v: k for k, v in _lign_number.items()}
+    _line_reference: dict[str, str] = {v: k for k, v in _line_number.items()}
 
     @property
     def prim_api_key(self) -> str:
@@ -74,5 +74,5 @@ class Config:
             "version": self._get_version(),
         }
 
-    def get_ligne_reference(self, lign_number: str) -> str:
-        return self._lign_number[lign_number]
+    def get_line_reference(self, line_number: str) -> str:
+        return self._line_number[line_number]
