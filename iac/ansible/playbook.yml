@@ -1,0 +1,90 @@
+- name: Provision CommuteWatch
+  hosts: all
+  become: true
+
+  vars:
+    app_dir: /opt/commutewatch
+    venv_dir: /opt/commutewatch-venv
+    app_port: 8000
+    db_name: commutewatch
+    db_user: commutewatch
+    db_password: commutewatch_dev
+
+  handlers:
+    - name: Restart commutewatch
+      ansible.builtin.systemd:
+        name: commutewatch
+        state: restarted
+        daemon_reload: true
+
+  tasks:
+    # 1. Language runtime
+    - name: Install Python runtime
+      ansible.builtin.apt:
+        name: [python3, python3-venv, python3-pip]
+        state: present
+        update_cache: true
+
+    # 2. Database
+    - name: Install PostgreSQL
+      ansible.builtin.apt:
+        name: [postgresql, python3-psycopg2, acl]
+        state: present
+
+    - name: Ensure PostgreSQL is running
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+        enabled: true
+
+    - name: Create database user
+      community.postgresql.postgresql_user:
+        name: "{{ db_user }}"
+        password: "{{ db_password }}"
+      become_user: postgres
+
+    - name: Create database
+      community.postgresql.postgresql_db:
+        name: "{{ db_name }}"
+        owner: "{{ db_user }}"
+      become_user: postgres
+
+    # 3. Application
+    - name: Install application dependencies in a virtualenv
+      ansible.builtin.pip:
+        requirements: "{{ app_dir }}/requirements.txt"
+        virtualenv: "{{ venv_dir }}"
+        virtualenv_command: python3 -m venv
+      notify: Restart commutewatch
+
+    - name: Install systemd unit
+      ansible.builtin.template:
+        src: commutewatch.service.j2
+        dest: /etc/systemd/system/commutewatch.service
+        mode: "0644"
+      notify: Restart commutewatch
+
+    - name: Start and enable CommuteWatch
+      ansible.builtin.systemd:
+        name: commutewatch
+        state: started
+        enabled: true
+        daemon_reload: true
+
+    - name: Apply pending restarts before the health check
+      ansible.builtin.meta: flush_handlers
+
+    # 4. Health check
+    - name: Wait for the application to answer on /health
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}/health"
+        return_content: true
+      register: health
+      until: health.status == 200
+      retries: 10
+      delay: 3
+
+    - name: Check the health payload
+      ansible.builtin.assert:
+        that: health.json.status == "healthy"
+        success_msg: "CommuteWatch is healthy"
