@@ -80,6 +80,23 @@ class Config:
 
         return value
 
+    @property
+    def database_url(self) -> str:
+        password = os.getenv("POSTGRES_PASSWORD")
+
+        if not password:
+            raise ValueError("POSTGRES_PASSWORD is not set")
+
+        if not password.isascii() or not password.isalnum():
+            raise ValueError("POSTGRES_PASSWORD must contain only letters and digits")
+
+        user = os.getenv("POSTGRES_USER", "commute")
+        host = os.getenv("POSTGRES_HOST", "localhost")
+        port = os.getenv("POSTGRES_PORT", "5432")
+        db = os.getenv("POSTGRES_DB", "commutewatch")
+
+        return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{db}"
+
     def _get_version(self):
         return self._app_version
 

@@ -62,6 +62,36 @@ def test_get_ligne_reference(line, reference):
     assert Config().get_line_reference(line) == reference
 
 
+def test_database_url_rejects_special_characters(monkeypatch):
+    monkeypatch.setenv("POSTGRES_PASSWORD", "p@ss")
+
+    config = Config()
+
+    with pytest.raises(ValueError):
+        _ = config.database_url
+
+
+def test_database_url_is_built_from_env(monkeypatch):
+    monkeypatch.setenv("POSTGRES_USER", "user")
+    monkeypatch.setenv("POSTGRES_PASSWORD", "secret")
+    monkeypatch.setenv("POSTGRES_HOST", "postgres")
+    monkeypatch.setenv("POSTGRES_PORT", "5433")
+    monkeypatch.setenv("POSTGRES_DB", "db")
+
+    config = Config()
+
+    assert config.database_url == "postgresql+psycopg://user:secret@postgres:5433/db"
+
+
+def test_missing_postgres_password_raises(monkeypatch):
+    monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
+
+    config = Config()
+
+    with pytest.raises(ValueError):
+        _ = config.database_url
+
+
 @pytest.mark.parametrize(
     ("line", "mode"),
     [("A", "rer"), ("E", "rer"), ("H", "transilien"), ("U", "transilien"),
