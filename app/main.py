@@ -1,17 +1,35 @@
+import logging
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
 from app.config import Config
+from app.db import Base, get_engine
 from app.disruptions import parse_disruptions
 from app.passes import parse_passes, summarize
 from app.prim_api import PRIMAPI, PRIMUnavailableError
+from app.repository import save_disruptions, save_passes
 
-app = FastAPI(title="CommuteWatch")
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Create the tables at startup (does nothing if they already exist)."""
+    try:
+        Base.metadata.create_all(get_engine())
+    except (SQLAlchemyError, ValueError) as error:
+        logger.warning("Database unavailable, history disabled: %s", error)
+    yield
+
+
+app = FastAPI(title="CommuteWatch", lifespan=lifespan)
+
 config = Config()
 api = PRIMAPI()
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
@@ -31,6 +49,13 @@ def _call_prim(fetch: Callable[[str], dict], line_ref: str) -> dict:
         raise HTTPException(status_code=503, detail=str(error)) from error
     except PRIMUnavailableError as error:
         raise HTTPException(status_code=502, detail="PRIM is unavailable") from error
+
+def _store(save: Callable[[str, list[dict]], int], line_id: str, items: list[dict]) -> None:
+    """History is a bonus: a database failure must not break the live answer."""
+    try:
+        save(line_id, items)
+    except (SQLAlchemyError, ValueError) as error:
+        logger.warning("Could not save history for line %s: %s", line_id, error)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -81,6 +106,7 @@ def get_passes(
     line = _line_or_404(line_id)
     result = parse_passes(_call_prim(api.get_estimated_timetable, line["reference"]), stop)
     passes = result["passes"]
+    _store(save_passes, line_id, passes)  
 
     return {
         "line": line_id,
@@ -94,4 +120,5 @@ def get_passes(
 def get_status(line_id: str):
     line = _line_or_404(line_id)
     result = parse_disruptions(_call_prim(api.get_general_message, line["reference"]))
+    _store(save_disruptions, line_id, result["disruptions"])
     return {"line": line_id, **result}

@@ -28,6 +28,12 @@ def fake_prim(monkeypatch, method: str, result=None, error=None, expected_ref=No
 
     monkeypatch.setattr(main.api, method, _fetch)
 
+@pytest.fixture(autouse=True)
+def no_database(monkeypatch):
+    """API tests must not need PostgreSQL; the repository has its own tests."""
+    monkeypatch.setattr(main, "save_passes", lambda line_id, items: len(items))
+    monkeypatch.setattr(main, "save_disruptions", lambda line_id, items: len(items))
+
 
 def test_info():
     response = client.get("/info")
@@ -172,3 +178,13 @@ def test_missing_api_key_returns_503(monkeypatch, path):
 def test_health_does_not_depend_on_prim(monkeypatch):
     monkeypatch.delenv("PRIM_API_KEY", raising=False)
     assert client.get("/health").status_code == 200
+
+def test_passes_still_work_when_database_is_down(monkeypatch):
+    fake_prim(monkeypatch, "get_estimated_timetable", load("estimated_timetable_rer_a.json"))
+
+    def broken_save(line_id, items):
+        raise ValueError("POSTGRES_PASSWORD is not set")
+
+    monkeypatch.setattr(main, "save_passes", broken_save)
+    response = client.get("/api/lines/A/passes")
+    assert response.status_code == 200
