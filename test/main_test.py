@@ -33,6 +33,8 @@ def no_database(monkeypatch):
     """API tests must not need PostgreSQL; the repository has its own tests."""
     monkeypatch.setattr(main, "save_passes", lambda line_id, items: len(items))
     monkeypatch.setattr(main, "save_disruptions", lambda line_id, items: len(items))
+    monkeypatch.setattr(main, "check_database", lambda: True)
+
 
 
 def test_info():
@@ -44,7 +46,13 @@ def test_info():
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "healthy"}
+    assert response.json() == {"status": "healthy", "database": "up"}
+
+def test_health_returns_503_when_database_is_down(monkeypatch):
+    monkeypatch.setattr(main, "check_database", lambda: False)
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json() == {"status": "unhealthy", "database": "down"}
 
 
 def test_root():
@@ -74,8 +82,6 @@ def test_estimated_timetable(monkeypatch):
     assert response.status_code == 200
     assert "EstimatedTimetable" in response.json()
 
-
-# /api/lines
 
 
 def test_list_lines():
@@ -188,3 +194,48 @@ def test_passes_still_work_when_database_is_down(monkeypatch):
     monkeypatch.setattr(main, "save_passes", broken_save)
     response = client.get("/api/lines/A/passes")
     assert response.status_code == 200
+
+FAKE_HISTORY = {
+    "summary": {
+        "passes": 10,
+        "averageDelayMinutes": 2.5,
+        "maxDelayMinutes": 9,
+        "onTimeRate": 80.0,
+        "delayed": 2,
+        "cancelled": 0,
+    },
+    "byHour": [],
+    "disruptions": 1,
+}
+
+
+def test_history(monkeypatch):
+    calls = []
+
+    def fake_history(line_id, days, stop):
+        calls.append((line_id, days, stop))
+        return FAKE_HISTORY
+
+    monkeypatch.setattr(main, "get_history", fake_history)
+    response = client.get("/api/lines/A/history?days=3")
+
+    assert response.status_code == 200
+    assert response.json() == {"line": "A", "days": 3, "stop": None, **FAKE_HISTORY}
+    assert calls == [("A", 3, None)]
+
+
+def test_history_unknown_line_returns_404():
+    assert client.get("/api/lines/Z/history").status_code == 404
+
+
+@pytest.mark.parametrize("days", [0, 91])
+def test_history_rejects_invalid_days(days):
+    assert client.get(f"/api/lines/A/history?days={days}").status_code == 422
+
+
+def test_history_returns_503_when_database_is_down(monkeypatch):
+    def broken_history(line_id, days, stop):
+        raise ValueError("POSTGRES_PASSWORD is not set")
+
+    monkeypatch.setattr(main, "get_history", broken_history)
+    assert client.get("/api/lines/A/history").status_code == 503
