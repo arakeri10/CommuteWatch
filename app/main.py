@@ -10,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
 from app.config import Config
-from app.db import Base, get_engine
+from app.db import Base, check_database, get_engine
 from app.disruptions import parse_disruptions
 from app.passes import parse_passes, summarize
 from app.prim_api import PRIMAPI, PRIMUnavailableError
@@ -65,7 +65,9 @@ def root(request: Request):
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    if check_database():
+        return {"status": "healthy", "database": "up"}
+    return JSONResponse(status_code=503, content={"status": "unhealthy", "database": "down"})
 
 
 @app.get("/info")
