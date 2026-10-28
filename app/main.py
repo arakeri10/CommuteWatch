@@ -14,7 +14,7 @@ from app.db import Base, get_engine
 from app.disruptions import parse_disruptions
 from app.passes import parse_passes, summarize
 from app.prim_api import PRIMAPI, PRIMUnavailableError
-from app.repository import save_disruptions, save_passes
+from app.repository import get_history, save_disruptions, save_passes
 
 logger = logging.getLogger(__name__)
 
@@ -122,3 +122,18 @@ def get_status(line_id: str):
     result = parse_disruptions(_call_prim(api.get_general_message, line["reference"]))
     _store(save_disruptions, line_id, result["disruptions"])
     return {"line": line_id, **result}
+
+@app.get("/api/lines/{line_id}/history")
+def get_line_history(
+    line_id: str,
+    days: int = Query(default=7, ge=1, le=90),
+    stop: str | None = None,
+):
+    _line_or_404(line_id)
+    try:
+        history = get_history(line_id, days, stop)
+    except (SQLAlchemyError, ValueError) as error:
+        logger.warning("Could not read history for line %s: %s", line_id, error)
+        raise HTTPException(status_code=503, detail="History is unavailable") from error
+
+    return {"line": line_id, "days": days, "stop": stop, **history}
