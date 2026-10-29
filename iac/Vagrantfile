@@ -1,3 +1,15 @@
+# PRIM key for the app in the VM: the PRIM_API_KEY environment variable, otherwise the
+# repository's .env file. It is passed to Ansible, never written in the repository.
+def prim_api_key
+  return ENV["PRIM_API_KEY"] unless ENV["PRIM_API_KEY"].to_s.empty?
+
+  env_file = File.join(__dir__, "..", ".env")
+  return "" unless File.exist?(env_file)
+
+  line = File.readlines(env_file).find { |l| l.start_with?("PRIM_API_KEY=") }
+  line ? line.split("=", 2)[1].strip : ""
+end
+
 Vagrant.configure("2") do |config|
   config.vm.box = "bento/ubuntu-24.04"
   config.vm.hostname = "commutewatch"
@@ -15,5 +27,6 @@ Vagrant.configure("2") do |config|
 
   config.vm.provision "ansible_local" do |ansible|
     ansible.playbook = "ansible/playbook.yml"
+    ansible.extra_vars = { prim_api_key: prim_api_key }
   end
 end
