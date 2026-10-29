@@ -122,7 +122,9 @@ def get_history(line_id: str, days: int, stop: str | None = None) -> dict:
     filters = [
         PassObservation.line_id == line_id,
         PassObservation.scheduled_time >= since,
-        PassObservation.scheduled_time < now,  # only passes that are over
+        # Only passes that are over. A late train stays in the PRIM feed until it has left,
+        # so filtering on the scheduled time would count late trains and miss on-time ones.
+        func.coalesce(PassObservation.expected_time, PassObservation.scheduled_time) < now,
     ]
     if stop:
         filters.append(PassObservation.stop == stop)

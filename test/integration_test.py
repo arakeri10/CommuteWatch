@@ -87,6 +87,19 @@ def test_history_computes_reliability():
     assert summary["maxDelayMinutes"] == 4
     assert summary["cancelled"] == 1
 
+def test_late_train_not_yet_departed_is_not_counted():
+    save_passes(
+        "A",
+        [
+            a_pass(30, 0, "on_time", "J1"),
+            a_pass(5, 10, "delayed", "J2"),  # scheduled 5 min ago, leaves in 5 min
+        ],
+    )
+    summary = get_history("A", days=1)["summary"]
+
+    assert summary["passes"] == 1
+    assert summary["onTimeRate"] == 100.0
+
 
 def test_history_of_another_line_is_empty():
     save_passes("A", [a_pass(30, 3, "delayed")])
