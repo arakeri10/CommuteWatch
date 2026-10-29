@@ -1,5 +1,6 @@
 """Turn a PRIM Estimated Timetable (SIRI) response into a flat list of passes."""
 
+from collections.abc import Collection
 from datetime import datetime
 
 from app.delay import compute_delay
@@ -55,11 +56,11 @@ def _sort_key(item: dict) -> datetime:
     return datetime.fromisoformat(item["expectedTime"] or item["scheduledTime"])
 
 
-def parse_passes(siri: dict, stop: str | None = None) -> dict:
+def parse_passes(siri: dict, stops: Collection[str] | None = None) -> dict:
     """Upcoming passes, soonest first.
 
     Passes before the response time (already gone) and passes without any
-    time are dropped. `stop` keeps only one stop (a StopPointRef).
+    time are dropped. `stops` keeps only these StopPointRefs (the quays of one station).
     """
     delivery = siri["Siri"]["ServiceDelivery"]
     now = datetime.fromisoformat(delivery["ResponseTimestamp"])
@@ -71,7 +72,7 @@ def parse_passes(siri: dict, stop: str | None = None) -> dict:
                 calls = journey.get("EstimatedCalls", {}).get("EstimatedCall", [])
                 for call in calls:
                     item = _to_pass(journey, call)
-                    if stop and item["stop"] != stop:
+                    if stops and item["stop"] not in stops:
                         continue
                     if not (item["expectedTime"] or item["scheduledTime"]):
                         continue
