@@ -25,12 +25,14 @@ def clean_tables():
         session.commit()
 
 
-def a_pass(minutes_ago: int, delay: int, status: str = "on_time", journey: str = "J1") -> dict:
+def a_pass(
+    minutes_ago: int, delay: int, status: str = "on_time", journey: str = "J1", stop: str = "S1"
+) -> dict:
     """A pass shaped like parse_passes() output."""
     scheduled = datetime.now(UTC) - timedelta(minutes=minutes_ago)
     return {
         "journey": journey,
-        "stop": "S1",
+        "stop": stop,
         "destination": "Boissy",
         "scheduledTime": scheduled.isoformat(),
         "expectedTime": (scheduled + timedelta(minutes=delay)).isoformat(),
@@ -87,6 +89,7 @@ def test_history_computes_reliability():
     assert summary["maxDelayMinutes"] == 4
     assert summary["cancelled"] == 1
 
+
 def test_late_train_not_yet_departed_is_not_counted():
     save_passes(
         "A",
@@ -99,6 +102,21 @@ def test_late_train_not_yet_departed_is_not_counted():
 
     assert summary["passes"] == 1
     assert summary["onTimeRate"] == 100.0
+
+
+def test_history_of_one_station_keeps_all_its_quays():
+    save_passes(
+        "1",
+        [
+            a_pass(30, 0, "on_time", "J1", stop="Q1"),  # one direction
+            a_pass(30, 6, "delayed", "J2", stop="Q2"),  # the other direction
+            a_pass(30, 9, "delayed", "J3", stop="elsewhere"),
+        ],
+    )
+    summary = get_history("1", days=1, stops=["Q1", "Q2"])["summary"]
+
+    assert summary["passes"] == 2
+    assert summary["maxDelayMinutes"] == 6
 
 
 def test_history_of_another_line_is_empty():

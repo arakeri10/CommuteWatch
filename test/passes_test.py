@@ -143,9 +143,23 @@ def test_filter_by_stop():
                 call("2026-10-07T08:20:00.000Z", "2026-10-07T08:20:00.000Z", stop="B"),
             ]
         ),
-        stop="B",
+        stops={"B"},
     )
     assert [p["stop"] for p in result["passes"]] == ["B"]
+
+
+def test_filter_keeps_every_quay_of_a_station():
+    result = parse_passes(
+        siri(
+            [
+                call("2026-10-07T08:10:00.000Z", "2026-10-07T08:10:00.000Z", stop="Q1"),
+                call("2026-10-07T08:20:00.000Z", "2026-10-07T08:20:00.000Z", stop="Q2"),
+                call("2026-10-07T08:30:00.000Z", "2026-10-07T08:30:00.000Z", stop="other"),
+            ]
+        ),
+        stops=["Q1", "Q2"],
+    )
+    assert [p["stop"] for p in result["passes"]] == ["Q1", "Q2"]
 
 
 def test_empty_response():

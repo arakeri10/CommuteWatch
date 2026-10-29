@@ -9,6 +9,8 @@
     db_name: commutewatch
     db_user: commutewatch
     db_password: commutewatchdev
+    env_file: /etc/commutewatch.env
+    prim_api_key: ""   # given by the Vagrantfile
 
   handlers:
     - name: Restart commutewatch
@@ -57,6 +59,16 @@
         virtualenv_command: python3 -m venv
       notify: Restart commutewatch
 
+    - name: Write the application environment (secrets, root only)
+      ansible.builtin.template:
+        src: commutewatch.env.j2
+        dest: "{{ env_file }}"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true   # do not print the PRIM key
+      notify: Restart commutewatch
+
     - name: Install systemd unit
       ansible.builtin.template:
         src: commutewatch.service.j2
@@ -91,3 +103,16 @@
           - health.json.status == "healthy"
           - health.json.database == "up"
         success_msg: "CommuteWatch and its database are healthy"
+
+    - name: Warn when no PRIM key was given
+      ansible.builtin.debug:
+        msg: >-
+          PRIM_API_KEY is not set: /passes and /status will answer 503.
+          Put it in the .env file at the root of the repository, then run `vagrant provision`.
+      when: prim_api_key | length == 0
+
+    - name: Check that the application reaches PRIM
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}/api/lines/A/status"
+        status_code: 200
+      when: prim_api_key | length > 0

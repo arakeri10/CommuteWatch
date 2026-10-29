@@ -5,11 +5,8 @@ After=network.target postgresql.service
 [Service]
 User=vagrant
 WorkingDirectory={{ app_dir }}
-Environment=POSTGRES_USER={{ db_user }}
-Environment=POSTGRES_PASSWORD={{ db_password }}
-Environment=POSTGRES_DB={{ db_name }}
-Environment=POSTGRES_HOST=localhost
-Environment=POSTGRES_PORT=5432
+# Read by systemd as root before switching user, so the file can stay root-only
+EnvironmentFile={{ env_file }}
 ExecStart={{ venv_dir }}/bin/uvicorn app.main:app --host 0.0.0.0 --port {{ app_port }}
 Restart=on-failure
 RestartSec=3

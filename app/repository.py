@@ -114,8 +114,11 @@ def _format(row) -> dict:
     }
 
 
-def get_history(line_id: str, days: int, stop: str | None = None) -> dict:
-    """Reliability of a line over the last `days` days, from stored passes."""
+def get_history(line_id: str, days: int, stops: list[str] | None = None) -> dict:
+    """Reliability of a line over the last `days` days, from stored passes.
+
+    `stops` keeps only these StopPointRefs (the quays of one station).
+    """
     now = datetime.now(UTC)
     since = now - timedelta(days=days)
 
@@ -126,8 +129,8 @@ def get_history(line_id: str, days: int, stop: str | None = None) -> dict:
         # so filtering on the scheduled time would count late trains and miss on-time ones.
         func.coalesce(PassObservation.expected_time, PassObservation.scheduled_time) < now,
     ]
-    if stop:
-        filters.append(PassObservation.stop == stop)
+    if stops:
+        filters.append(PassObservation.stop.in_(stops))
 
     hour = func.extract("hour", func.timezone(PARIS, PassObservation.scheduled_time))
 

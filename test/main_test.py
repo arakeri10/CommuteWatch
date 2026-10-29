@@ -127,6 +127,45 @@ def test_passes(monkeypatch):
     assert len(body["passes"]) == 50  # default limit
     assert body["summary"]["total"] > 50  # the summary covers every pass, not only the page
     assert {"scheduledTime", "expectedTime", "delayMinutes", "status"} <= body["passes"][0].keys()
+    assert body["stop"] is None
+
+
+def test_passes_have_stop_names(monkeypatch):
+    fake_prim(monkeypatch, "get_estimated_timetable", load("estimated_timetable_rer_a.json"))
+
+    passes = client.get("/api/lines/A/passes?limit=500").json()["passes"]
+    stops = {p["stop"] for p in passes}
+    assert "Maisons-Laffitte" in stops
+    assert not any(stop.startswith("STIF:") for stop in stops)  # every stop of the fixture is known
+    assert not {"stopId", "stopName"} & passes[0].keys()
+
+
+@pytest.mark.parametrize("stop", ["Maisons-Laffitte", "maisons laffitte", "473109"])
+def test_passes_filtered_by_stop_name_or_id(monkeypatch, stop):
+    fake_prim(monkeypatch, "get_estimated_timetable", load("estimated_timetable_rer_a.json"))
+
+    body = client.get(f"/api/lines/A/passes?stop={stop}").json()
+    assert body["stop"] == "Maisons-Laffitte"
+    assert body["passes"]
+    assert all(p["stop"] == "Maisons-Laffitte" for p in body["passes"])
+    assert body["summary"]["total"] == len(body["passes"])
+
+
+def test_passes_unknown_stop_returns_404(monkeypatch):
+    fake_prim(monkeypatch, "get_estimated_timetable", load("estimated_timetable_rer_a.json"))
+    response = client.get("/api/lines/A/passes?stop=Gentilly")  # RER B, not RER A
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Unknown stop 'Gentilly' on line A"}
+
+
+def test_stops():
+    response = client.get("/api/lines/B/stops")
+    assert response.status_code == 200
+    assert {"id": "45877", "name": "Gentilly"} in response.json()
+
+
+def test_stops_unknown_line_returns_404():
+    assert client.get("/api/lines/Z/stops").status_code == 404
 
 
 def test_passes_limit_and_stop(monkeypatch):
@@ -134,7 +173,7 @@ def test_passes_limit_and_stop(monkeypatch):
 
     body = client.get("/api/lines/A/passes?stop=STIF:StopArea:SP:473109:&limit=3").json()
     assert len(body["passes"]) == 3
-    assert all(p["stop"] == "STIF:StopArea:SP:473109:" for p in body["passes"])
+    assert all(p["stop"] == "Maisons-Laffitte" for p in body["passes"])
 
 
 @pytest.mark.parametrize("limit", [0, 501, "abc"])
@@ -222,6 +261,24 @@ def test_history(monkeypatch):
     assert response.status_code == 200
     assert response.json() == {"line": "A", "days": 3, "stop": None, **FAKE_HISTORY}
     assert calls == [("A", 3, None)]
+
+
+def test_history_filtered_by_stop(monkeypatch):
+    calls = []
+
+    def fake_history(line_id, days, stops):
+        calls.append(stops)
+        return FAKE_HISTORY
+
+    monkeypatch.setattr(main, "get_history", fake_history)
+    body = client.get("/api/lines/B/history?stop=gentilly").json()
+
+    assert body["stop"] == "Gentilly"
+    assert "STIF:StopArea:SP:45877:" in calls[0]
+
+
+def test_history_unknown_stop_returns_404():
+    assert client.get("/api/lines/A/history?stop=Gentilly").status_code == 404
 
 
 def test_history_unknown_line_returns_404():
