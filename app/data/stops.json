@@ -1,0 +1,8681 @@
+{
+ "A": [
+  {
+   "id": "47915",
+   "name": "Achères Grand Cormier",
+   "quays": []
+  },
+  {
+   "id": "46647",
+   "name": "Achères Ville",
+   "quays": []
+  },
+  {
+   "id": "45873",
+   "name": "Auber",
+   "quays": []
+  },
+  {
+   "id": "43094",
+   "name": "Boissy-Saint-Léger",
+   "quays": []
+  },
+  {
+   "id": "43101",
+   "name": "Bry-sur-Marne",
+   "quays": []
+  },
+  {
+   "id": "58874",
+   "name": "Bussy-Saint-Georges",
+   "quays": []
+  },
+  {
+   "id": "44559",
+   "name": "Cergy Préfecture",
+   "quays": []
+  },
+  {
+   "id": "47897",
+   "name": "Cergy Saint-Christophe",
+   "quays": []
+  },
+  {
+   "id": "43104",
+   "name": "Cergy le Haut",
+   "quays": []
+  },
+  {
+   "id": "58270",
+   "name": "Champigny",
+   "quays": []
+  },
+  {
+   "id": "58759",
+   "name": "Charles de Gaulle - Étoile",
+   "quays": []
+  },
+  {
+   "id": "53783",
+   "name": "Chatou - Croissy",
+   "quays": []
+  },
+  {
+   "id": "45102",
+   "name": "Châtelet - Les Halles",
+   "quays": []
+  },
+  {
+   "id": "43114",
+   "name": "Conflans Fin d'Oise",
+   "quays": []
+  },
+  {
+   "id": "47238",
+   "name": "Fontenay-sous-Bois",
+   "quays": []
+  },
+  {
+   "id": "470195",
+   "name": "Gare de Lyon",
+   "quays": []
+  },
+  {
+   "id": "43082",
+   "name": "Houilles - Carrières-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "43135",
+   "name": "Joinville-le-Pont",
+   "quays": []
+  },
+  {
+   "id": "470549",
+   "name": "La Défense",
+   "quays": []
+  },
+  {
+   "id": "43146",
+   "name": "La Varenne - Chennevières",
+   "quays": []
+  },
+  {
+   "id": "43234",
+   "name": "Le Parc de Saint-Maur",
+   "quays": []
+  },
+  {
+   "id": "53784",
+   "name": "Le Vésinet - Centre",
+   "quays": []
+  },
+  {
+   "id": "43237",
+   "name": "Le Vésinet - Le Pecq",
+   "quays": []
+  },
+  {
+   "id": "43152",
+   "name": "Lognes",
+   "quays": []
+  },
+  {
+   "id": "473109",
+   "name": "Maisons-Laffitte",
+   "quays": []
+  },
+  {
+   "id": "43239",
+   "name": "Marne-la-Vallée - Chessy",
+   "quays": []
+  },
+  {
+   "id": "43169",
+   "name": "Nanterre - Préfecture",
+   "quays": []
+  },
+  {
+   "id": "43171",
+   "name": "Nanterre - Ville",
+   "quays": []
+  },
+  {
+   "id": "43170",
+   "name": "Nanterre Université",
+   "quays": []
+  },
+  {
+   "id": "473875",
+   "name": "Nation",
+   "quays": []
+  },
+  {
+   "id": "43172",
+   "name": "Neuilly-Plaisance",
+   "quays": []
+  },
+  {
+   "id": "47879",
+   "name": "Neuville - Université",
+   "quays": []
+  },
+  {
+   "id": "47886",
+   "name": "Nogent-sur-Marne",
+   "quays": []
+  },
+  {
+   "id": "44199",
+   "name": "Noisiel",
+   "quays": []
+  },
+  {
+   "id": "58937",
+   "name": "Noisy - Champs",
+   "quays": []
+  },
+  {
+   "id": "474082",
+   "name": "Noisy-le-Grand - Mont d'Est",
+   "quays": []
+  },
+  {
+   "id": "47874",
+   "name": "Poissy",
+   "quays": []
+  },
+  {
+   "id": "58875",
+   "name": "Rueil-Malmaison",
+   "quays": []
+  },
+  {
+   "id": "43198",
+   "name": "Saint-Germain-en-Laye",
+   "quays": []
+  },
+  {
+   "id": "44801",
+   "name": "Saint-Maur - Créteil",
+   "quays": []
+  },
+  {
+   "id": "43191",
+   "name": "Sartrouville",
+   "quays": []
+  },
+  {
+   "id": "58792",
+   "name": "Sucy - Bonneuil",
+   "quays": []
+  },
+  {
+   "id": "43207",
+   "name": "Torcy",
+   "quays": []
+  },
+  {
+   "id": "43213",
+   "name": "Val d'Europe",
+   "quays": []
+  },
+  {
+   "id": "47900",
+   "name": "Val de Fontenay",
+   "quays": []
+  },
+  {
+   "id": "43224",
+   "name": "Vincennes",
+   "quays": []
+  }
+ ],
+ "B": [
+  {
+   "id": "43066",
+   "name": "Antony",
+   "quays": []
+  },
+  {
+   "id": "43067",
+   "name": "Arcueil - Cachan",
+   "quays": []
+  },
+  {
+   "id": "43071",
+   "name": "Aulnay-sous-Bois",
+   "quays": []
+  },
+  {
+   "id": "462398",
+   "name": "Aéroport CDG 1 (Terminal 3) - RER",
+   "quays": []
+  },
+  {
+   "id": "473364",
+   "name": "Aéroport Charles de Gaulle 2 (Terminal 2)",
+   "quays": []
+  },
+  {
+   "id": "44493",
+   "name": "Bagneux",
+   "quays": []
+  },
+  {
+   "id": "43097",
+   "name": "Bourg-la-Reine",
+   "quays": []
+  },
+  {
+   "id": "43103",
+   "name": "Bures-sur-Yvette",
+   "quays": []
+  },
+  {
+   "id": "45102",
+   "name": "Châtelet - Les Halles",
+   "quays": []
+  },
+  {
+   "id": "473843",
+   "name": "Cité Universitaire",
+   "quays": []
+  },
+  {
+   "id": "47052",
+   "name": "Courcelle-sur-Yvette",
+   "quays": []
+  },
+  {
+   "id": "473890",
+   "name": "Denfert-Rochereau",
+   "quays": []
+  },
+  {
+   "id": "43122",
+   "name": "Drancy",
+   "quays": []
+  },
+  {
+   "id": "43124",
+   "name": "Fontaine Michalon",
+   "quays": []
+  },
+  {
+   "id": "43125",
+   "name": "Fontenay-aux-Roses",
+   "quays": []
+  },
+  {
+   "id": "462394",
+   "name": "Gare du Nord",
+   "quays": []
+  },
+  {
+   "id": "45877",
+   "name": "Gentilly",
+   "quays": []
+  },
+  {
+   "id": "47888",
+   "name": "Gif-sur-Yvette",
+   "quays": []
+  },
+  {
+   "id": "43140",
+   "name": "La Courneuve - Aubervilliers",
+   "quays": []
+  },
+  {
+   "id": "46007",
+   "name": "La Croix de Berny",
+   "quays": []
+  },
+  {
+   "id": "47046",
+   "name": "La Hacquinière",
+   "quays": []
+  },
+  {
+   "id": "43145",
+   "name": "La Plaine Stade de France",
+   "quays": []
+  },
+  {
+   "id": "43607",
+   "name": "Laplace",
+   "quays": []
+  },
+  {
+   "id": "46163",
+   "name": "Le Blanc-Mesnil",
+   "quays": []
+  },
+  {
+   "id": "43231",
+   "name": "Le Bourget",
+   "quays": []
+  },
+  {
+   "id": "43232",
+   "name": "Le Guichet",
+   "quays": []
+  },
+  {
+   "id": "43228",
+   "name": "Les Baconnets",
+   "quays": []
+  },
+  {
+   "id": "474069",
+   "name": "Lozère",
+   "quays": []
+  },
+  {
+   "id": "43833",
+   "name": "Luxembourg",
+   "quays": []
+  },
+  {
+   "id": "58774",
+   "name": "Massy - Palaiseau",
+   "quays": []
+  },
+  {
+   "id": "47940",
+   "name": "Massy - Verrières",
+   "quays": []
+  },
+  {
+   "id": "43164",
+   "name": "Mitry - Claye",
+   "quays": []
+  },
+  {
+   "id": "43086",
+   "name": "Orsay - Ville",
+   "quays": []
+  },
+  {
+   "id": "47009",
+   "name": "Palaiseau",
+   "quays": []
+  },
+  {
+   "id": "43175",
+   "name": "Palaiseau - Villebon",
+   "quays": []
+  },
+  {
+   "id": "43177",
+   "name": "Parc de Sceaux",
+   "quays": []
+  },
+  {
+   "id": "47878",
+   "name": "Parc des Expositions",
+   "quays": []
+  },
+  {
+   "id": "44500",
+   "name": "Port Royal",
+   "quays": []
+  },
+  {
+   "id": "43186",
+   "name": "Robinson",
+   "quays": []
+  },
+  {
+   "id": "44877",
+   "name": "Saint-Michel Notre-Dame",
+   "quays": []
+  },
+  {
+   "id": "47889",
+   "name": "Saint-Rémy-lès-Chevreuse",
+   "quays": []
+  },
+  {
+   "id": "59206",
+   "name": "Sceaux",
+   "quays": []
+  },
+  {
+   "id": "43193",
+   "name": "Sevran - Beaudottes",
+   "quays": []
+  },
+  {
+   "id": "43194",
+   "name": "Sevran - Livry",
+   "quays": []
+  },
+  {
+   "id": "46222",
+   "name": "Vert-Galant",
+   "quays": []
+  },
+  {
+   "id": "46725",
+   "name": "Villeparisis - Mitry-le-Neuf",
+   "quays": []
+  },
+  {
+   "id": "58793",
+   "name": "Villepinte",
+   "quays": []
+  }
+ ],
+ "C": [
+  {
+   "id": "46387",
+   "name": "Ablon",
+   "quays": []
+  },
+  {
+   "id": "43068",
+   "name": "Arpajon",
+   "quays": []
+  },
+  {
+   "id": "46395",
+   "name": "Athis-Mons",
+   "quays": []
+  },
+  {
+   "id": "45437",
+   "name": "Avenue Foch",
+   "quays": []
+  },
+  {
+   "id": "45447",
+   "name": "Avenue Henri Martin",
+   "quays": []
+  },
+  {
+   "id": "45419",
+   "name": "Avenue du Président Kennedy Maison de Radio France",
+   "quays": []
+  },
+  {
+   "id": "45301",
+   "name": "Bibliothèque François Mitterrand",
+   "quays": []
+  },
+  {
+   "id": "45453",
+   "name": "Boulainvilliers",
+   "quays": []
+  },
+  {
+   "id": "47905",
+   "name": "Bouray",
+   "quays": []
+  },
+  {
+   "id": "47925",
+   "name": "Breuillet - Bruyères-le-Châtel",
+   "quays": []
+  },
+  {
+   "id": "43099",
+   "name": "Breuillet Village",
+   "quays": []
+  },
+  {
+   "id": "43098",
+   "name": "Brétigny",
+   "quays": []
+  },
+  {
+   "id": "43105",
+   "name": "Cernay",
+   "quays": []
+  },
+  {
+   "id": "58757",
+   "name": "Champ de Mars Tour Eiffel",
+   "quays": []
+  },
+  {
+   "id": "47883",
+   "name": "Chaville - Vélizy",
+   "quays": []
+  },
+  {
+   "id": "46035",
+   "name": "Chemin d'Antony",
+   "quays": []
+  },
+  {
+   "id": "43110",
+   "name": "Choisy-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "43121",
+   "name": "Dourdan",
+   "quays": []
+  },
+  {
+   "id": "47095",
+   "name": "Dourdan la Forêt",
+   "quays": []
+  },
+  {
+   "id": "47898",
+   "name": "Ermont - Eaubonne",
+   "quays": []
+  },
+  {
+   "id": "43126",
+   "name": "Franconville - Le Plessis-Bouchard",
+   "quays": []
+  },
+  {
+   "id": "43072",
+   "name": "Gare d'Austerlitz",
+   "quays": []
+  },
+  {
+   "id": "47927",
+   "name": "Gare de Chamarande",
+   "quays": []
+  },
+  {
+   "id": "43130",
+   "name": "Gennevilliers",
+   "quays": []
+  },
+  {
+   "id": "470540",
+   "name": "Invalides",
+   "quays": []
+  },
+  {
+   "id": "43084",
+   "name": "Issy",
+   "quays": []
+  },
+  {
+   "id": "462357",
+   "name": "Issy - Val de Seine",
+   "quays": []
+  },
+  {
+   "id": "46366",
+   "name": "Ivry-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "45346",
+   "name": "Javel",
+   "quays": []
+  },
+  {
+   "id": "45739",
+   "name": "Juvisy",
+   "quays": []
+  },
+  {
+   "id": "47939",
+   "name": "La Norville - Saint-Germain-lès-Arpajon",
+   "quays": []
+  },
+  {
+   "id": "43149",
+   "name": "Lardy",
+   "quays": []
+  },
+  {
+   "id": "43227",
+   "name": "Les Ardoines",
+   "quays": []
+  },
+  {
+   "id": "43230",
+   "name": "Les Grésillons",
+   "quays": []
+  },
+  {
+   "id": "46298",
+   "name": "Les Saules",
+   "quays": []
+  },
+  {
+   "id": "43159",
+   "name": "Marolles-en-Hurepoix",
+   "quays": []
+  },
+  {
+   "id": "58774",
+   "name": "Massy - Palaiseau",
+   "quays": []
+  },
+  {
+   "id": "47940",
+   "name": "Massy - Verrières",
+   "quays": []
+  },
+  {
+   "id": "43163",
+   "name": "Meudon Val Fleury",
+   "quays": []
+  },
+  {
+   "id": "43166",
+   "name": "Montigny - Beauchamp",
+   "quays": []
+  },
+  {
+   "id": "45705",
+   "name": "Musée d'Orsay",
+   "quays": []
+  },
+  {
+   "id": "415093",
+   "name": "Neuilly - Porte Maillot",
+   "quays": []
+  },
+  {
+   "id": "46299",
+   "name": "Orly Ville",
+   "quays": []
+  },
+  {
+   "id": "43180",
+   "name": "Pierrelaye",
+   "quays": []
+  },
+  {
+   "id": "47907",
+   "name": "Pont de Rungis Aéroport d'Orly",
+   "quays": []
+  },
+  {
+   "id": "415091",
+   "name": "Pont de l'Alma",
+   "quays": []
+  },
+  {
+   "id": "58798",
+   "name": "Pont du Garigliano - Hôpital Européen G. Pompidou",
+   "quays": []
+  },
+  {
+   "id": "44411",
+   "name": "Pontoise",
+   "quays": []
+  },
+  {
+   "id": "43183",
+   "name": "Porchefontaine",
+   "quays": []
+  },
+  {
+   "id": "44514",
+   "name": "Porte de Clichy",
+   "quays": []
+  },
+  {
+   "id": "44314",
+   "name": "Péreire Levallois",
+   "quays": []
+  },
+  {
+   "id": "44787",
+   "name": "Rungis la Fraternelle",
+   "quays": []
+  },
+  {
+   "id": "47952",
+   "name": "Saint-Chéron",
+   "quays": []
+  },
+  {
+   "id": "46990",
+   "name": "Saint-Cyr",
+   "quays": []
+  },
+  {
+   "id": "43201",
+   "name": "Saint-Gratien",
+   "quays": []
+  },
+  {
+   "id": "47115",
+   "name": "Saint-Martin d'Étampes",
+   "quays": []
+  },
+  {
+   "id": "44877",
+   "name": "Saint-Michel Notre-Dame",
+   "quays": []
+  },
+  {
+   "id": "43202",
+   "name": "Saint-Michel-sur-Orge",
+   "quays": []
+  },
+  {
+   "id": "43203",
+   "name": "Saint-Ouen",
+   "quays": []
+  },
+  {
+   "id": "47599",
+   "name": "Saint-Ouen-l'Aumône",
+   "quays": []
+  },
+  {
+   "id": "43150",
+   "name": "Saint-Ouen-l'Aumône Liesse",
+   "quays": []
+  },
+  {
+   "id": "461504",
+   "name": "Saint-Quentin en Yvelines - Montigny-le-Bretonneux",
+   "quays": []
+  },
+  {
+   "id": "43188",
+   "name": "Sainte-Geneviève-des-Bois",
+   "quays": []
+  },
+  {
+   "id": "43192",
+   "name": "Savigny-sur-Orge",
+   "quays": []
+  },
+  {
+   "id": "47950",
+   "name": "Sermaise",
+   "quays": []
+  },
+  {
+   "id": "43219",
+   "name": "Versailles Chantiers",
+   "quays": []
+  },
+  {
+   "id": "43220",
+   "name": "Versailles Château Rive Gauche",
+   "quays": []
+  },
+  {
+   "id": "46307",
+   "name": "Villeneuve-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "462388",
+   "name": "Viroflay Rive Gauche",
+   "quays": []
+  },
+  {
+   "id": "46375",
+   "name": "Vitry-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "415484",
+   "name": "Égly",
+   "quays": []
+  },
+  {
+   "id": "43076",
+   "name": "Épinay-sur-Orge",
+   "quays": []
+  },
+  {
+   "id": "43077",
+   "name": "Épinay-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "43080",
+   "name": "Étampes",
+   "quays": []
+  },
+  {
+   "id": "43081",
+   "name": "Étréchy",
+   "quays": []
+  }
+ ],
+ "D": [
+  {
+   "id": "43087",
+   "name": "Ballancourt",
+   "quays": []
+  },
+  {
+   "id": "43092",
+   "name": "Boigneville",
+   "quays": []
+  },
+  {
+   "id": "45763",
+   "name": "Boissise-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "47924",
+   "name": "Boussy-Saint-Antoine",
+   "quays": []
+  },
+  {
+   "id": "47895",
+   "name": "Boutigny",
+   "quays": []
+  },
+  {
+   "id": "58873",
+   "name": "Brunoy",
+   "quays": []
+  },
+  {
+   "id": "43102",
+   "name": "Buno - Gironville",
+   "quays": []
+  },
+  {
+   "id": "42516",
+   "name": "Cesson",
+   "quays": []
+  },
+  {
+   "id": "411428",
+   "name": "Chantilly - Gouvieux",
+   "quays": []
+  },
+  {
+   "id": "45102",
+   "name": "Châtelet - Les Halles",
+   "quays": []
+  },
+  {
+   "id": "45771",
+   "name": "Combs-la-Ville - Quincy",
+   "quays": []
+  },
+  {
+   "id": "43115",
+   "name": "Corbeil-Essonnes",
+   "quays": []
+  },
+  {
+   "id": "411440",
+   "name": "Creil",
+   "quays": []
+  },
+  {
+   "id": "46286",
+   "name": "Créteil Pompadour",
+   "quays": []
+  },
+  {
+   "id": "45759",
+   "name": "Essonnes Robinson",
+   "quays": []
+  },
+  {
+   "id": "470195",
+   "name": "Gare de Lyon",
+   "quays": []
+  },
+  {
+   "id": "462394",
+   "name": "Gare du Nord",
+   "quays": []
+  },
+  {
+   "id": "43251",
+   "name": "Garges - Sarcelles",
+   "quays": []
+  },
+  {
+   "id": "47876",
+   "name": "Goussainville",
+   "quays": []
+  },
+  {
+   "id": "45860",
+   "name": "Grand Bourg",
+   "quays": []
+  },
+  {
+   "id": "43132",
+   "name": "Grigny Centre",
+   "quays": []
+  },
+  {
+   "id": "45739",
+   "name": "Juvisy",
+   "quays": []
+  },
+  {
+   "id": "411418",
+   "name": "La Borne Blanche",
+   "quays": []
+  },
+  {
+   "id": "43142",
+   "name": "La Ferté-Alais",
+   "quays": []
+  },
+  {
+   "id": "45850",
+   "name": "Le Bras de Fer",
+   "quays": []
+  },
+  {
+   "id": "45824",
+   "name": "Le Coudray-Montceaux",
+   "quays": []
+  },
+  {
+   "id": "45784",
+   "name": "Le Mée",
+   "quays": []
+  },
+  {
+   "id": "45820",
+   "name": "Le Plessis Chenet",
+   "quays": []
+  },
+  {
+   "id": "464040",
+   "name": "Le Vert de Maisons",
+   "quays": []
+  },
+  {
+   "id": "47968",
+   "name": "Les Noues",
+   "quays": []
+  },
+  {
+   "id": "47669",
+   "name": "Lieusaint - Moissy",
+   "quays": []
+  },
+  {
+   "id": "44628",
+   "name": "Louvres",
+   "quays": []
+  },
+  {
+   "id": "43154",
+   "name": "Maisons-Alfort - Alfortville",
+   "quays": []
+  },
+  {
+   "id": "43156",
+   "name": "Maisse",
+   "quays": []
+  },
+  {
+   "id": "411485",
+   "name": "Malesherbes",
+   "quays": []
+  },
+  {
+   "id": "47909",
+   "name": "Melun",
+   "quays": []
+  },
+  {
+   "id": "47899",
+   "name": "Mennecy",
+   "quays": []
+  },
+  {
+   "id": "47684",
+   "name": "Montgeron - Crosne",
+   "quays": []
+  },
+  {
+   "id": "45761",
+   "name": "Moulin Galant",
+   "quays": []
+  },
+  {
+   "id": "48489",
+   "name": "Orangis Bois de l'Épine",
+   "quays": []
+  },
+  {
+   "id": "411421",
+   "name": "Orry-la-Ville - Coye",
+   "quays": []
+  },
+  {
+   "id": "43179",
+   "name": "Pierrefitte - Stains",
+   "quays": []
+  },
+  {
+   "id": "45812",
+   "name": "Ponthierry - Pringy",
+   "quays": []
+  },
+  {
+   "id": "47948",
+   "name": "Ris-Orangis",
+   "quays": []
+  },
+  {
+   "id": "412743",
+   "name": "Saint-Denis",
+   "quays": []
+  },
+  {
+   "id": "45814",
+   "name": "Saint-Fargeau",
+   "quays": []
+  },
+  {
+   "id": "47665",
+   "name": "Savigny-le-Temple - Nandy",
+   "quays": []
+  },
+  {
+   "id": "43204",
+   "name": "Stade de France Saint-Denis",
+   "quays": []
+  },
+  {
+   "id": "47958",
+   "name": "Survilliers - Fosses",
+   "quays": []
+  },
+  {
+   "id": "45735",
+   "name": "Vigneux-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47904",
+   "name": "Villabé",
+   "quays": []
+  },
+  {
+   "id": "46304",
+   "name": "Villeneuve Triage",
+   "quays": []
+  },
+  {
+   "id": "45067",
+   "name": "Villeneuve-Saint-Georges",
+   "quays": []
+  },
+  {
+   "id": "43222",
+   "name": "Villiers-le-Bel - Gonesse - Arnouville",
+   "quays": []
+  },
+  {
+   "id": "43225",
+   "name": "Viry-Châtillon",
+   "quays": []
+  },
+  {
+   "id": "47967",
+   "name": "Vosves",
+   "quays": []
+  },
+  {
+   "id": "43226",
+   "name": "Yerres",
+   "quays": []
+  },
+  {
+   "id": "47906",
+   "name": "Évry - Courcouronnes",
+   "quays": []
+  },
+  {
+   "id": "45745",
+   "name": "Évry - Val de Seine",
+   "quays": []
+  }
+ ],
+ "E": [
+  {
+   "id": "43096",
+   "name": "Bondy",
+   "quays": []
+  },
+  {
+   "id": "58879",
+   "name": "Chelles - Gournay",
+   "quays": []
+  },
+  {
+   "id": "43044",
+   "name": "Gagny",
+   "quays": []
+  },
+  {
+   "id": "43131",
+   "name": "Gretz-Armainvilliers",
+   "quays": []
+  },
+  {
+   "id": "58718",
+   "name": "Haussmann Saint-Lazare",
+   "quays": []
+  },
+  {
+   "id": "470549",
+   "name": "La Défense",
+   "quays": []
+  },
+  {
+   "id": "43127",
+   "name": "Le Chénay Gagny",
+   "quays": []
+  },
+  {
+   "id": "47901",
+   "name": "Le Raincy - Villemomble - Montfermeil",
+   "quays": []
+  },
+  {
+   "id": "58267",
+   "name": "Les Boullereaux Champigny",
+   "quays": []
+  },
+  {
+   "id": "58288",
+   "name": "Les Yvris Noisy-le-Grand",
+   "quays": []
+  },
+  {
+   "id": "58572",
+   "name": "Magenta",
+   "quays": []
+  },
+  {
+   "id": "487011",
+   "name": "Nanterre-La-Folie",
+   "quays": []
+  },
+  {
+   "id": "415093",
+   "name": "Neuilly - Porte Maillot",
+   "quays": []
+  },
+  {
+   "id": "46552",
+   "name": "Nogent - Le Perreux",
+   "quays": []
+  },
+  {
+   "id": "44201",
+   "name": "Noisy-le-Sec",
+   "quays": []
+  },
+  {
+   "id": "462901",
+   "name": "Ozoir-la-Ferrière",
+   "quays": []
+  },
+  {
+   "id": "43176",
+   "name": "Pantin",
+   "quays": []
+  },
+  {
+   "id": "46568",
+   "name": "Roissy-en-Brie",
+   "quays": []
+  },
+  {
+   "id": "58498",
+   "name": "Rosa Parks",
+   "quays": []
+  },
+  {
+   "id": "42356",
+   "name": "Rosny Bois Perrier",
+   "quays": []
+  },
+  {
+   "id": "47877",
+   "name": "Rosny-sous-Bois",
+   "quays": []
+  },
+  {
+   "id": "43208",
+   "name": "Tournan",
+   "quays": []
+  },
+  {
+   "id": "43211",
+   "name": "Vaires - Torcy",
+   "quays": []
+  },
+  {
+   "id": "47900",
+   "name": "Val de Fontenay",
+   "quays": []
+  },
+  {
+   "id": "43223",
+   "name": "Villiers-sur-Marne - Le Plessis-Trévise",
+   "quays": []
+  },
+  {
+   "id": "43074",
+   "name": "Émerainville - Pontault-Combault",
+   "quays": []
+  }
+ ],
+ "H": [
+  {
+   "id": "47918",
+   "name": "Auvers-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "47524",
+   "name": "Belloy - Saint-Martin",
+   "quays": []
+  },
+  {
+   "id": "43090",
+   "name": "Bessancourt",
+   "quays": []
+  },
+  {
+   "id": "411332",
+   "name": "Boran-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "47517",
+   "name": "Bouffémont - Moisselles",
+   "quays": []
+  },
+  {
+   "id": "47533",
+   "name": "Bruyères-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "43105",
+   "name": "Cernay",
+   "quays": []
+  },
+  {
+   "id": "46477",
+   "name": "Champ de Courses d'Enghien",
+   "quays": []
+  },
+  {
+   "id": "47590",
+   "name": "Champagne-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "47591",
+   "name": "Chaponval",
+   "quays": []
+  },
+  {
+   "id": "411440",
+   "name": "Creil",
+   "quays": []
+  },
+  {
+   "id": "473159",
+   "name": "Deuil - Montmagny",
+   "quays": []
+  },
+  {
+   "id": "43120",
+   "name": "Domont",
+   "quays": []
+  },
+  {
+   "id": "43075",
+   "name": "Enghien-les-Bains",
+   "quays": []
+  },
+  {
+   "id": "47898",
+   "name": "Ermont - Eaubonne",
+   "quays": []
+  },
+  {
+   "id": "47920",
+   "name": "Ermont Halte",
+   "quays": []
+  },
+  {
+   "id": "43126",
+   "name": "Franconville - Le Plessis-Bouchard",
+   "quays": []
+  },
+  {
+   "id": "47580",
+   "name": "Frépillon",
+   "quays": []
+  },
+  {
+   "id": "462394",
+   "name": "Gare du Nord",
+   "quays": []
+  },
+  {
+   "id": "46482",
+   "name": "Gros Noyer Saint-Prix",
+   "quays": []
+  },
+  {
+   "id": "43133",
+   "name": "Groslay",
+   "quays": []
+  },
+  {
+   "id": "47589",
+   "name": "L'Isle-Adam - Parmain",
+   "quays": []
+  },
+  {
+   "id": "46470",
+   "name": "La Barre Ormesson",
+   "quays": []
+  },
+  {
+   "id": "47528",
+   "name": "Luzarches",
+   "quays": []
+  },
+  {
+   "id": "43166",
+   "name": "Montigny - Beauchamp",
+   "quays": []
+  },
+  {
+   "id": "43168",
+   "name": "Montsoult - Maffliers",
+   "quays": []
+  },
+  {
+   "id": "47585",
+   "name": "Mériel",
+   "quays": []
+  },
+  {
+   "id": "47582",
+   "name": "Méry-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "47530",
+   "name": "Nointel - Mours",
+   "quays": []
+  },
+  {
+   "id": "43178",
+   "name": "Persan - Beaumont",
+   "quays": []
+  },
+  {
+   "id": "43180",
+   "name": "Pierrelaye",
+   "quays": []
+  },
+  {
+   "id": "47595",
+   "name": "Pont Petit",
+   "quays": []
+  },
+  {
+   "id": "44411",
+   "name": "Pontoise",
+   "quays": []
+  },
+  {
+   "id": "47946",
+   "name": "Presles - Courcelles",
+   "quays": []
+  },
+  {
+   "id": "411326",
+   "name": "Précy-sur-Oise",
+   "quays": []
+  },
+  {
+   "id": "412743",
+   "name": "Saint-Denis",
+   "quays": []
+  },
+  {
+   "id": "411329",
+   "name": "Saint-Leu-d'Esserent",
+   "quays": []
+  },
+  {
+   "id": "48964",
+   "name": "Saint-Leu-la-Forêt",
+   "quays": []
+  },
+  {
+   "id": "47599",
+   "name": "Saint-Ouen-l'Aumône",
+   "quays": []
+  },
+  {
+   "id": "43150",
+   "name": "Saint-Ouen-l'Aumône Liesse",
+   "quays": []
+  },
+  {
+   "id": "43190",
+   "name": "Sarcelles - Saint-Brice",
+   "quays": []
+  },
+  {
+   "id": "47951",
+   "name": "Seugy",
+   "quays": []
+  },
+  {
+   "id": "43206",
+   "name": "Taverny",
+   "quays": []
+  },
+  {
+   "id": "47588",
+   "name": "Valmondois",
+   "quays": []
+  },
+  {
+   "id": "47963",
+   "name": "Vaucelles",
+   "quays": []
+  },
+  {
+   "id": "47525",
+   "name": "Viarmes",
+   "quays": []
+  },
+  {
+   "id": "47522",
+   "name": "Villaines",
+   "quays": []
+  },
+  {
+   "id": "43073",
+   "name": "Écouen - Ézanville",
+   "quays": []
+  },
+  {
+   "id": "43078",
+   "name": "Épinay - Villetaneuse",
+   "quays": []
+  },
+  {
+   "id": "47596",
+   "name": "Épluches",
+   "quays": []
+  }
+ ],
+ "J": [
+  {
+   "id": "47916",
+   "name": "Andrésy",
+   "quays": []
+  },
+  {
+   "id": "47875",
+   "name": "Argenteuil",
+   "quays": []
+  },
+  {
+   "id": "43069",
+   "name": "Asnières-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "43070",
+   "name": "Aubergenville Élisabethville",
+   "quays": []
+  },
+  {
+   "id": "51238",
+   "name": "Bois-Colombes",
+   "quays": []
+  },
+  {
+   "id": "46801",
+   "name": "Boissy-l'Aillerie",
+   "quays": []
+  },
+  {
+   "id": "46984",
+   "name": "Bonnières",
+   "quays": []
+  },
+  {
+   "id": "47929",
+   "name": "Chanteloup-les-Vignes",
+   "quays": []
+  },
+  {
+   "id": "47930",
+   "name": "Chars",
+   "quays": []
+  },
+  {
+   "id": "411345",
+   "name": "Chaumont-en-Vexin",
+   "quays": []
+  },
+  {
+   "id": "43113",
+   "name": "Colombes",
+   "quays": []
+  },
+  {
+   "id": "43114",
+   "name": "Conflans Fin d'Oise",
+   "quays": []
+  },
+  {
+   "id": "47447",
+   "name": "Conflans-Sainte-Honorine",
+   "quays": []
+  },
+  {
+   "id": "43116",
+   "name": "Cormeilles-en-Parisis",
+   "quays": []
+  },
+  {
+   "id": "47898",
+   "name": "Ermont - Eaubonne",
+   "quays": []
+  },
+  {
+   "id": "58566",
+   "name": "Gare Saint-Lazare",
+   "quays": []
+  },
+  {
+   "id": "43129",
+   "name": "Gargenville",
+   "quays": []
+  },
+  {
+   "id": "59301",
+   "name": "Gisors",
+   "quays": []
+  },
+  {
+   "id": "47603",
+   "name": "Herblay",
+   "quays": []
+  },
+  {
+   "id": "43082",
+   "name": "Houilles - Carrières-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "46975",
+   "name": "Issou - Porcheville",
+   "quays": []
+  },
+  {
+   "id": "43137",
+   "name": "Juziers",
+   "quays": []
+  },
+  {
+   "id": "43143",
+   "name": "La Frette - Montigny",
+   "quays": []
+  },
+  {
+   "id": "411348",
+   "name": "Lavilletertre",
+   "quays": []
+  },
+  {
+   "id": "43236",
+   "name": "Le Stade",
+   "quays": []
+  },
+  {
+   "id": "54249",
+   "name": "Les Clairières de Verneuil",
+   "quays": []
+  },
+  {
+   "id": "47881",
+   "name": "Les Mureaux",
+   "quays": []
+  },
+  {
+   "id": "411342",
+   "name": "Liancourt-Saint-Pierre",
+   "quays": []
+  },
+  {
+   "id": "43151",
+   "name": "Limay",
+   "quays": []
+  },
+  {
+   "id": "473109",
+   "name": "Maisons-Laffitte",
+   "quays": []
+  },
+  {
+   "id": "46965",
+   "name": "Mantes Station",
+   "quays": []
+  },
+  {
+   "id": "43157",
+   "name": "Mantes-la-Jolie",
+   "quays": []
+  },
+  {
+   "id": "43160",
+   "name": "Maurecourt",
+   "quays": []
+  },
+  {
+   "id": "46897",
+   "name": "Meulan - Hardricourt",
+   "quays": []
+  },
+  {
+   "id": "44161",
+   "name": "Montgeroult - Courcelles",
+   "quays": []
+  },
+  {
+   "id": "51494",
+   "name": "Osny",
+   "quays": []
+  },
+  {
+   "id": "47874",
+   "name": "Poissy",
+   "quays": []
+  },
+  {
+   "id": "44411",
+   "name": "Pontoise",
+   "quays": []
+  },
+  {
+   "id": "479059",
+   "name": "Rosny-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47955",
+   "name": "Saint-Ouen-l'Aumône Quartier de l'Église",
+   "quays": []
+  },
+  {
+   "id": "43189",
+   "name": "Sannois",
+   "quays": []
+  },
+  {
+   "id": "47949",
+   "name": "Santeuil - Le Perchay",
+   "quays": []
+  },
+  {
+   "id": "43191",
+   "name": "Sartrouville",
+   "quays": []
+  },
+  {
+   "id": "46902",
+   "name": "Thun le Paradis",
+   "quays": []
+  },
+  {
+   "id": "411338",
+   "name": "Trie-Château",
+   "quays": []
+  },
+  {
+   "id": "46926",
+   "name": "Triel-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47922",
+   "name": "Us",
+   "quays": []
+  },
+  {
+   "id": "43212",
+   "name": "Val d'Argenteuil",
+   "quays": []
+  },
+  {
+   "id": "43217",
+   "name": "Vaux-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "59038",
+   "name": "Vernon - Giverny",
+   "quays": []
+  },
+  {
+   "id": "47964",
+   "name": "Vernouillet - Verneuil",
+   "quays": []
+  },
+  {
+   "id": "47966",
+   "name": "Villennes-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47882",
+   "name": "Épône - Mézières",
+   "quays": []
+  },
+  {
+   "id": "43079",
+   "name": "Éragny - Neuville",
+   "quays": []
+  }
+ ],
+ "K": [
+  {
+   "id": "43071",
+   "name": "Aulnay-sous-Bois",
+   "quays": []
+  },
+  {
+   "id": "46731",
+   "name": "Compans",
+   "quays": []
+  },
+  {
+   "id": "411396",
+   "name": "Crépy-en-Valois",
+   "quays": []
+  },
+  {
+   "id": "46736",
+   "name": "Dammartin - Juilly - Saint-Mard",
+   "quays": []
+  },
+  {
+   "id": "462394",
+   "name": "Gare du Nord",
+   "quays": []
+  },
+  {
+   "id": "411405",
+   "name": "Le Plessis-Belleville",
+   "quays": []
+  },
+  {
+   "id": "43164",
+   "name": "Mitry - Claye",
+   "quays": []
+  },
+  {
+   "id": "411390",
+   "name": "Nanteuil-le-Haudouin",
+   "quays": []
+  },
+  {
+   "id": "411387",
+   "name": "Ormoy-Villers",
+   "quays": []
+  },
+  {
+   "id": "47960",
+   "name": "Thieux - Nantouillet",
+   "quays": []
+  }
+ ],
+ "L": [
+  {
+   "id": "46647",
+   "name": "Achères Ville",
+   "quays": []
+  },
+  {
+   "id": "43069",
+   "name": "Asnières-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47790",
+   "name": "Bougival",
+   "quays": []
+  },
+  {
+   "id": "47923",
+   "name": "Bécon les Bruyères",
+   "quays": []
+  },
+  {
+   "id": "44559",
+   "name": "Cergy Préfecture",
+   "quays": []
+  },
+  {
+   "id": "47897",
+   "name": "Cergy Saint-Christophe",
+   "quays": []
+  },
+  {
+   "id": "43104",
+   "name": "Cergy le Haut",
+   "quays": []
+  },
+  {
+   "id": "43241",
+   "name": "Chaville Rive Droite",
+   "quays": []
+  },
+  {
+   "id": "43112",
+   "name": "Clichy - Levallois",
+   "quays": []
+  },
+  {
+   "id": "43114",
+   "name": "Conflans Fin d'Oise",
+   "quays": []
+  },
+  {
+   "id": "43118",
+   "name": "Courbevoie",
+   "quays": []
+  },
+  {
+   "id": "47770",
+   "name": "Garches - Marnes-la-Coquette",
+   "quays": []
+  },
+  {
+   "id": "58566",
+   "name": "Gare Saint-Lazare",
+   "quays": []
+  },
+  {
+   "id": "43082",
+   "name": "Houilles - Carrières-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47937",
+   "name": "L'Étang-la-Ville",
+   "quays": []
+  },
+  {
+   "id": "47880",
+   "name": "La Celle-Saint-Cloud",
+   "quays": []
+  },
+  {
+   "id": "470549",
+   "name": "La Défense",
+   "quays": []
+  },
+  {
+   "id": "47412",
+   "name": "La Garenne-Colombes",
+   "quays": []
+  },
+  {
+   "id": "422065",
+   "name": "Le Val d'Or",
+   "quays": []
+  },
+  {
+   "id": "47969",
+   "name": "Les Vallées",
+   "quays": []
+  },
+  {
+   "id": "473506",
+   "name": "Louveciennes",
+   "quays": []
+  },
+  {
+   "id": "473109",
+   "name": "Maisons-Laffitte",
+   "quays": []
+  },
+  {
+   "id": "43248",
+   "name": "Marly-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "43167",
+   "name": "Montreuil",
+   "quays": []
+  },
+  {
+   "id": "43170",
+   "name": "Nanterre Université",
+   "quays": []
+  },
+  {
+   "id": "47879",
+   "name": "Neuville - Université",
+   "quays": []
+  },
+  {
+   "id": "45493",
+   "name": "Pont Cardinet",
+   "quays": []
+  },
+  {
+   "id": "43184",
+   "name": "Puteaux",
+   "quays": []
+  },
+  {
+   "id": "43196",
+   "name": "Saint-Cloud",
+   "quays": []
+  },
+  {
+   "id": "47954",
+   "name": "Saint-Nom-la-Bretèche - Forêt de Marly",
+   "quays": []
+  },
+  {
+   "id": "43191",
+   "name": "Sartrouville",
+   "quays": []
+  },
+  {
+   "id": "43205",
+   "name": "Suresnes Mont Valérien",
+   "quays": []
+  },
+  {
+   "id": "47767",
+   "name": "Sèvres - Ville-d'Avray",
+   "quays": []
+  },
+  {
+   "id": "43216",
+   "name": "Vaucresson",
+   "quays": []
+  },
+  {
+   "id": "44602",
+   "name": "Versailles Rive Droite",
+   "quays": []
+  },
+  {
+   "id": "46689",
+   "name": "Viroflay - Rive Droite",
+   "quays": []
+  }
+ ],
+ "N": [
+  {
+   "id": "46857",
+   "name": "Beynes",
+   "quays": []
+  },
+  {
+   "id": "43108",
+   "name": "Chaville Rive Gauche",
+   "quays": []
+  },
+  {
+   "id": "43111",
+   "name": "Clamart",
+   "quays": []
+  },
+  {
+   "id": "47932",
+   "name": "Coignières",
+   "quays": []
+  },
+  {
+   "id": "411492",
+   "name": "Dreux",
+   "quays": []
+  },
+  {
+   "id": "47884",
+   "name": "Fontenay-le-Fleury",
+   "quays": []
+  },
+  {
+   "id": "47903",
+   "name": "Garancières - La Queue",
+   "quays": []
+  },
+  {
+   "id": "43238",
+   "name": "Gare Montparnasse",
+   "quays": []
+  },
+  {
+   "id": "43088",
+   "name": "Gare de Bellevue",
+   "quays": []
+  },
+  {
+   "id": "46847",
+   "name": "Gare de Villiers Neauphle Pontchartrain",
+   "quays": []
+  },
+  {
+   "id": "47935",
+   "name": "Houdan",
+   "quays": []
+  },
+  {
+   "id": "43147",
+   "name": "La Verrière",
+   "quays": []
+  },
+  {
+   "id": "43235",
+   "name": "Le Perray",
+   "quays": []
+  },
+  {
+   "id": "43229",
+   "name": "Les Essarts-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "43157",
+   "name": "Mantes-la-Jolie",
+   "quays": []
+  },
+  {
+   "id": "411495",
+   "name": "Marchezais - Broué",
+   "quays": []
+  },
+  {
+   "id": "46884",
+   "name": "Mareil-sur-Mauldre",
+   "quays": []
+  },
+  {
+   "id": "46886",
+   "name": "Maule",
+   "quays": []
+  },
+  {
+   "id": "43162",
+   "name": "Meudon",
+   "quays": []
+  },
+  {
+   "id": "46850",
+   "name": "Montfort-l'Amaury - Méré",
+   "quays": []
+  },
+  {
+   "id": "47944",
+   "name": "Nézel - Aulnay",
+   "quays": []
+  },
+  {
+   "id": "47921",
+   "name": "Orgerus - Béhoust",
+   "quays": []
+  },
+  {
+   "id": "47885",
+   "name": "Plaisir - Grignon",
+   "quays": []
+  },
+  {
+   "id": "43181",
+   "name": "Plaisir - Les Clayes",
+   "quays": []
+  },
+  {
+   "id": "427870",
+   "name": "Rambouillet",
+   "quays": []
+  },
+  {
+   "id": "46990",
+   "name": "Saint-Cyr",
+   "quays": []
+  },
+  {
+   "id": "461504",
+   "name": "Saint-Quentin en Yvelines - Montigny-le-Bretonneux",
+   "quays": []
+  },
+  {
+   "id": "43195",
+   "name": "Sèvres Rive Gauche",
+   "quays": []
+  },
+  {
+   "id": "47959",
+   "name": "Tacoignières - Richebourg",
+   "quays": []
+  },
+  {
+   "id": "43209",
+   "name": "Trappes",
+   "quays": []
+  },
+  {
+   "id": "43214",
+   "name": "Vanves - Malakoff",
+   "quays": []
+  },
+  {
+   "id": "43219",
+   "name": "Versailles Chantiers",
+   "quays": []
+  },
+  {
+   "id": "43221",
+   "name": "Villepreux - Les Clayes",
+   "quays": []
+  },
+  {
+   "id": "462388",
+   "name": "Viroflay Rive Gauche",
+   "quays": []
+  },
+  {
+   "id": "47882",
+   "name": "Épône - Mézières",
+   "quays": []
+  }
+ ],
+ "P": [
+  {
+   "id": "47174",
+   "name": "Champbenoist Poigny",
+   "quays": []
+  },
+  {
+   "id": "47928",
+   "name": "Changis - Saint-Jean",
+   "quays": []
+  },
+  {
+   "id": "58879",
+   "name": "Chelles - Gournay",
+   "quays": []
+  },
+  {
+   "id": "411378",
+   "name": "Château-Thierry",
+   "quays": []
+  },
+  {
+   "id": "411381",
+   "name": "Chézy-sur-Marne",
+   "quays": []
+  },
+  {
+   "id": "43117",
+   "name": "Coulommiers",
+   "quays": []
+  },
+  {
+   "id": "47491",
+   "name": "Crouy-sur-Ourcq",
+   "quays": []
+  },
+  {
+   "id": "47322",
+   "name": "Esbly",
+   "quays": []
+  },
+  {
+   "id": "47199",
+   "name": "Faremoutiers - Pommeuse",
+   "quays": []
+  },
+  {
+   "id": "470519",
+   "name": "Gare de l'Est",
+   "quays": []
+  },
+  {
+   "id": "47205",
+   "name": "Guérard - La Celle-sur-Morin",
+   "quays": []
+  },
+  {
+   "id": "47484",
+   "name": "Isles - Armentières - Congis",
+   "quays": []
+  },
+  {
+   "id": "411372",
+   "name": "La Ferté-Milon",
+   "quays": []
+  },
+  {
+   "id": "43246",
+   "name": "La Ferté-sous-Jouarre",
+   "quays": []
+  },
+  {
+   "id": "427872",
+   "name": "Lagny - Thorigny",
+   "quays": []
+  },
+  {
+   "id": "47486",
+   "name": "Lizy-sur-Ourcq",
+   "quays": []
+  },
+  {
+   "id": "47914",
+   "name": "Longueville",
+   "quays": []
+  },
+  {
+   "id": "411375",
+   "name": "Mareuil-sur-Ourcq",
+   "quays": []
+  },
+  {
+   "id": "43247",
+   "name": "Marles-en-Brie",
+   "quays": []
+  },
+  {
+   "id": "43161",
+   "name": "Meaux",
+   "quays": []
+  },
+  {
+   "id": "47184",
+   "name": "Mormant",
+   "quays": []
+  },
+  {
+   "id": "47942",
+   "name": "Mortcerf",
+   "quays": []
+  },
+  {
+   "id": "47943",
+   "name": "Mouroux",
+   "quays": []
+  },
+  {
+   "id": "47158",
+   "name": "Nangis",
+   "quays": []
+  },
+  {
+   "id": "47482",
+   "name": "Nanteuil - Saâcy",
+   "quays": []
+  },
+  {
+   "id": "411384",
+   "name": "Nogent-L'Artaud - Charly",
+   "quays": []
+  },
+  {
+   "id": "47181",
+   "name": "Provins",
+   "quays": []
+  },
+  {
+   "id": "47171",
+   "name": "Sainte-Colombe Septveilles",
+   "quays": []
+  },
+  {
+   "id": "43208",
+   "name": "Tournan",
+   "quays": []
+  },
+  {
+   "id": "47962",
+   "name": "Trilport",
+   "quays": []
+  },
+  {
+   "id": "43211",
+   "name": "Vaires - Torcy",
+   "quays": []
+  },
+  {
+   "id": "47187",
+   "name": "Verneuil-l'Étang",
+   "quays": []
+  }
+ ],
+ "R": [
+  {
+   "id": "47119",
+   "name": "Bagneaux-sur-Loing",
+   "quays": []
+  },
+  {
+   "id": "47654",
+   "name": "Bois-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "47124",
+   "name": "Bourron-Marlotte - Grez",
+   "quays": []
+  },
+  {
+   "id": "43106",
+   "name": "Champagne-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "43107",
+   "name": "Chartrettes",
+   "quays": []
+  },
+  {
+   "id": "58955",
+   "name": "Dordives",
+   "quays": []
+  },
+  {
+   "id": "411488",
+   "name": "Ferrières - Fontenay",
+   "quays": []
+  },
+  {
+   "id": "43123",
+   "name": "Fontaine-le-Port",
+   "quays": []
+  },
+  {
+   "id": "47911",
+   "name": "Fontainebleau - Avon",
+   "quays": []
+  },
+  {
+   "id": "470195",
+   "name": "Gare de Lyon",
+   "quays": []
+  },
+  {
+   "id": "47145",
+   "name": "Héricy",
+   "quays": []
+  },
+  {
+   "id": "43144",
+   "name": "La Grande-Paroisse",
+   "quays": []
+  },
+  {
+   "id": "45804",
+   "name": "Livry-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47909",
+   "name": "Melun",
+   "quays": []
+  },
+  {
+   "id": "411482",
+   "name": "Montargis",
+   "quays": []
+  },
+  {
+   "id": "47910",
+   "name": "Montereau",
+   "quays": []
+  },
+  {
+   "id": "47125",
+   "name": "Montigny-sur-Loing",
+   "quays": []
+  },
+  {
+   "id": "47130",
+   "name": "Moret - Veneux-les-Sablons",
+   "quays": []
+  },
+  {
+   "id": "43245",
+   "name": "Nemours - Saint-Pierre",
+   "quays": []
+  },
+  {
+   "id": "47953",
+   "name": "Saint-Mammès",
+   "quays": []
+  },
+  {
+   "id": "47118",
+   "name": "Souppes - Château-Landon",
+   "quays": []
+  },
+  {
+   "id": "47961",
+   "name": "Thomery",
+   "quays": []
+  },
+  {
+   "id": "43218",
+   "name": "Vernou-sur-Seine",
+   "quays": []
+  },
+  {
+   "id": "47136",
+   "name": "Vulaines-sur-Seine - Samoreau",
+   "quays": []
+  }
+ ],
+ "U": [
+  {
+   "id": "43241",
+   "name": "Chaville Rive Droite",
+   "quays": []
+  },
+  {
+   "id": "47932",
+   "name": "Coignières",
+   "quays": []
+  },
+  {
+   "id": "470549",
+   "name": "La Défense",
+   "quays": []
+  },
+  {
+   "id": "43147",
+   "name": "La Verrière",
+   "quays": []
+  },
+  {
+   "id": "43235",
+   "name": "Le Perray",
+   "quays": []
+  },
+  {
+   "id": "43229",
+   "name": "Les Essarts-le-Roi",
+   "quays": []
+  },
+  {
+   "id": "43184",
+   "name": "Puteaux",
+   "quays": []
+  },
+  {
+   "id": "427870",
+   "name": "Rambouillet",
+   "quays": []
+  },
+  {
+   "id": "43196",
+   "name": "Saint-Cloud",
+   "quays": []
+  },
+  {
+   "id": "46990",
+   "name": "Saint-Cyr",
+   "quays": []
+  },
+  {
+   "id": "461504",
+   "name": "Saint-Quentin en Yvelines - Montigny-le-Bretonneux",
+   "quays": []
+  },
+  {
+   "id": "43205",
+   "name": "Suresnes Mont Valérien",
+   "quays": []
+  },
+  {
+   "id": "47767",
+   "name": "Sèvres - Ville-d'Avray",
+   "quays": []
+  },
+  {
+   "id": "43209",
+   "name": "Trappes",
+   "quays": []
+  },
+  {
+   "id": "43219",
+   "name": "Versailles Chantiers",
+   "quays": []
+  }
+ ],
+ "V": [
+  {
+   "id": "43091",
+   "name": "Bièvres",
+   "quays": []
+  },
+  {
+   "id": "43083",
+   "name": "Igny",
+   "quays": []
+  },
+  {
+   "id": "43136",
+   "name": "Jouy-en-Josas",
+   "quays": []
+  },
+  {
+   "id": "58774",
+   "name": "Massy - Palaiseau",
+   "quays": []
+  },
+  {
+   "id": "57674",
+   "name": "Petit Jouy Les Loges",
+   "quays": []
+  },
+  {
+   "id": "43215",
+   "name": "Vauboyen",
+   "quays": []
+  },
+  {
+   "id": "43219",
+   "name": "Versailles Chantiers",
+   "quays": []
+  }
+ ],
+ "T1": [
+  {
+   "id": "42142",
+   "name": "Asnières - Quatre Routes",
+   "quays": [
+    "477913",
+    "477914"
+   ]
+  },
+  {
+   "id": "42245",
+   "name": "Auguste Delaune",
+   "quays": [
+    "22257",
+    "22258"
+   ]
+  },
+  {
+   "id": "44859",
+   "name": "Basilique de Saint-Denis",
+   "quays": [
+    "22633",
+    "22634"
+   ]
+  },
+  {
+   "id": "462329",
+   "name": "Bobigny - Pablo Picasso",
+   "quays": [
+    "22624",
+    "22625",
+    "492312",
+    "497210",
+    "497212"
+   ]
+  },
+  {
+   "id": "42594",
+   "name": "Chemin des Reniers",
+   "quays": [
+    "23289",
+    "23293"
+   ]
+  },
+  {
+   "id": "46327",
+   "name": "Cimetière de Saint-Denis",
+   "quays": [
+    "23312",
+    "23314"
+   ]
+  },
+  {
+   "id": "42763",
+   "name": "Cosmonautes",
+   "quays": [
+    "22628",
+    "22632"
+   ]
+  },
+  {
+   "id": "46115",
+   "name": "Danton",
+   "quays": [
+    "23302",
+    "24427"
+   ]
+  },
+  {
+   "id": "42866",
+   "name": "Drancy - Avenir",
+   "quays": [
+    "23306",
+    "24424"
+   ]
+  },
+  {
+   "id": "47347",
+   "name": "Escadrille Normandie-Niémen",
+   "quays": [
+    "22626",
+    "22627"
+   ]
+  },
+  {
+   "id": "462332",
+   "name": "Gare de Gennevilliers",
+   "quays": [
+    "23281",
+    "23287"
+   ]
+  },
+  {
+   "id": "473310",
+   "name": "Gare de Noisy-le-Sec",
+   "quays": [
+    "22262",
+    "23310"
+   ]
+  },
+  {
+   "id": "462392",
+   "name": "Gare de Saint-Denis",
+   "quays": [
+    "22635",
+    "24431",
+    "42122",
+    "42126"
+   ]
+  },
+  {
+   "id": "47349",
+   "name": "Gaston Roulaud",
+   "quays": [
+    "22261",
+    "23307"
+   ]
+  },
+  {
+   "id": "43373",
+   "name": "Hôpital Avicenne",
+   "quays": [
+    "23297",
+    "23304"
+   ]
+  },
+  {
+   "id": "43375",
+   "name": "Hôpital Delafontaine",
+   "quays": [
+    "460549",
+    "460550"
+   ]
+  },
+  {
+   "id": "43390",
+   "name": "Hôtel de Ville de Bobigny",
+   "quays": [
+    "24425",
+    "37466"
+   ]
+  },
+  {
+   "id": "46120",
+   "name": "Hôtel de ville de la Courneuve",
+   "quays": [
+    "23301",
+    "24428"
+   ]
+  },
+  {
+   "id": "47334",
+   "name": "Jean Rostand",
+   "quays": [
+    "22259",
+    "22260"
+   ]
+  },
+  {
+   "id": "46331",
+   "name": "L'Île-Saint-Denis",
+   "quays": [
+    "23308",
+    "23309"
+   ]
+  },
+  {
+   "id": "42151",
+   "name": "La Courneuve - 8 Mai 1945",
+   "quays": [
+    "22629",
+    "24426"
+   ]
+  },
+  {
+   "id": "46100",
+   "name": "La Courneuve - Six Routes",
+   "quays": [
+    "22630",
+    "22631"
+   ]
+  },
+  {
+   "id": "52382",
+   "name": "La Ferme",
+   "quays": [
+    "23298",
+    "23299"
+   ]
+  },
+  {
+   "id": "47355",
+   "name": "La Noue",
+   "quays": [
+    "23294",
+    "460552"
+   ]
+  },
+  {
+   "id": "46452",
+   "name": "Le Luth",
+   "quays": [
+    "23279",
+    "23285"
+   ]
+  },
+  {
+   "id": "50664",
+   "name": "Le Village",
+   "quays": [
+    "23280",
+    "23288"
+   ]
+  },
+  {
+   "id": "462328",
+   "name": "Les Courtilles",
+   "quays": [
+    "23277",
+    "23278"
+   ]
+  },
+  {
+   "id": "43805",
+   "name": "Libération",
+   "quays": [
+    "23296",
+    "23300"
+   ]
+  },
+  {
+   "id": "46332",
+   "name": "Mairie de Villeneuve-la-Garenne",
+   "quays": [
+    "23290",
+    "23291"
+   ]
+  },
+  {
+   "id": "44095",
+   "name": "Marché de Saint-Denis",
+   "quays": [
+    "22267",
+    "22268",
+    "28846",
+    "490553"
+   ]
+  },
+  {
+   "id": "44125",
+   "name": "Maurice Lachâtre",
+   "quays": [
+    "23295",
+    "23305"
+   ]
+  },
+  {
+   "id": "44252",
+   "name": "Parc des Chanteraines",
+   "quays": [
+    "23286",
+    "460554"
+   ]
+  },
+  {
+   "id": "44325",
+   "name": "Petit Noisy",
+   "quays": [
+    "22263",
+    "23311"
+   ]
+  },
+  {
+   "id": "44471",
+   "name": "Pont de Bondy",
+   "quays": [
+    "22264",
+    "24430"
+   ]
+  },
+  {
+   "id": "46119",
+   "name": "Stade Géo André",
+   "quays": [
+    "23303",
+    "24429"
+   ]
+  },
+  {
+   "id": "44937",
+   "name": "Théâtre Gérard Philipe",
+   "quays": [
+    "22269",
+    "23313"
+   ]
+  },
+  {
+   "id": "46450",
+   "name": "Timbaud",
+   "quays": [
+    "23283",
+    "23284"
+   ]
+  }
+ ],
+ "T2": [
+  {
+   "id": "42315",
+   "name": "Belvédère",
+   "quays": [
+    "22303",
+    "22304"
+   ]
+  },
+  {
+   "id": "47364",
+   "name": "Brimborion",
+   "quays": [
+    "23441",
+    "27464"
+   ]
+  },
+  {
+   "id": "47411",
+   "name": "Charlebourg",
+   "quays": [
+    "23436",
+    "23437"
+   ]
+  },
+  {
+   "id": "479058",
+   "name": "Faubourg de l'Arche",
+   "quays": [
+    "23433",
+    "24432"
+   ]
+  },
+  {
+   "id": "45358",
+   "name": "Henri Farman",
+   "quays": [
+    "460556",
+    "460557"
+   ]
+  },
+  {
+   "id": "473392",
+   "name": "Issy - Val de Seine",
+   "quays": [
+    "25635",
+    "25638"
+   ]
+  },
+  {
+   "id": "47413",
+   "name": "Jacqueline Auriol",
+   "quays": [
+    "23428",
+    "23430"
+   ]
+  },
+  {
+   "id": "43420",
+   "name": "Jacques-Henri Lartigue",
+   "quays": [
+    "23438",
+    "23439"
+   ]
+  },
+  {
+   "id": "462395",
+   "name": "La Défense",
+   "quays": [
+    "25641",
+    "25642"
+   ]
+  },
+  {
+   "id": "47370",
+   "name": "Les Coteaux",
+   "quays": [
+    "22300",
+    "22301"
+   ]
+  },
+  {
+   "id": "43729",
+   "name": "Les Fauvelles",
+   "quays": [
+    "23434",
+    "23435"
+   ]
+  },
+  {
+   "id": "51611",
+   "name": "Les Milons",
+   "quays": [
+    "23442",
+    "23443"
+   ]
+  },
+  {
+   "id": "43765",
+   "name": "Les Moulineaux",
+   "quays": [
+    "22297",
+    "23440"
+   ]
+  },
+  {
+   "id": "44137",
+   "name": "Meudon-sur-Seine",
+   "quays": [
+    "25639",
+    "25640"
+   ]
+  },
+  {
+   "id": "44189",
+   "name": "Musée de Sèvres",
+   "quays": [
+    "22302",
+    "23444"
+   ]
+  },
+  {
+   "id": "44678",
+   "name": "Parc Pierre Lagravère",
+   "quays": [
+    "23427",
+    "23429"
+   ]
+  },
+  {
+   "id": "44249",
+   "name": "Parc de Saint-Cloud",
+   "quays": [
+    "25643",
+    "25644"
+   ]
+  },
+  {
+   "id": "50622",
+   "name": "Pont de Bezons",
+   "quays": [
+    "23445",
+    "25647"
+   ]
+  },
+  {
+   "id": "45356",
+   "name": "Porte d'Issy",
+   "quays": [
+    "25636",
+    "25637"
+   ]
+  },
+  {
+   "id": "473705",
+   "name": "Porte de Versailles",
+   "quays": [
+    "24111",
+    "24114",
+    "25631",
+    "25633"
+   ]
+  },
+  {
+   "id": "462353",
+   "name": "Puteaux",
+   "quays": [
+    "22298",
+    "22299"
+   ]
+  },
+  {
+   "id": "44914",
+   "name": "Suresnes - Longchamp",
+   "quays": [
+    "25645",
+    "25646"
+   ]
+  },
+  {
+   "id": "44917",
+   "name": "Suzanne Lenglen",
+   "quays": [
+    "22295",
+    "22296"
+   ]
+  },
+  {
+   "id": "58494",
+   "name": "Victor Basch",
+   "quays": [
+    "23431",
+    "23432"
+   ]
+  }
+ ],
+ "T3a": [
+  {
+   "id": "45215",
+   "name": "Alexandra David-Néel",
+   "quays": [
+    "24107",
+    "24139"
+   ]
+  },
+  {
+   "id": "45305",
+   "name": "Avenue de France",
+   "quays": [
+    "24123",
+    "24137"
+   ]
+  },
+  {
+   "id": "45357",
+   "name": "Balard",
+   "quays": [
+    "24103",
+    "24108"
+   ]
+  },
+  {
+   "id": "58730",
+   "name": "Baron le Roy",
+   "quays": [
+    "36482",
+    "460561"
+   ]
+  },
+  {
+   "id": "42387",
+   "name": "Brancion",
+   "quays": [
+    "24104",
+    "24121"
+   ]
+  },
+  {
+   "id": "45339",
+   "name": "Cité Universitaire",
+   "quays": [
+    "24100",
+    "24115"
+   ]
+  },
+  {
+   "id": "42844",
+   "name": "Desnouettes",
+   "quays": [
+    "24101",
+    "24116"
+   ]
+  },
+  {
+   "id": "42847",
+   "name": "Didot",
+   "quays": [
+    "24105",
+    "24130"
+   ]
+  },
+  {
+   "id": "43285",
+   "name": "Georges Brassens",
+   "quays": [
+    "24113",
+    "24131"
+   ]
+  },
+  {
+   "id": "43462",
+   "name": "Jean Moulin",
+   "quays": [
+    "24109",
+    "24132"
+   ]
+  },
+  {
+   "id": "58493",
+   "name": "Maryse Bastié",
+   "quays": [
+    "24124",
+    "24141"
+   ]
+  },
+  {
+   "id": "45214",
+   "name": "Montempoivre",
+   "quays": [
+    "24125",
+    "40067"
+   ]
+  },
+  {
+   "id": "45329",
+   "name": "Montsouris",
+   "quays": [
+    "24119",
+    "24122"
+   ]
+  },
+  {
+   "id": "473331",
+   "name": "Pont du Garigliano",
+   "quays": [
+    "24102",
+    "480964"
+   ]
+  },
+  {
+   "id": "473692",
+   "name": "Porte Dorée",
+   "quays": [
+    "24134",
+    "24135"
+   ]
+  },
+  {
+   "id": "44506",
+   "name": "Porte d'Italie",
+   "quays": [
+    "24106",
+    "24117"
+   ]
+  },
+  {
+   "id": "473717",
+   "name": "Porte d'Ivry",
+   "quays": [
+    "24110",
+    "24133"
+   ]
+  },
+  {
+   "id": "473694",
+   "name": "Porte d'Orléans",
+   "quays": [
+    "24118",
+    "460547"
+   ]
+  },
+  {
+   "id": "473680",
+   "name": "Porte de Charenton",
+   "quays": [
+    "24138",
+    "24142"
+   ]
+  },
+  {
+   "id": "473684",
+   "name": "Porte de Choisy",
+   "quays": [
+    "24120",
+    "24126",
+    "478979",
+    "478980"
+   ]
+  },
+  {
+   "id": "473702",
+   "name": "Porte de Vanves",
+   "quays": [
+    "24128",
+    "24129"
+   ]
+  },
+  {
+   "id": "473705",
+   "name": "Porte de Versailles - Parc des Expositions",
+   "quays": [
+    "24111",
+    "24114",
+    "25631",
+    "25633"
+   ]
+  },
+  {
+   "id": "473707",
+   "name": "Porte de Vincennes",
+   "quays": [
+    "24396",
+    "26534",
+    "460560",
+    "460563"
+   ]
+  },
+  {
+   "id": "44550",
+   "name": "Poterne des Peupliers",
+   "quays": [
+    "24127",
+    "24136"
+   ]
+  },
+  {
+   "id": "44892",
+   "name": "Stade Charléty - Porte de Gentilly",
+   "quays": [
+    "24112",
+    "28847"
+   ]
+  }
+ ],
+ "T3b": [
+  {
+   "id": "58502",
+   "name": "Adrienne Bolland",
+   "quays": [
+    "24421",
+    "24422"
+   ]
+  },
+  {
+   "id": "45531",
+   "name": "Angélique Compoint - Porte de Montmartre",
+   "quays": [
+    "462437",
+    "462443"
+   ]
+  },
+  {
+   "id": "490880",
+   "name": "Anna de Noailles",
+   "quays": [
+    "490879",
+    "490881"
+   ]
+  },
+  {
+   "id": "490885",
+   "name": "Anny Flore",
+   "quays": [
+    "490884",
+    "490886"
+   ]
+  },
+  {
+   "id": "58501",
+   "name": "Butte du Chapeau Rouge",
+   "quays": [
+    "24404",
+    "24416"
+   ]
+  },
+  {
+   "id": "45596",
+   "name": "Canal Saint-Denis",
+   "quays": [
+    "24401",
+    "24402"
+   ]
+  },
+  {
+   "id": "45538",
+   "name": "Colette Besson",
+   "quays": [
+    "24412",
+    "24420"
+   ]
+  },
+  {
+   "id": "58500",
+   "name": "Delphine Seyrig",
+   "quays": [
+    "24533",
+    "460562"
+   ]
+  },
+  {
+   "id": "45537",
+   "name": "Diane Arbus - Porte des Poissonniers",
+   "quays": [
+    "462415",
+    "462444"
+   ]
+  },
+  {
+   "id": "58499",
+   "name": "Ella Fitzgerald",
+   "quays": [
+    "24398",
+    "24417"
+   ]
+  },
+  {
+   "id": "45478",
+   "name": "Epinettes - Pouchet",
+   "quays": [
+    "462439",
+    "462442"
+   ]
+  },
+  {
+   "id": "45482",
+   "name": "Honoré De Balzac",
+   "quays": [
+    "462438",
+    "462445"
+   ]
+  },
+  {
+   "id": "45616",
+   "name": "Hôpital Robert Debré",
+   "quays": [
+    "24410",
+    "24418"
+   ]
+  },
+  {
+   "id": "45496",
+   "name": "Marguerite Long",
+   "quays": [
+    "462430",
+    "462440"
+   ]
+  },
+  {
+   "id": "58503",
+   "name": "Marie de Miribel",
+   "quays": [
+    "24394",
+    "24405"
+   ]
+  },
+  {
+   "id": "490877",
+   "name": "Porte Dauphine (Avenue Foch)",
+   "quays": [
+    "490876",
+    "490878"
+   ]
+  },
+  {
+   "id": "490883",
+   "name": "Porte Maillot - Palais des Congrès",
+   "quays": [
+    "490882",
+    "490892"
+   ]
+  },
+  {
+   "id": "44503",
+   "name": "Porte d'Aubervilliers",
+   "quays": [
+    "24407",
+    "24413"
+   ]
+  },
+  {
+   "id": "473453",
+   "name": "Porte de Bagnolet",
+   "quays": [
+    "24414",
+    "24419"
+   ]
+  },
+  {
+   "id": "490891",
+   "name": "Porte de Champerret",
+   "quays": [
+    "490890",
+    "490895"
+   ]
+  },
+  {
+   "id": "473476",
+   "name": "Porte de Clichy - Tribunal de Paris",
+   "quays": [
+    "462429",
+    "462441"
+   ]
+  },
+  {
+   "id": "473685",
+   "name": "Porte de Clignancourt",
+   "quays": [
+    "462414",
+    "462431"
+   ]
+  },
+  {
+   "id": "473697",
+   "name": "Porte de Montreuil",
+   "quays": [
+    "24406",
+    "24408"
+   ]
+  },
+  {
+   "id": "473687",
+   "name": "Porte de Pantin - Parc de la Villette",
+   "quays": [
+    "24403",
+    "24423"
+   ]
+  },
+  {
+   "id": "473689",
+   "name": "Porte de Saint-Ouen",
+   "quays": [
+    "462436",
+    "462446"
+   ]
+  },
+  {
+   "id": "473707",
+   "name": "Porte de Vincennes",
+   "quays": [
+    "24396",
+    "26534",
+    "460560",
+    "460563"
+   ]
+  },
+  {
+   "id": "44517",
+   "name": "Porte de la Chapelle",
+   "quays": [
+    "412987",
+    "412988"
+   ]
+  },
+  {
+   "id": "44518",
+   "name": "Porte de la Villette (Cité des Sciences et de l'industrie)",
+   "quays": [
+    "24399",
+    "29379"
+   ]
+  },
+  {
+   "id": "473736",
+   "name": "Porte des Lilas",
+   "quays": [
+    "24409",
+    "24415"
+   ]
+  },
+  {
+   "id": "473484",
+   "name": "Rosa Parks",
+   "quays": [
+    "24530",
+    "24531"
+   ]
+  },
+  {
+   "id": "490894",
+   "name": "Square Sainte-Odile",
+   "quays": [
+    "490893",
+    "490896"
+   ]
+  },
+  {
+   "id": "45629",
+   "name": "Séverine",
+   "quays": [
+    "24397",
+    "24400"
+   ]
+  },
+  {
+   "id": "490888",
+   "name": "Thérèse Pierre",
+   "quays": [
+    "490887",
+    "490889"
+   ]
+  }
+ ],
+ "T4": [
+  {
+   "id": "462929",
+   "name": "Allée de la Tour-Rendez-vous",
+   "quays": [
+    "471757",
+    "472172"
+   ]
+  },
+  {
+   "id": "478647",
+   "name": "Arboretum",
+   "quays": [
+    "478646",
+    "478651"
+   ]
+  },
+  {
+   "id": "473095",
+   "name": "Aulnay-sous-Bois",
+   "quays": [
+    "472147",
+    "472363"
+   ]
+  },
+  {
+   "id": "473143",
+   "name": "Bondy",
+   "quays": [
+    "471982",
+    "479491"
+   ]
+  },
+  {
+   "id": "477277",
+   "name": "Clichy - Montfermeil",
+   "quays": [
+    "478661",
+    "478664"
+   ]
+  },
+  {
+   "id": "477287",
+   "name": "Clichy-sous-Bois - Mairie",
+   "quays": [
+    "477286",
+    "478663"
+   ]
+  },
+  {
+   "id": "47933",
+   "name": "Freinville Sevran",
+   "quays": [
+    "472197",
+    "472316"
+   ]
+  },
+  {
+   "id": "43128",
+   "name": "Gargan",
+   "quays": [
+    "471825",
+    "472211",
+    "472857"
+   ]
+  },
+  {
+   "id": "43978",
+   "name": "Hôpital de Montfermeil",
+   "quays": [
+    "478656",
+    "478660"
+   ]
+  },
+  {
+   "id": "47936",
+   "name": "L'Abbaye",
+   "quays": [
+    "472077",
+    "472657"
+   ]
+  },
+  {
+   "id": "46516",
+   "name": "Les Coquetiers",
+   "quays": [
+    "471005",
+    "471008"
+   ]
+  },
+  {
+   "id": "46521",
+   "name": "Les Pavillons-sous-Bois",
+   "quays": [
+    "471878",
+    "472503"
+   ]
+  },
+  {
+   "id": "411280",
+   "name": "Lycée Henri Sellier",
+   "quays": [
+    "470693",
+    "472642"
+   ]
+  },
+  {
+   "id": "43430",
+   "name": "Léon Blum",
+   "quays": [
+    "478653",
+    "478658"
+   ]
+  },
+  {
+   "id": "479052",
+   "name": "Maurice Audin",
+   "quays": [
+    "478654",
+    "478657"
+   ]
+  },
+  {
+   "id": "479060",
+   "name": "Notre-Dame-des-Anges",
+   "quays": [
+    "478649",
+    "478652"
+   ]
+  },
+  {
+   "id": "44603",
+   "name": "Remise à Jorelle",
+   "quays": [
+    "471837",
+    "472376"
+   ]
+  },
+  {
+   "id": "43043",
+   "name": "Romain Rolland",
+   "quays": [
+    "478655",
+    "478659"
+   ]
+  },
+  {
+   "id": "411283",
+   "name": "Rougemont Chanteloup",
+   "quays": [
+    "471289",
+    "472618"
+   ]
+  },
+  {
+   "id": "44626",
+   "name": "République - Marx Dormoy",
+   "quays": [
+    "478650",
+    "478662"
+   ]
+  }
+ ],
+ "T5": [
+  {
+   "id": "46345",
+   "name": "Alcide d'Orbigny",
+   "quays": [
+    "28856",
+    "28859"
+   ]
+  },
+  {
+   "id": "58637",
+   "name": "Baudelaire",
+   "quays": [
+    "28866",
+    "28867"
+   ]
+  },
+  {
+   "id": "58640",
+   "name": "Butte Pinson (Parc Régional)",
+   "quays": [
+    "28850",
+    "28853"
+   ]
+  },
+  {
+   "id": "473306",
+   "name": "Garges - Sarcelles",
+   "quays": [
+    "479383",
+    "479384"
+   ]
+  },
+  {
+   "id": "50685",
+   "name": "Guynemer",
+   "quays": [
+    "28864",
+    "28865"
+   ]
+  },
+  {
+   "id": "58639",
+   "name": "Jacques Prévert",
+   "quays": [
+    "28855",
+    "28861"
+   ]
+  },
+  {
+   "id": "58638",
+   "name": "Joncherolles",
+   "quays": [
+    "28849",
+    "28858"
+   ]
+  },
+  {
+   "id": "59018",
+   "name": "Les Cholettes",
+   "quays": [
+    "28874",
+    "28876"
+   ]
+  },
+  {
+   "id": "43013",
+   "name": "Les Flanades",
+   "quays": [
+    "28868",
+    "28872"
+   ]
+  },
+  {
+   "id": "43748",
+   "name": "Lochères",
+   "quays": [
+    "28869",
+    "28870"
+   ]
+  },
+  {
+   "id": "50687",
+   "name": "Mairie de Pierrefitte",
+   "quays": [
+    "28852",
+    "28854"
+   ]
+  },
+  {
+   "id": "44095",
+   "name": "Marché de Saint-Denis",
+   "quays": [
+    "22267",
+    "22268",
+    "28846",
+    "490553"
+   ]
+  },
+  {
+   "id": "44298",
+   "name": "Paul Valéry",
+   "quays": [
+    "28873",
+    "28875"
+   ]
+  },
+  {
+   "id": "46338",
+   "name": "Petit Pierrefitte",
+   "quays": [
+    "28851",
+    "28860"
+   ]
+  },
+  {
+   "id": "50681",
+   "name": "Roger Semât",
+   "quays": [
+    "28862",
+    "28863"
+   ]
+  },
+  {
+   "id": "50686",
+   "name": "Suzanne Valadon",
+   "quays": [
+    "28848",
+    "28857"
+   ]
+  }
+ ],
+ "T6": [
+  {
+   "id": "59221",
+   "name": "Centre de Châtillon",
+   "quays": [
+    "2337",
+    "41952"
+   ]
+  },
+  {
+   "id": "462350",
+   "name": "Châtillon - Montrouge",
+   "quays": [
+    "2336",
+    "482428"
+   ]
+  },
+  {
+   "id": "42846",
+   "name": "Dewoitine",
+   "quays": [
+    "2328",
+    "2335"
+   ]
+  },
+  {
+   "id": "479057",
+   "name": "Division Leclerc",
+   "quays": [
+    "41855",
+    "41856"
+   ]
+  },
+  {
+   "id": "59147",
+   "name": "Georges Millandy",
+   "quays": [
+    "41673",
+    "41674"
+   ]
+  },
+  {
+   "id": "50800",
+   "name": "Georges Pompidou",
+   "quays": [
+    "2343",
+    "2346"
+   ]
+  },
+  {
+   "id": "47746",
+   "name": "Hôpital Béclère",
+   "quays": [
+    "2342",
+    "2344",
+    "486812",
+    "486839"
+   ]
+  },
+  {
+   "id": "44285",
+   "name": "Inovel Parc Nord",
+   "quays": [
+    "2327",
+    "2333"
+   ]
+  },
+  {
+   "id": "43501",
+   "name": "L'Onde (Maison des Arts)",
+   "quays": [
+    "2329",
+    "41852"
+   ]
+  },
+  {
+   "id": "43830",
+   "name": "Louvois",
+   "quays": [
+    "2330",
+    "2334"
+   ]
+  },
+  {
+   "id": "42642",
+   "name": "Mail de la Plaine",
+   "quays": [
+    "2340",
+    "2341"
+   ]
+  },
+  {
+   "id": "42430",
+   "name": "Mairie de Vélizy",
+   "quays": [
+    "2331",
+    "2332"
+   ]
+  },
+  {
+   "id": "42830",
+   "name": "Meudon-la-Forêt",
+   "quays": [
+    "2347",
+    "2348"
+   ]
+  },
+  {
+   "id": "59179",
+   "name": "Parc André Malraux",
+   "quays": [
+    "2338",
+    "41670"
+   ]
+  },
+  {
+   "id": "44300",
+   "name": "Pavé Blanc",
+   "quays": [
+    "2339",
+    "2345"
+   ]
+  },
+  {
+   "id": "44649",
+   "name": "Robert Wagner",
+   "quays": [
+    "41850",
+    "41853"
+   ]
+  },
+  {
+   "id": "44838",
+   "name": "Soleil Levant",
+   "quays": [
+    "41857",
+    "41858"
+   ]
+  },
+  {
+   "id": "59202",
+   "name": "Vauban",
+   "quays": [
+    "41671",
+    "41672"
+   ]
+  },
+  {
+   "id": "473567",
+   "name": "Viroflay - Rive Droite",
+   "quays": [
+    "422039",
+    "422040"
+   ]
+  },
+  {
+   "id": "473569",
+   "name": "Viroflay - Rive Gauche",
+   "quays": [
+    "422037",
+    "422038"
+   ]
+  },
+  {
+   "id": "59053",
+   "name": "Vélizy 2",
+   "quays": [
+    "41851",
+    "41854"
+   ]
+  }
+ ],
+ "T7": [
+  {
+   "id": "58784",
+   "name": "Auguste Perret (Cimetière Parisien)",
+   "quays": [
+    "29897",
+    "35931"
+   ]
+  },
+  {
+   "id": "462747",
+   "name": "Aéroport d'Orly",
+   "quays": [
+    "29894",
+    "35927"
+   ]
+  },
+  {
+   "id": "47694",
+   "name": "Bretagne",
+   "quays": [
+    "29902",
+    "413057"
+   ]
+  },
+  {
+   "id": "58781",
+   "name": "Caroline Aigle (Orlyfret)",
+   "quays": [
+    "29898",
+    "29899"
+   ]
+  },
+  {
+   "id": "47421",
+   "name": "Chevilly-Larue",
+   "quays": [
+    "35929",
+    "35930"
+   ]
+  },
+  {
+   "id": "58782",
+   "name": "Coeur d'Orly",
+   "quays": [
+    "35932",
+    "460558"
+   ]
+  },
+  {
+   "id": "42882",
+   "name": "Domaine Chérioux",
+   "quays": [
+    "29895",
+    "29896"
+   ]
+  },
+  {
+   "id": "58813",
+   "name": "Hélène Boucher (Orlytech)",
+   "quays": [
+    "29893",
+    "35928"
+   ]
+  },
+  {
+   "id": "47688",
+   "name": "La Belle Epine",
+   "quays": [
+    "35937",
+    "35941"
+   ]
+  },
+  {
+   "id": "473468",
+   "name": "La Fraternelle",
+   "quays": [
+    "29900",
+    "35942"
+   ]
+  },
+  {
+   "id": "53692",
+   "name": "Lamartine",
+   "quays": [
+    "35945",
+    "460559"
+   ]
+  },
+  {
+   "id": "47693",
+   "name": "Moulin Vert",
+   "quays": [
+    "29904",
+    "29905"
+   ]
+  },
+  {
+   "id": "57491",
+   "name": "Place de la Logistique",
+   "quays": [
+    "35936",
+    "35940"
+   ]
+  },
+  {
+   "id": "58785",
+   "name": "Porte de Rungis",
+   "quays": [
+    "29901",
+    "35934"
+   ]
+  },
+  {
+   "id": "58786",
+   "name": "Porte de l'Essonne",
+   "quays": [
+    "35926",
+    "462937"
+   ]
+  },
+  {
+   "id": "44994",
+   "name": "Robert Schuman (Parc Silic Centre)",
+   "quays": [
+    "35938",
+    "35943"
+   ]
+  },
+  {
+   "id": "52184",
+   "name": "Saarinen",
+   "quays": [
+    "35935",
+    "35939"
+   ]
+  },
+  {
+   "id": "473766",
+   "name": "Villejuif - Louis Aragon",
+   "quays": [
+    "29903",
+    "35946"
+   ]
+  }
+ ],
+ "T8": [
+  {
+   "id": "59325",
+   "name": "Blumenthal",
+   "quays": [
+    "42105",
+    "42116"
+   ]
+  },
+  {
+   "id": "50572",
+   "name": "César",
+   "quays": [
+    "42132",
+    "42133"
+   ]
+  },
+  {
+   "id": "59326",
+   "name": "Delaunay - Belleville",
+   "quays": [
+    "42117",
+    "42125"
+   ]
+  },
+  {
+   "id": "59249",
+   "name": "Gilbert Bonnemaison",
+   "quays": [
+    "42111",
+    "42113"
+   ]
+  },
+  {
+   "id": "59327",
+   "name": "Jean Vilar",
+   "quays": [
+    "42128",
+    "42131"
+   ]
+  },
+  {
+   "id": "50564",
+   "name": "Lacépède",
+   "quays": [
+    "42106",
+    "42115"
+   ]
+  },
+  {
+   "id": "50566",
+   "name": "Les Béatus",
+   "quays": [
+    "42110",
+    "42114"
+   ]
+  },
+  {
+   "id": "47362",
+   "name": "Les Mobiles",
+   "quays": [
+    "42103",
+    "42107"
+   ]
+  },
+  {
+   "id": "59329",
+   "name": "Pablo Neruda",
+   "quays": [
+    "42130",
+    "42134"
+   ]
+  },
+  {
+   "id": "46334",
+   "name": "Paul Éluard",
+   "quays": [
+    "42119",
+    "42124"
+   ]
+  },
+  {
+   "id": "50567",
+   "name": "Pierre de Geyter",
+   "quays": [
+    "42118",
+    "42121"
+   ]
+  },
+  {
+   "id": "415806",
+   "name": "Rose Bertin",
+   "quays": [
+    "42104",
+    "42108"
+   ]
+  },
+  {
+   "id": "462392",
+   "name": "Saint-Denis - Gare",
+   "quays": [
+    "22635",
+    "24431",
+    "42122",
+    "42126"
+   ]
+  },
+  {
+   "id": "44861",
+   "name": "Saint-Denis - Porte de Paris",
+   "quays": [
+    "42120",
+    "42123"
+   ]
+  },
+  {
+   "id": "462926",
+   "name": "Villetaneuse - Université",
+   "quays": [
+    "42127",
+    "42129",
+    "470851",
+    "472820",
+    "495664",
+    "495665"
+   ]
+  },
+  {
+   "id": "50483",
+   "name": "Épinay - Orgemont",
+   "quays": [
+    "42101",
+    "42109"
+   ]
+  },
+  {
+   "id": "462330",
+   "name": "Épinay-sur-Seine - Gare",
+   "quays": [
+    "42102",
+    "42112",
+    "472920",
+    "472986",
+    "495667"
+   ]
+  }
+ ],
+ "T9": [
+  {
+   "id": "478994",
+   "name": "Beethoven - Concorde",
+   "quays": [
+    "478993",
+    "478996"
+   ]
+  },
+  {
+   "id": "479015",
+   "name": "Camille Groult",
+   "quays": [
+    "478992",
+    "479013"
+   ]
+  },
+  {
+   "id": "479011",
+   "name": "Carle - Darthé",
+   "quays": [
+    "479010",
+    "479012"
+   ]
+  },
+  {
+   "id": "479016",
+   "name": "Christophe Colomb",
+   "quays": [
+    "479008",
+    "479009"
+   ]
+  },
+  {
+   "id": "479017",
+   "name": "Châteaudun - Barbès",
+   "quays": [
+    "479006",
+    "479007"
+   ]
+  },
+  {
+   "id": "479018",
+   "name": "Cimetière Parisien d'Ivry",
+   "quays": [
+    "479004",
+    "479005"
+   ]
+  },
+  {
+   "id": "479019",
+   "name": "Constant Coquelin",
+   "quays": [
+    "479002",
+    "479003"
+   ]
+  },
+  {
+   "id": "479020",
+   "name": "Four - Peary",
+   "quays": [
+    "479000",
+    "479001"
+   ]
+  },
+  {
+   "id": "479021",
+   "name": "Germaine Tailleferre",
+   "quays": [
+    "478998",
+    "478999"
+   ]
+  },
+  {
+   "id": "479014",
+   "name": "La Briqueterie",
+   "quays": [
+    "478991",
+    "478995"
+   ]
+  },
+  {
+   "id": "478984",
+   "name": "Les Saules",
+   "quays": [
+    "478983",
+    "478985"
+   ]
+  },
+  {
+   "id": "479022",
+   "name": "Mairie de Vitry-sur-Seine",
+   "quays": [
+    "478977",
+    "478997"
+   ]
+  },
+  {
+   "id": "479030",
+   "name": "Musée MAC VAL",
+   "quays": [
+    "478975",
+    "478976"
+   ]
+  },
+  {
+   "id": "479023",
+   "name": "Orly - Gaston Viens",
+   "quays": [
+    "478974",
+    "478981"
+   ]
+  },
+  {
+   "id": "473684",
+   "name": "Porte de Choisy",
+   "quays": [
+    "24120",
+    "24126",
+    "478979",
+    "478980"
+   ]
+  },
+  {
+   "id": "479025",
+   "name": "Rouget de Lisle",
+   "quays": [
+    "478978",
+    "478986"
+   ]
+  },
+  {
+   "id": "479026",
+   "name": "Trois Communes",
+   "quays": [
+    "478982",
+    "478990"
+   ]
+  },
+  {
+   "id": "479027",
+   "name": "Verdun - Hoche",
+   "quays": [
+    "478988",
+    "478989"
+   ]
+  },
+  {
+   "id": "479028",
+   "name": "Watteau - Rondenay",
+   "quays": [
+    "478973",
+    "478987"
+   ]
+  }
+ ],
+ "T10": [
+  {
+   "id": "486825",
+   "name": "Cité-Jardin",
+   "quays": [
+    "486824",
+    "486846"
+   ]
+  },
+  {
+   "id": "47746",
+   "name": "Hôpital Béclère",
+   "quays": [
+    "2342",
+    "2344",
+    "486812",
+    "486839"
+   ]
+  },
+  {
+   "id": "486811",
+   "name": "Jardin Parisien",
+   "quays": [
+    "486810",
+    "486840"
+   ]
+  },
+  {
+   "id": "486835",
+   "name": "La Croix de Berny",
+   "quays": [
+    "486834",
+    "486841"
+   ]
+  },
+  {
+   "id": "486833",
+   "name": "LaVallée",
+   "quays": [
+    "486832",
+    "486842"
+   ]
+  },
+  {
+   "id": "486815",
+   "name": "Le Hameau",
+   "quays": [
+    "486814",
+    "486838"
+   ]
+  },
+  {
+   "id": "486827",
+   "name": "Les Peintres",
+   "quays": [
+    "486826",
+    "486845"
+   ]
+  },
+  {
+   "id": "486821",
+   "name": "Malabry",
+   "quays": [
+    "486820",
+    "486848"
+   ]
+  },
+  {
+   "id": "486819",
+   "name": "Noveos",
+   "quays": [
+    "486818",
+    "486836"
+   ]
+  },
+  {
+   "id": "486817",
+   "name": "Parc des Sports",
+   "quays": [
+    "486816",
+    "486837"
+   ]
+  },
+  {
+   "id": "486831",
+   "name": "Petit-Châtenay",
+   "quays": [
+    "486830",
+    "486843"
+   ]
+  },
+  {
+   "id": "486829",
+   "name": "Théâtre La Piscine",
+   "quays": [
+    "486828",
+    "486844"
+   ]
+  },
+  {
+   "id": "486823",
+   "name": "Vallée aux Loups",
+   "quays": [
+    "486822",
+    "486847"
+   ]
+  }
+ ],
+ "T11": [
+  {
+   "id": "426092",
+   "name": "Dugny - La Courneuve",
+   "quays": [
+    "470721",
+    "472210",
+    "495663"
+   ]
+  },
+  {
+   "id": "462335",
+   "name": "Le Bourget",
+   "quays": [
+    "470688",
+    "472194",
+    "495668"
+   ]
+  },
+  {
+   "id": "426089",
+   "name": "Pierrefitte - Stains",
+   "quays": [
+    "471675",
+    "471933"
+   ]
+  },
+  {
+   "id": "462931",
+   "name": "Stains - La Cerisaie",
+   "quays": [
+    "471887",
+    "472968",
+    "495662"
+   ]
+  },
+  {
+   "id": "462926",
+   "name": "Villetaneuse - Université",
+   "quays": [
+    "42127",
+    "42129",
+    "470851",
+    "472820",
+    "495664",
+    "495665"
+   ]
+  },
+  {
+   "id": "462331",
+   "name": "Épinay - Villetaneuse",
+   "quays": [
+    "470874",
+    "472969",
+    "495666"
+   ]
+  },
+  {
+   "id": "462330",
+   "name": "Épinay-sur-Seine",
+   "quays": [
+    "42102",
+    "42112",
+    "472920",
+    "472986",
+    "495667"
+   ]
+  }
+ ],
+ "T12": [
+  {
+   "id": "486974",
+   "name": "Amédée Gordini",
+   "quays": [
+    "486973",
+    "486975"
+   ]
+  },
+  {
+   "id": "486964",
+   "name": "Bois Briard",
+   "quays": [
+    "486963",
+    "486988"
+   ]
+  },
+  {
+   "id": "486968",
+   "name": "Bois de Saint-Eutrope",
+   "quays": [
+    "486967",
+    "486969"
+   ]
+  },
+  {
+   "id": "486958",
+   "name": "Champlan",
+   "quays": [
+    "486957",
+    "486990"
+   ]
+  },
+  {
+   "id": "486893",
+   "name": "Chilly-Mazarin",
+   "quays": [
+    "486892",
+    "486894"
+   ]
+  },
+  {
+   "id": "486977",
+   "name": "Coteaux de l'Orge",
+   "quays": [
+    "486976",
+    "486991"
+   ]
+  },
+  {
+   "id": "486971",
+   "name": "Ferme Neuve",
+   "quays": [
+    "486970",
+    "486972"
+   ]
+  },
+  {
+   "id": "486890",
+   "name": "Gravigny Balizy",
+   "quays": [
+    "486889",
+    "486891"
+   ]
+  },
+  {
+   "id": "486896",
+   "name": "Longjumeau",
+   "quays": [
+    "486895",
+    "486897"
+   ]
+  },
+  {
+   "id": "486884",
+   "name": "Massy - Palaiseau",
+   "quays": [
+    "486883",
+    "494313",
+    "496039"
+   ]
+  },
+  {
+   "id": "486961",
+   "name": "Massy Europe",
+   "quays": [
+    "486960",
+    "486962"
+   ]
+  },
+  {
+   "id": "486979",
+   "name": "Parc du Château",
+   "quays": [
+    "486978",
+    "486980"
+   ]
+  },
+  {
+   "id": "486887",
+   "name": "Petit Vaux",
+   "quays": [
+    "486886",
+    "486888"
+   ]
+  },
+  {
+   "id": "486966",
+   "name": "Traité de Rome",
+   "quays": [
+    "486965",
+    "486994"
+   ]
+  },
+  {
+   "id": "486879",
+   "name": "Épinay-sur-Orge",
+   "quays": [
+    "486878",
+    "486898",
+    "486899"
+   ]
+  },
+  {
+   "id": "486901",
+   "name": "Évry - Courcouronnes",
+   "quays": [
+    "486900",
+    "486902"
+   ]
+  }
+ ],
+ "T13": [
+  {
+   "id": "480935",
+   "name": "Allée Royale",
+   "quays": [
+    "480934",
+    "481074"
+   ]
+  },
+  {
+   "id": "480933",
+   "name": "Bailly",
+   "quays": [
+    "480932",
+    "481073"
+   ]
+  },
+  {
+   "id": "480926",
+   "name": "Camp des Loges",
+   "quays": [
+    "480925",
+    "481068"
+   ]
+  },
+  {
+   "id": "480941",
+   "name": "Fourqueux - Bel Air",
+   "quays": [
+    "480940",
+    "481070"
+   ]
+  },
+  {
+   "id": "480931",
+   "name": "L'Etang - Les Sablons",
+   "quays": [
+    "480930",
+    "481071"
+   ]
+  },
+  {
+   "id": "480937",
+   "name": "Les Portes de Saint-Cyr",
+   "quays": [
+    "480936",
+    "481075"
+   ]
+  },
+  {
+   "id": "480929",
+   "name": "Lisière Pereire",
+   "quays": [
+    "480928",
+    "481069"
+   ]
+  },
+  {
+   "id": "480943",
+   "name": "Mareil-Marly",
+   "quays": [
+    "480942",
+    "481038"
+   ]
+  },
+  {
+   "id": "480939",
+   "name": "Noisy-le-Roi",
+   "quays": [
+    "480938",
+    "481065"
+   ]
+  },
+  {
+   "id": "480909",
+   "name": "Saint-Cyr",
+   "quays": [
+    "480908",
+    "481066",
+    "494486"
+   ]
+  },
+  {
+   "id": "480905",
+   "name": "Saint-Germain-en-Laye",
+   "quays": [
+    "480904",
+    "481067"
+   ]
+  },
+  {
+   "id": "480907",
+   "name": "Saint-Nom-la-Bretèche - Forêt de Marly",
+   "quays": [
+    "480906",
+    "481072"
+   ]
+  }
+ ],
+ "T14": [
+  {
+   "id": "492421",
+   "name": "Couilly - Saint-Germain - Quincy",
+   "quays": [
+    "492420"
+   ]
+  },
+  {
+   "id": "492425",
+   "name": "Crécy-la-Chapelle",
+   "quays": [
+    "492424"
+   ]
+  },
+  {
+   "id": "492417",
+   "name": "Esbly",
+   "quays": [
+    "492416"
+   ]
+  },
+  {
+   "id": "492419",
+   "name": "Montry - Condé",
+   "quays": [
+    "492418"
+   ]
+  },
+  {
+   "id": "492423",
+   "name": "Villiers Montbarbin",
+   "quays": [
+    "492422"
+   ]
+  }
+ ],
+ "1": [
+  {
+   "id": "42213",
+   "name": "Argentine",
+   "quays": [
+    "22088",
+    "463121"
+   ]
+  },
+  {
+   "id": "42288",
+   "name": "Bastille",
+   "quays": [
+    "22010",
+    "22089",
+    "22097",
+    "463000",
+    "463018",
+    "463019"
+   ]
+  },
+  {
+   "id": "42318",
+   "name": "Bérault",
+   "quays": [
+    "22105",
+    "463130"
+   ]
+  },
+  {
+   "id": "42531",
+   "name": "Champs-Élysées - Clemenceau",
+   "quays": [
+    "22090",
+    "22093",
+    "463010",
+    "463011"
+   ]
+  },
+  {
+   "id": "477682",
+   "name": "Charles de Gaulle - Étoile",
+   "quays": [
+    "22086",
+    "22094",
+    "22095",
+    "463013",
+    "463042",
+    "463043"
+   ]
+  },
+  {
+   "id": "42582",
+   "name": "Château de Vincennes",
+   "quays": [
+    "22104",
+    "463149"
+   ]
+  },
+  {
+   "id": "42587",
+   "name": "Châtelet",
+   "quays": [
+    "21959",
+    "21966",
+    "22087",
+    "22092",
+    "22364",
+    "463060",
+    "463079",
+    "463158",
+    "463159",
+    "463160"
+   ]
+  },
+  {
+   "id": "45676",
+   "name": "Concorde",
+   "quays": [
+    "22057",
+    "22085",
+    "22096",
+    "463150",
+    "463151",
+    "463164"
+   ]
+  },
+  {
+   "id": "42962",
+   "name": "Esplanade de la Défense",
+   "quays": [
+    "22102",
+    "463170"
+   ]
+  },
+  {
+   "id": "43026",
+   "name": "Franklin D. Roosevelt",
+   "quays": [
+    "21931",
+    "22082",
+    "463180",
+    "463181"
+   ]
+  },
+  {
+   "id": "43153",
+   "name": "Gare de Lyon",
+   "quays": [
+    "21958",
+    "22083",
+    "463046",
+    "463197"
+   ]
+  },
+  {
+   "id": "43283",
+   "name": "George V",
+   "quays": [
+    "22084",
+    "463185"
+   ]
+  },
+  {
+   "id": "470524",
+   "name": "Hôtel de Ville",
+   "quays": [
+    "21990",
+    "22091",
+    "463061",
+    "463080"
+   ]
+  },
+  {
+   "id": "470548",
+   "name": "La Défense",
+   "quays": [
+    "22101",
+    "463193"
+   ]
+  },
+  {
+   "id": "43785",
+   "name": "Les Sablons",
+   "quays": [
+    "22100",
+    "463217"
+   ]
+  },
+  {
+   "id": "44645",
+   "name": "Louvre - Rivoli",
+   "quays": [
+    "22081",
+    "463218"
+   ]
+  },
+  {
+   "id": "462358",
+   "name": "Nation",
+   "quays": [
+    "21919",
+    "22072",
+    "22073",
+    "22080",
+    "462942",
+    "462943",
+    "463028",
+    "463067"
+   ]
+  },
+  {
+   "id": "44236",
+   "name": "Palais Royal - Musée du Louvre",
+   "quays": [
+    "22079",
+    "22376",
+    "463227",
+    "463249"
+   ]
+  },
+  {
+   "id": "44479",
+   "name": "Pont de Neuilly",
+   "quays": [
+    "22099",
+    "463044"
+   ]
+  },
+  {
+   "id": "44533",
+   "name": "Porte Maillot",
+   "quays": [
+    "22078",
+    "463257"
+   ]
+  },
+  {
+   "id": "44528",
+   "name": "Porte de Vincennes",
+   "quays": [
+    "22077",
+    "463012"
+   ]
+  },
+  {
+   "id": "44637",
+   "name": "Reuilly - Diderot",
+   "quays": [
+    "22076",
+    "22098",
+    "463293",
+    "463294"
+   ]
+  },
+  {
+   "id": "47247",
+   "name": "Saint-Mandé",
+   "quays": [
+    "22103",
+    "463040"
+   ]
+  },
+  {
+   "id": "44881",
+   "name": "Saint-Paul (Le Marais)",
+   "quays": [
+    "22074",
+    "463307"
+   ]
+  },
+  {
+   "id": "45664",
+   "name": "Tuileries",
+   "quays": [
+    "22075",
+    "463041"
+   ]
+  }
+ ],
+ "2": [
+  {
+   "id": "45196",
+   "name": "Alexandre Dumas",
+   "quays": [
+    "22122",
+    "463117"
+   ]
+  },
+  {
+   "id": "42210",
+   "name": "Anvers",
+   "quays": [
+    "22123",
+    "463120"
+   ]
+  },
+  {
+   "id": "42271",
+   "name": "Avron",
+   "quays": [
+    "22124",
+    "463125"
+   ]
+  },
+  {
+   "id": "42280",
+   "name": "Barbès - Rochechouart",
+   "quays": [
+    "22127",
+    "22130",
+    "463093",
+    "463094"
+   ]
+  },
+  {
+   "id": "42311",
+   "name": "Belleville",
+   "quays": [
+    "21998",
+    "22128",
+    "463110",
+    "463111"
+   ]
+  },
+  {
+   "id": "42337",
+   "name": "Blanche",
+   "quays": [
+    "22125",
+    "463113"
+   ]
+  },
+  {
+   "id": "477682",
+   "name": "Charles de Gaulle - Étoile",
+   "quays": [
+    "22086",
+    "22094",
+    "22095",
+    "463013",
+    "463042",
+    "463043"
+   ]
+  },
+  {
+   "id": "42732",
+   "name": "Colonel Fabien",
+   "quays": [
+    "22120",
+    "462984"
+   ]
+  },
+  {
+   "id": "42771",
+   "name": "Courcelles",
+   "quays": [
+    "22121",
+    "463154"
+   ]
+  },
+  {
+   "id": "42772",
+   "name": "Couronnes",
+   "quays": [
+    "22126",
+    "462983"
+   ]
+  },
+  {
+   "id": "43425",
+   "name": "Jaurès",
+   "quays": [
+    "21952",
+    "22118",
+    "24680",
+    "462981",
+    "463074",
+    "463095"
+   ]
+  },
+  {
+   "id": "43524",
+   "name": "La Chapelle",
+   "quays": [
+    "22119",
+    "462982"
+   ]
+  },
+  {
+   "id": "44146",
+   "name": "Monceau",
+   "quays": [
+    "22117",
+    "463240"
+   ]
+  },
+  {
+   "id": "44133",
+   "name": "Ménilmontant",
+   "quays": [
+    "22116",
+    "463243"
+   ]
+  },
+  {
+   "id": "462358",
+   "name": "Nation",
+   "quays": [
+    "21919",
+    "22072",
+    "22073",
+    "22080",
+    "462942",
+    "462943",
+    "463028",
+    "463067"
+   ]
+  },
+  {
+   "id": "44332",
+   "name": "Philippe Auguste",
+   "quays": [
+    "22113",
+    "463230"
+   ]
+  },
+  {
+   "id": "44345",
+   "name": "Pigalle",
+   "quays": [
+    "22040",
+    "22114",
+    "463088",
+    "463089"
+   ]
+  },
+  {
+   "id": "44372",
+   "name": "Place de Clichy",
+   "quays": [
+    "22115",
+    "22129",
+    "463252",
+    "463253"
+   ]
+  },
+  {
+   "id": "44509",
+   "name": "Porte Dauphine",
+   "quays": [
+    "22111",
+    "463256"
+   ]
+  },
+  {
+   "id": "44310",
+   "name": "Père Lachaise",
+   "quays": [
+    "22020",
+    "22112",
+    "463285",
+    "463286"
+   ]
+  },
+  {
+   "id": "44662",
+   "name": "Rome",
+   "quays": [
+    "22110",
+    "463296"
+   ]
+  },
+  {
+   "id": "44901",
+   "name": "Stalingrad",
+   "quays": [
+    "22001",
+    "22107",
+    "22368",
+    "463008",
+    "463009",
+    "463032"
+   ]
+  },
+  {
+   "id": "44931",
+   "name": "Ternes",
+   "quays": [
+    "22108",
+    "463266"
+   ]
+  },
+  {
+   "id": "45020",
+   "name": "Victor Hugo",
+   "quays": [
+    "22109",
+    "463322"
+   ]
+  },
+  {
+   "id": "45056",
+   "name": "Villiers",
+   "quays": [
+    "22027",
+    "22106",
+    "462987",
+    "462988"
+   ]
+  }
+ ],
+ "3": [
+  {
+   "id": "42195",
+   "name": "Anatole France",
+   "quays": [
+    "22036",
+    "463119"
+   ]
+  },
+  {
+   "id": "42230",
+   "name": "Arts et Métiers",
+   "quays": [
+    "21994",
+    "21997",
+    "463108",
+    "463122"
+   ]
+  },
+  {
+   "id": "45101",
+   "name": "Bourse",
+   "quays": [
+    "22033",
+    "463090"
+   ]
+  },
+  {
+   "id": "42972",
+   "name": "Europe",
+   "quays": [
+    "22032",
+    "463069"
+   ]
+  },
+  {
+   "id": "47890",
+   "name": "Gallieni",
+   "quays": [
+    "22037",
+    "463174"
+   ]
+  },
+  {
+   "id": "43055",
+   "name": "Gambetta",
+   "quays": [
+    "21945",
+    "21950",
+    "462991",
+    "462997"
+   ]
+  },
+  {
+   "id": "462375",
+   "name": "Havre-Caumartin",
+   "quays": [
+    "21906",
+    "21926",
+    "463188",
+    "463189"
+   ]
+  },
+  {
+   "id": "51613",
+   "name": "Louise Michel",
+   "quays": [
+    "22034",
+    "463210"
+   ]
+  },
+  {
+   "id": "59370",
+   "name": "Malesherbes",
+   "quays": [
+    "22031",
+    "463068"
+   ]
+  },
+  {
+   "id": "42237",
+   "name": "Opéra",
+   "quays": [
+    "22030",
+    "22195",
+    "22381",
+    "463244",
+    "463245",
+    "463246"
+   ]
+  },
+  {
+   "id": "58725",
+   "name": "Parmentier",
+   "quays": [
+    "22019",
+    "463250"
+   ]
+  },
+  {
+   "id": "462376",
+   "name": "Pereire",
+   "quays": [
+    "22021",
+    "463228"
+   ]
+  },
+  {
+   "id": "473676",
+   "name": "Pont de Levallois - Bécon",
+   "quays": [
+    "22035",
+    "462985"
+   ]
+  },
+  {
+   "id": "44510",
+   "name": "Porte de Bagnolet",
+   "quays": [
+    "22022",
+    "463276"
+   ]
+  },
+  {
+   "id": "44511",
+   "name": "Porte de Champerret",
+   "quays": [
+    "22023",
+    "463258"
+   ]
+  },
+  {
+   "id": "44310",
+   "name": "Père Lachaise",
+   "quays": [
+    "22020",
+    "22112",
+    "463285",
+    "463286"
+   ]
+  },
+  {
+   "id": "44587",
+   "name": "Quatre Septembre",
+   "quays": [
+    "22024",
+    "462989"
+   ]
+  },
+  {
+   "id": "45194",
+   "name": "Rue Saint-Maur",
+   "quays": [
+    "22025",
+    "463297"
+   ]
+  },
+  {
+   "id": "44600",
+   "name": "Réaumur - Sébastopol",
+   "quays": [
+    "22018",
+    "22142",
+    "463072",
+    "463091"
+   ]
+  },
+  {
+   "id": "44617",
+   "name": "République",
+   "quays": [
+    "21902",
+    "21903",
+    "21918",
+    "21937",
+    "22199",
+    "462946",
+    "462960",
+    "462961",
+    "462962",
+    "462963"
+   ]
+  },
+  {
+   "id": "462374",
+   "name": "Saint-Lazare",
+   "quays": [
+    "21962",
+    "21963",
+    "21964",
+    "22218",
+    "462969",
+    "462970",
+    "462971",
+    "462972"
+   ]
+  },
+  {
+   "id": "44825",
+   "name": "Sentier",
+   "quays": [
+    "22029",
+    "462986"
+   ]
+  },
+  {
+   "id": "44924",
+   "name": "Temple",
+   "quays": [
+    "22026",
+    "463316"
+   ]
+  },
+  {
+   "id": "45056",
+   "name": "Villiers",
+   "quays": [
+    "22027",
+    "22106",
+    "462987",
+    "462988"
+   ]
+  },
+  {
+   "id": "45508",
+   "name": "Wagram",
+   "quays": [
+    "22028",
+    "463070"
+   ]
+  }
+ ],
+ "3bis": [
+  {
+   "id": "43055",
+   "name": "Gambetta",
+   "quays": [
+    "21945",
+    "21950",
+    "462991",
+    "462997"
+   ]
+  },
+  {
+   "id": "45630",
+   "name": "Pelleport",
+   "quays": [
+    "21948",
+    "462990"
+   ]
+  },
+  {
+   "id": "44529",
+   "name": "Porte des Lilas",
+   "quays": [
+    "21947",
+    "21949",
+    "463262",
+    "463263"
+   ]
+  },
+  {
+   "id": "44864",
+   "name": "Saint-Fargeau",
+   "quays": [
+    "21946",
+    "463071"
+   ]
+  }
+ ],
+ "4": [
+  {
+   "id": "42175",
+   "name": "Alésia",
+   "quays": [
+    "22154",
+    "463118"
+   ]
+  },
+  {
+   "id": "483280",
+   "name": "Bagneux - Lucie Aubrac",
+   "quays": [
+    "483279",
+    "483314",
+    "483423"
+   ]
+  },
+  {
+   "id": "483278",
+   "name": "Barbara",
+   "quays": [
+    "483277",
+    "483313"
+   ]
+  },
+  {
+   "id": "42280",
+   "name": "Barbès - Rochechouart",
+   "quays": [
+    "22127",
+    "22130",
+    "463093",
+    "463094"
+   ]
+  },
+  {
+   "id": "42585",
+   "name": "Château Rouge",
+   "quays": [
+    "22152",
+    "463148"
+   ]
+  },
+  {
+   "id": "42579",
+   "name": "Château d'Eau",
+   "quays": [
+    "22153",
+    "462979"
+   ]
+  },
+  {
+   "id": "42587",
+   "name": "Châtelet",
+   "quays": [
+    "21959",
+    "21966",
+    "22087",
+    "22092",
+    "22364",
+    "463060",
+    "463079",
+    "463158",
+    "463159",
+    "463160"
+   ]
+  },
+  {
+   "id": "42639",
+   "name": "Cité",
+   "quays": [
+    "22150",
+    "463161"
+   ]
+  },
+  {
+   "id": "462351",
+   "name": "Denfert-Rochereau",
+   "quays": [
+    "22151",
+    "22158",
+    "463103",
+    "463104"
+   ]
+  },
+  {
+   "id": "43138",
+   "name": "Gare de l'Est",
+   "quays": [
+    "22013",
+    "22148",
+    "22387",
+    "463001",
+    "463021",
+    "463022"
+   ]
+  },
+  {
+   "id": "462941",
+   "name": "Gare du Nord",
+   "quays": [
+    "22007",
+    "22149",
+    "463182",
+    "463183"
+   ]
+  },
+  {
+   "id": "417675",
+   "name": "Les Halles",
+   "quays": [
+    "22146",
+    "463208"
+   ]
+  },
+  {
+   "id": "45904",
+   "name": "Mairie de Montrouge",
+   "quays": [
+    "26602",
+    "463222"
+   ]
+  },
+  {
+   "id": "44075",
+   "name": "Marcadet - Poissonniers",
+   "quays": [
+    "22052",
+    "22132",
+    "462973",
+    "462974"
+   ]
+  },
+  {
+   "id": "58578",
+   "name": "Montparnasse Bienvenue",
+   "quays": [
+    "22038",
+    "22143",
+    "22156",
+    "22157",
+    "462954",
+    "462955",
+    "462980",
+    "462996"
+   ]
+  },
+  {
+   "id": "44183",
+   "name": "Mouton-Duvernet",
+   "quays": [
+    "22144",
+    "463242"
+   ]
+  },
+  {
+   "id": "58716",
+   "name": "Odéon",
+   "quays": [
+    "21978",
+    "22145",
+    "462995",
+    "462998"
+   ]
+  },
+  {
+   "id": "44508",
+   "name": "Porte d'Orléans",
+   "quays": [
+    "22140",
+    "463092"
+   ]
+  },
+  {
+   "id": "44515",
+   "name": "Porte de Clignancourt",
+   "quays": [
+    "22141",
+    "463073"
+   ]
+  },
+  {
+   "id": "45314",
+   "name": "Raspail",
+   "quays": [
+    "22131",
+    "22155",
+    "463291",
+    "463292"
+   ]
+  },
+  {
+   "id": "44600",
+   "name": "Réaumur - Sébastopol",
+   "quays": [
+    "22018",
+    "22142",
+    "463072",
+    "463091"
+   ]
+  },
+  {
+   "id": "44799",
+   "name": "Saint-Germain-des-Prés",
+   "quays": [
+    "22136",
+    "462993"
+   ]
+  },
+  {
+   "id": "462369",
+   "name": "Saint-Michel",
+   "quays": [
+    "22137",
+    "463306"
+   ]
+  },
+  {
+   "id": "44885",
+   "name": "Saint-Placide",
+   "quays": [
+    "22138",
+    "463308"
+   ]
+  },
+  {
+   "id": "45120",
+   "name": "Saint-Sulpice",
+   "quays": [
+    "22139",
+    "462992"
+   ]
+  },
+  {
+   "id": "44833",
+   "name": "Simplon",
+   "quays": [
+    "22133",
+    "463310"
+   ]
+  },
+  {
+   "id": "44909",
+   "name": "Strasbourg - Saint-Denis",
+   "quays": [
+    "21920",
+    "22134",
+    "22159",
+    "463264",
+    "463312",
+    "463313"
+   ]
+  },
+  {
+   "id": "44997",
+   "name": "Vavin",
+   "quays": [
+    "22135",
+    "463016"
+   ]
+  },
+  {
+   "id": "44970",
+   "name": "Étienne Marcel",
+   "quays": [
+    "22147",
+    "463171"
+   ]
+  }
+ ],
+ "5": [
+  {
+   "id": "42288",
+   "name": "Bastille",
+   "quays": [
+    "22010",
+    "22089",
+    "22097",
+    "463000",
+    "463018",
+    "463019"
+   ]
+  },
+  {
+   "id": "42345",
+   "name": "Bobigny - Pablo Picasso",
+   "quays": [
+    "22015",
+    "463131"
+   ]
+  },
+  {
+   "id": "42344",
+   "name": "Bobigny-Pantin - Raymond Queneau",
+   "quays": [
+    "22014",
+    "463002"
+   ]
+  },
+  {
+   "id": "42390",
+   "name": "Bréguet-Sabin",
+   "quays": [
+    "22008",
+    "463138"
+   ]
+  },
+  {
+   "id": "42426",
+   "name": "Campo-Formio",
+   "quays": [
+    "22009",
+    "463020"
+   ]
+  },
+  {
+   "id": "462352",
+   "name": "Gare d'Austerlitz",
+   "quays": [
+    "21967",
+    "21981",
+    "463023",
+    "463024"
+   ]
+  },
+  {
+   "id": "43138",
+   "name": "Gare de l'Est",
+   "quays": [
+    "22013",
+    "22148",
+    "22387",
+    "463001",
+    "463021",
+    "463022"
+   ]
+  },
+  {
+   "id": "462941",
+   "name": "Gare du Nord",
+   "quays": [
+    "22007",
+    "22149",
+    "463182",
+    "463183"
+   ]
+  },
+  {
+   "id": "43364",
+   "name": "Hoche",
+   "quays": [
+    "22017",
+    "463017"
+   ]
+  },
+  {
+   "id": "43417",
+   "name": "Jacques Bonsergent",
+   "quays": [
+    "22011",
+    "463191"
+   ]
+  },
+  {
+   "id": "43425",
+   "name": "Jaurès",
+   "quays": [
+    "21952",
+    "22118",
+    "24680",
+    "462981",
+    "463074",
+    "463095"
+   ]
+  },
+  {
+   "id": "45581",
+   "name": "Laumière",
+   "quays": [
+    "22012",
+    "462999"
+   ]
+  },
+  {
+   "id": "45193",
+   "name": "Oberkampf",
+   "quays": [
+    "21905",
+    "21925",
+    "463054",
+    "463059"
+   ]
+  },
+  {
+   "id": "44227",
+   "name": "Ourcq",
+   "quays": [
+    "22005",
+    "463027"
+   ]
+  },
+  {
+   "id": "44371",
+   "name": "Place d'Italie",
+   "quays": [
+    "22006",
+    "22168",
+    "22365",
+    "463003",
+    "463025",
+    "463026"
+   ]
+  },
+  {
+   "id": "44521",
+   "name": "Porte de Pantin",
+   "quays": [
+    "22003",
+    "463280"
+   ]
+  },
+  {
+   "id": "44583",
+   "name": "Quai de la Rapée",
+   "quays": [
+    "22004",
+    "463289"
+   ]
+  },
+  {
+   "id": "44641",
+   "name": "Richard-Lenoir",
+   "quays": [
+    "22002",
+    "463096"
+   ]
+  },
+  {
+   "id": "44617",
+   "name": "République",
+   "quays": [
+    "21902",
+    "21903",
+    "21918",
+    "21937",
+    "22199",
+    "462946",
+    "462960",
+    "462961",
+    "462962",
+    "462963"
+   ]
+  },
+  {
+   "id": "44875",
+   "name": "Saint-Marcel",
+   "quays": [
+    "22000",
+    "463097"
+   ]
+  },
+  {
+   "id": "44901",
+   "name": "Stalingrad",
+   "quays": [
+    "22001",
+    "22107",
+    "22368",
+    "463008",
+    "463009",
+    "463032"
+   ]
+  },
+  {
+   "id": "42949",
+   "name": "Église de Pantin",
+   "quays": [
+    "22016",
+    "463178"
+   ]
+  }
+ ],
+ "6": [
+  {
+   "id": "45222",
+   "name": "Bel-Air",
+   "quays": [
+    "22177",
+    "463127"
+   ]
+  },
+  {
+   "id": "58728",
+   "name": "Bercy",
+   "quays": [
+    "21957",
+    "22178",
+    "463128",
+    "463129"
+   ]
+  },
+  {
+   "id": "45340",
+   "name": "Bir-Hakeim",
+   "quays": [
+    "22179",
+    "463005"
+   ]
+  },
+  {
+   "id": "42359",
+   "name": "Boissière",
+   "quays": [
+    "22180",
+    "463114"
+   ]
+  },
+  {
+   "id": "42419",
+   "name": "Cambronne",
+   "quays": [
+    "22176",
+    "463140"
+   ]
+  },
+  {
+   "id": "477682",
+   "name": "Charles de Gaulle - Étoile",
+   "quays": [
+    "22086",
+    "22094",
+    "22095",
+    "463013",
+    "463042",
+    "463043"
+   ]
+  },
+  {
+   "id": "45267",
+   "name": "Chevaleret",
+   "quays": [
+    "22174",
+    "463147"
+   ]
+  },
+  {
+   "id": "45274",
+   "name": "Corvisart",
+   "quays": [
+    "22175",
+    "463105"
+   ]
+  },
+  {
+   "id": "45229",
+   "name": "Daumesnil",
+   "quays": [
+    "22181",
+    "22184",
+    "463168",
+    "463169"
+   ]
+  },
+  {
+   "id": "462351",
+   "name": "Denfert-Rochereau",
+   "quays": [
+    "22151",
+    "22158",
+    "463103",
+    "463104"
+   ]
+  },
+  {
+   "id": "42869",
+   "name": "Dugommier",
+   "quays": [
+    "22182",
+    "463075"
+   ]
+  },
+  {
+   "id": "42871",
+   "name": "Dupleix",
+   "quays": [
+    "22171",
+    "463099"
+   ]
+  },
+  {
+   "id": "45313",
+   "name": "Edgar Quinet",
+   "quays": [
+    "22172",
+    "463100"
+   ]
+  },
+  {
+   "id": "45276",
+   "name": "Glacière",
+   "quays": [
+    "22173",
+    "463186"
+   ]
+  },
+  {
+   "id": "43498",
+   "name": "Kléber",
+   "quays": [
+    "22170",
+    "463102"
+   ]
+  },
+  {
+   "id": "43566",
+   "name": "La Motte-Picquet - Grenelle",
+   "quays": [
+    "21969",
+    "22162",
+    "22183",
+    "463194",
+    "463201",
+    "463202"
+   ]
+  },
+  {
+   "id": "58578",
+   "name": "Montparnasse Bienvenue",
+   "quays": [
+    "22038",
+    "22143",
+    "22156",
+    "22157",
+    "462954",
+    "462955",
+    "462980",
+    "462996"
+   ]
+  },
+  {
+   "id": "462358",
+   "name": "Nation",
+   "quays": [
+    "21919",
+    "22072",
+    "22073",
+    "22080",
+    "462942",
+    "462943",
+    "463028",
+    "463067"
+   ]
+  },
+  {
+   "id": "44192",
+   "name": "Nationale",
+   "quays": [
+    "22169",
+    "463004"
+   ]
+  },
+  {
+   "id": "45417",
+   "name": "Passy",
+   "quays": [
+    "22165",
+    "463101"
+   ]
+  },
+  {
+   "id": "44273",
+   "name": "Pasteur",
+   "quays": [
+    "22039",
+    "22166",
+    "462947",
+    "462948"
+   ]
+  },
+  {
+   "id": "44334",
+   "name": "Picpus",
+   "quays": [
+    "22167",
+    "463098"
+   ]
+  },
+  {
+   "id": "44371",
+   "name": "Place d'Italie",
+   "quays": [
+    "22006",
+    "22168",
+    "22365",
+    "463003",
+    "463025",
+    "463026"
+   ]
+  },
+  {
+   "id": "44582",
+   "name": "Quai de la Gare",
+   "quays": [
+    "22161",
+    "463288"
+   ]
+  },
+  {
+   "id": "45314",
+   "name": "Raspail",
+   "quays": [
+    "22131",
+    "22155",
+    "463291",
+    "463292"
+   ]
+  },
+  {
+   "id": "45315",
+   "name": "Saint-Jacques",
+   "quays": [
+    "22160",
+    "463305"
+   ]
+  },
+  {
+   "id": "44829",
+   "name": "Sèvres-Lecourbe",
+   "quays": [
+    "22163",
+    "463314"
+   ]
+  },
+  {
+   "id": "44962",
+   "name": "Trocadéro",
+   "quays": [
+    "21917",
+    "22164",
+    "463268",
+    "463318"
+   ]
+  }
+ ],
+ "7": [
+  {
+   "id": "46492",
+   "name": "Aubervilliers - Pantin - Quatre Chemins",
+   "quays": [
+    "22394",
+    "463031"
+   ]
+  },
+  {
+   "id": "42414",
+   "name": "Cadet",
+   "quays": [
+    "22390",
+    "463139"
+   ]
+  },
+  {
+   "id": "42461",
+   "name": "Censier - Daubenton",
+   "quays": [
+    "22391",
+    "463157"
+   ]
+  },
+  {
+   "id": "42589",
+   "name": "Chaussée d'Antin - La Fayette",
+   "quays": [
+    "21932",
+    "22388",
+    "463144",
+    "463145"
+   ]
+  },
+  {
+   "id": "479053",
+   "name": "Château Landon",
+   "quays": [
+    "22367",
+    "463006"
+   ]
+  },
+  {
+   "id": "42587",
+   "name": "Châtelet",
+   "quays": [
+    "21959",
+    "21966",
+    "22087",
+    "22092",
+    "22364",
+    "463060",
+    "463079",
+    "463158",
+    "463159",
+    "463160"
+   ]
+  },
+  {
+   "id": "45598",
+   "name": "Corentin Cariou",
+   "quays": [
+    "22389",
+    "463152"
+   ]
+  },
+  {
+   "id": "42780",
+   "name": "Crimée",
+   "quays": [
+    "22392",
+    "463155"
+   ]
+  },
+  {
+   "id": "47891",
+   "name": "Fort d'Aubervilliers",
+   "quays": [
+    "22393",
+    "463179"
+   ]
+  },
+  {
+   "id": "43138",
+   "name": "Gare de l'Est",
+   "quays": [
+    "22013",
+    "22148",
+    "22387",
+    "463001",
+    "463021",
+    "463022"
+   ]
+  },
+  {
+   "id": "43493",
+   "name": "Jussieu",
+   "quays": [
+    "21968",
+    "22386",
+    "463077",
+    "463078"
+   ]
+  },
+  {
+   "id": "470546",
+   "name": "La Courneuve - 8 Mai 1945",
+   "quays": [
+    "22395",
+    "463200"
+   ]
+  },
+  {
+   "id": "43643",
+   "name": "Le Kremlin-Bicêtre",
+   "quays": [
+    "22398",
+    "463107"
+   ]
+  },
+  {
+   "id": "43656",
+   "name": "Le Peletier",
+   "quays": [
+    "22382",
+    "463206"
+   ]
+  },
+  {
+   "id": "43737",
+   "name": "Les Gobelins",
+   "quays": [
+    "22383",
+    "463216"
+   ]
+  },
+  {
+   "id": "43823",
+   "name": "Louis Blanc",
+   "quays": [
+    "22384",
+    "24681",
+    "463033",
+    "463034"
+   ]
+  },
+  {
+   "id": "44051",
+   "name": "Mairie d'Ivry",
+   "quays": [
+    "22396",
+    "463220"
+   ]
+  },
+  {
+   "id": "44057",
+   "name": "Maison Blanche",
+   "quays": [
+    "22385",
+    "463224",
+    "490841",
+    "490848"
+   ]
+  },
+  {
+   "id": "42237",
+   "name": "Opéra",
+   "quays": [
+    "22030",
+    "22195",
+    "22381",
+    "463244",
+    "463245",
+    "463246"
+   ]
+  },
+  {
+   "id": "44236",
+   "name": "Palais Royal - Musée du Louvre",
+   "quays": [
+    "22079",
+    "22376",
+    "463227",
+    "463249"
+   ]
+  },
+  {
+   "id": "44343",
+   "name": "Pierre et Marie Curie",
+   "quays": [
+    "22397",
+    "463251"
+   ]
+  },
+  {
+   "id": "44435",
+   "name": "Place Monge",
+   "quays": [
+    "22366",
+    "463106"
+   ]
+  },
+  {
+   "id": "44371",
+   "name": "Place d'Italie",
+   "quays": [
+    "22006",
+    "22168",
+    "22365",
+    "463003",
+    "463025",
+    "463026"
+   ]
+  },
+  {
+   "id": "45165",
+   "name": "Poissonnière",
+   "quays": [
+    "22377",
+    "463255"
+   ]
+  },
+  {
+   "id": "44487",
+   "name": "Pont Marie (Cité des Arts)",
+   "quays": [
+    "22378",
+    "463231"
+   ]
+  },
+  {
+   "id": "44491",
+   "name": "Pont Neuf",
+   "quays": [
+    "22379",
+    "463232"
+   ]
+  },
+  {
+   "id": "473456",
+   "name": "Porte d'Italie",
+   "quays": [
+    "22380",
+    "463235"
+   ]
+  },
+  {
+   "id": "44507",
+   "name": "Porte d'Ivry",
+   "quays": [
+    "22372",
+    "463029"
+   ]
+  },
+  {
+   "id": "44513",
+   "name": "Porte de Choisy",
+   "quays": [
+    "22373",
+    "463030"
+   ]
+  },
+  {
+   "id": "473461",
+   "name": "Porte de la Villette",
+   "quays": [
+    "22374",
+    "463007"
+   ]
+  },
+  {
+   "id": "44579",
+   "name": "Pyramides",
+   "quays": [
+    "21960",
+    "22375",
+    "463283",
+    "463284"
+   ]
+  },
+  {
+   "id": "44643",
+   "name": "Riquet",
+   "quays": [
+    "22371",
+    "463295"
+   ]
+  },
+  {
+   "id": "44901",
+   "name": "Stalingrad",
+   "quays": [
+    "22001",
+    "22107",
+    "22368",
+    "463008",
+    "463009",
+    "463032"
+   ]
+  },
+  {
+   "id": "44911",
+   "name": "Sully - Morland",
+   "quays": [
+    "22369",
+    "463265"
+   ]
+  },
+  {
+   "id": "43411",
+   "name": "Tolbiac",
+   "quays": [
+    "22370",
+    "463267"
+   ]
+  },
+  {
+   "id": "45049",
+   "name": "Villejuif - Louis Aragon",
+   "quays": [
+    "22400",
+    "463269"
+   ]
+  },
+  {
+   "id": "47826",
+   "name": "Villejuif Léo Lagrange",
+   "quays": [
+    "22399",
+    "463323"
+   ]
+  },
+  {
+   "id": "58471",
+   "name": "Villejuif Paul Vaillant-Couturier",
+   "quays": [
+    "22401",
+    "463324"
+   ]
+  }
+ ],
+ "7bis": [
+  {
+   "id": "58767",
+   "name": "Bolivar",
+   "quays": [
+    "24685",
+    "463132"
+   ]
+  },
+  {
+   "id": "42369",
+   "name": "Botzaris",
+   "quays": [
+    "24686",
+    "463134"
+   ]
+  },
+  {
+   "id": "45609",
+   "name": "Buttes Chaumont",
+   "quays": [
+    "24683",
+    "463156"
+   ]
+  },
+  {
+   "id": "42822",
+   "name": "Danube",
+   "quays": [
+    "24687"
+   ]
+  },
+  {
+   "id": "43425",
+   "name": "Jaurès",
+   "quays": [
+    "21952",
+    "22118",
+    "24680",
+    "462981",
+    "463074",
+    "463095"
+   ]
+  },
+  {
+   "id": "43823",
+   "name": "Louis Blanc",
+   "quays": [
+    "22384",
+    "24681",
+    "463033",
+    "463034"
+   ]
+  },
+  {
+   "id": "44396",
+   "name": "Place des Fêtes",
+   "quays": [
+    "21951",
+    "24682",
+    "463254"
+   ]
+  },
+  {
+   "id": "45617",
+   "name": "Pré-Saint-Gervais",
+   "quays": [
+    "24684",
+    "463282"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "id": "463354",
+   "name": "Balard",
+   "quays": [
+    "22186",
+    "463051"
+   ]
+  },
+  {
+   "id": "42288",
+   "name": "Bastille",
+   "quays": [
+    "22010",
+    "22089",
+    "22097",
+    "463000",
+    "463018",
+    "463019"
+   ]
+  },
+  {
+   "id": "45100",
+   "name": "Bonne Nouvelle",
+   "quays": [
+    "21933",
+    "22198",
+    "463115",
+    "463133"
+   ]
+  },
+  {
+   "id": "42370",
+   "name": "Boucicaut",
+   "quays": [
+    "22188",
+    "463135"
+   ]
+  },
+  {
+   "id": "42545",
+   "name": "Charenton - Écoles",
+   "quays": [
+    "22210",
+    "463142"
+   ]
+  },
+  {
+   "id": "45097",
+   "name": "Chemin Vert",
+   "quays": [
+    "22202",
+    "463146"
+   ]
+  },
+  {
+   "id": "42734",
+   "name": "Commerce",
+   "quays": [
+    "22190",
+    "463162"
+   ]
+  },
+  {
+   "id": "45676",
+   "name": "Concorde",
+   "quays": [
+    "22057",
+    "22085",
+    "22096",
+    "463150",
+    "463151",
+    "463164"
+   ]
+  },
+  {
+   "id": "45712",
+   "name": "Créteil - L'Échat",
+   "quays": [
+    "22211",
+    "463166"
+   ]
+  },
+  {
+   "id": "42778",
+   "name": "Créteil - Préfecture",
+   "quays": [
+    "22213",
+    "463056"
+   ]
+  },
+  {
+   "id": "42779",
+   "name": "Créteil - Université",
+   "quays": [
+    "22212",
+    "463167"
+   ]
+  },
+  {
+   "id": "45229",
+   "name": "Daumesnil",
+   "quays": [
+    "22181",
+    "22184",
+    "463168",
+    "463169"
+   ]
+  },
+  {
+   "id": "42980",
+   "name": "Faidherbe - Chaligny",
+   "quays": [
+    "22204",
+    "463172"
+   ]
+  },
+  {
+   "id": "58727",
+   "name": "Filles du Calvaire",
+   "quays": [
+    "22200",
+    "463048"
+   ]
+  },
+  {
+   "id": "42984",
+   "name": "Félix Faure",
+   "quays": [
+    "22189",
+    "463163"
+   ]
+  },
+  {
+   "id": "43310",
+   "name": "Grands Boulevards",
+   "quays": [
+    "21909",
+    "22197",
+    "463049",
+    "463058"
+   ]
+  },
+  {
+   "id": "43407",
+   "name": "Invalides",
+   "quays": [
+    "22185",
+    "22193",
+    "463198",
+    "463199",
+    "495052"
+   ]
+  },
+  {
+   "id": "43566",
+   "name": "La Motte-Picquet - Grenelle",
+   "quays": [
+    "21969",
+    "22162",
+    "22183",
+    "463194",
+    "463201",
+    "463202"
+   ]
+  },
+  {
+   "id": "43409",
+   "name": "La Tour-Maubourg",
+   "quays": [
+    "22192",
+    "463204"
+   ]
+  },
+  {
+   "id": "43674",
+   "name": "Ledru-Rollin",
+   "quays": [
+    "22203",
+    "463195"
+   ]
+  },
+  {
+   "id": "43811",
+   "name": "Liberté",
+   "quays": [
+    "22209",
+    "463209"
+   ]
+  },
+  {
+   "id": "45363",
+   "name": "Lourmel",
+   "quays": [
+    "22187",
+    "463211"
+   ]
+  },
+  {
+   "id": "43898",
+   "name": "Madeleine",
+   "quays": [
+    "21961",
+    "21965",
+    "22194",
+    "463063",
+    "463064",
+    "463081"
+   ]
+  },
+  {
+   "id": "44067",
+   "name": "Maisons-Alfort - Les Juilliottes",
+   "quays": [
+    "22216",
+    "463015"
+   ]
+  },
+  {
+   "id": "44066",
+   "name": "Maisons-Alfort - Stade",
+   "quays": [
+    "22215",
+    "463225"
+   ]
+  },
+  {
+   "id": "44140",
+   "name": "Michel Bizot",
+   "quays": [
+    "22206",
+    "463226"
+   ]
+  },
+  {
+   "id": "44160",
+   "name": "Montgallet",
+   "quays": [
+    "22205",
+    "463241"
+   ]
+  },
+  {
+   "id": "42237",
+   "name": "Opéra",
+   "quays": [
+    "22030",
+    "22195",
+    "22381",
+    "463244",
+    "463245",
+    "463246"
+   ]
+  },
+  {
+   "id": "44453",
+   "name": "Pointe du Lac",
+   "quays": [
+    "21784",
+    "463057"
+   ]
+  },
+  {
+   "id": "44532",
+   "name": "Porte Dorée",
+   "quays": [
+    "22207",
+    "463050"
+   ]
+  },
+  {
+   "id": "44512",
+   "name": "Porte de Charenton",
+   "quays": [
+    "22208",
+    "463277"
+   ]
+  },
+  {
+   "id": "44637",
+   "name": "Reuilly - Diderot",
+   "quays": [
+    "22076",
+    "22098",
+    "463293",
+    "463294"
+   ]
+  },
+  {
+   "id": "44642",
+   "name": "Richelieu - Drouot",
+   "quays": [
+    "21921",
+    "22196",
+    "463036",
+    "463037"
+   ]
+  },
+  {
+   "id": "44617",
+   "name": "République",
+   "quays": [
+    "21902",
+    "21903",
+    "21918",
+    "21937",
+    "22199",
+    "462946",
+    "462960",
+    "462961",
+    "462962",
+    "462963"
+   ]
+  },
+  {
+   "id": "45208",
+   "name": "Saint-Sébastien - Froissart",
+   "quays": [
+    "22201",
+    "463309"
+   ]
+  },
+  {
+   "id": "44909",
+   "name": "Strasbourg - Saint-Denis",
+   "quays": [
+    "21920",
+    "22134",
+    "22159",
+    "463264",
+    "463312",
+    "463313"
+   ]
+  },
+  {
+   "id": "42885",
+   "name": "École Militaire",
+   "quays": [
+    "22191",
+    "463177"
+   ]
+  },
+  {
+   "id": "42889",
+   "name": "École Vétérinaire de Maisons-Alfort",
+   "quays": [
+    "22214",
+    "463047"
+   ]
+  }
+ ],
+ "9": [
+  {
+   "id": "42182",
+   "name": "Alma - Marceau",
+   "quays": [
+    "21935",
+    "463052"
+   ]
+  },
+  {
+   "id": "42334",
+   "name": "Billancourt",
+   "quays": [
+    "21939",
+    "463035"
+   ]
+  },
+  {
+   "id": "45100",
+   "name": "Bonne Nouvelle",
+   "quays": [
+    "21933",
+    "22198",
+    "463115",
+    "463133"
+   ]
+  },
+  {
+   "id": "42410",
+   "name": "Buzenval",
+   "quays": [
+    "25084",
+    "463039"
+   ]
+  },
+  {
+   "id": "42560",
+   "name": "Charonne",
+   "quays": [
+    "21934",
+    "463143"
+   ]
+  },
+  {
+   "id": "42589",
+   "name": "Chaussée d'Antin - La Fayette",
+   "quays": [
+    "21932",
+    "22388",
+    "463144",
+    "463145"
+   ]
+  },
+  {
+   "id": "42789",
+   "name": "Croix de Chavaux",
+   "quays": [
+    "21943",
+    "463176"
+   ]
+  },
+  {
+   "id": "42977",
+   "name": "Exelmans",
+   "quays": [
+    "21930",
+    "462956"
+   ]
+  },
+  {
+   "id": "43026",
+   "name": "Franklin D. Roosevelt",
+   "quays": [
+    "21931",
+    "22082",
+    "463180",
+    "463181"
+   ]
+  },
+  {
+   "id": "43310",
+   "name": "Grands Boulevards",
+   "quays": [
+    "21909",
+    "22197",
+    "463049",
+    "463058"
+   ]
+  },
+  {
+   "id": "462375",
+   "name": "Havre-Caumartin",
+   "quays": [
+    "21906",
+    "21926",
+    "463188",
+    "463189"
+   ]
+  },
+  {
+   "id": "43395",
+   "name": "Iéna",
+   "quays": [
+    "21927",
+    "463190"
+   ]
+  },
+  {
+   "id": "43423",
+   "name": "Jasmin",
+   "quays": [
+    "21928",
+    "463038"
+   ]
+  },
+  {
+   "id": "43567",
+   "name": "La Muette",
+   "quays": [
+    "21929",
+    "463203"
+   ]
+  },
+  {
+   "id": "44052",
+   "name": "Mairie de Montreuil",
+   "quays": [
+    "21941",
+    "463221"
+   ]
+  },
+  {
+   "id": "44072",
+   "name": "Maraîchers",
+   "quays": [
+    "21936",
+    "463215"
+   ]
+  },
+  {
+   "id": "47021",
+   "name": "Marcel Sembat",
+   "quays": [
+    "21940",
+    "462914"
+   ]
+  },
+  {
+   "id": "44138",
+   "name": "Michel-Ange - Auteuil",
+   "quays": [
+    "21907",
+    "21922",
+    "463238"
+   ]
+  },
+  {
+   "id": "44139",
+   "name": "Michel-Ange - Molitor",
+   "quays": [
+    "21904",
+    "21923",
+    "463239"
+   ]
+  },
+  {
+   "id": "43511",
+   "name": "Miromesnil",
+   "quays": [
+    "21924",
+    "22224",
+    "462957",
+    "474397"
+   ]
+  },
+  {
+   "id": "462358",
+   "name": "Nation",
+   "quays": [
+    "21919",
+    "22072",
+    "22073",
+    "22080",
+    "462942",
+    "462943",
+    "463028",
+    "463067"
+   ]
+  },
+  {
+   "id": "45193",
+   "name": "Oberkampf",
+   "quays": [
+    "21905",
+    "21925",
+    "463054",
+    "463059"
+   ]
+  },
+  {
+   "id": "44481",
+   "name": "Pont de Sèvres",
+   "quays": [
+    "21938",
+    "463233"
+   ]
+  },
+  {
+   "id": "44520",
+   "name": "Porte de Montreuil",
+   "quays": [
+    "21913",
+    "463279"
+   ]
+  },
+  {
+   "id": "44524",
+   "name": "Porte de Saint-Cloud",
+   "quays": [
+    "21914",
+    "463259"
+   ]
+  },
+  {
+   "id": "44594",
+   "name": "Ranelagh",
+   "quays": [
+    "21915",
+    "463290"
+   ]
+  },
+  {
+   "id": "44642",
+   "name": "Richelieu - Drouot",
+   "quays": [
+    "21921",
+    "22196",
+    "463036",
+    "463037"
+   ]
+  },
+  {
+   "id": "44650",
+   "name": "Robespierre",
+   "quays": [
+    "21942",
+    "463053"
+   ]
+  },
+  {
+   "id": "44461",
+   "name": "Rue de la Pompe",
+   "quays": [
+    "21908",
+    "463055"
+   ]
+  },
+  {
+   "id": "425987",
+   "name": "Rue des Boulets",
+   "quays": [
+    "22442",
+    "463298"
+   ]
+  },
+  {
+   "id": "44617",
+   "name": "République",
+   "quays": [
+    "21902",
+    "21903",
+    "21918",
+    "21937",
+    "22199",
+    "462946",
+    "462960",
+    "462961",
+    "462962",
+    "462963"
+   ]
+  },
+  {
+   "id": "45205",
+   "name": "Saint-Ambroise",
+   "quays": [
+    "21910",
+    "463299"
+   ]
+  },
+  {
+   "id": "44857",
+   "name": "Saint-Augustin",
+   "quays": [
+    "21911",
+    "463300"
+   ]
+  },
+  {
+   "id": "44884",
+   "name": "Saint-Philippe-du-Roule",
+   "quays": [
+    "21912",
+    "462915"
+   ]
+  },
+  {
+   "id": "44909",
+   "name": "Strasbourg - Saint-Denis",
+   "quays": [
+    "21920",
+    "22134",
+    "22159",
+    "463264",
+    "463312",
+    "463313"
+   ]
+  },
+  {
+   "id": "44962",
+   "name": "Trocadéro",
+   "quays": [
+    "21917",
+    "22164",
+    "463268",
+    "463318"
+   ]
+  },
+  {
+   "id": "45065",
+   "name": "Voltaire",
+   "quays": [
+    "21916",
+    "463325"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "id": "42265",
+   "name": "Avenue Émile Zola",
+   "quays": [
+    "21987",
+    "463124"
+   ]
+  },
+  {
+   "id": "42380",
+   "name": "Boulogne Jean Jaurès",
+   "quays": [
+    "21988",
+    "463137"
+   ]
+  },
+  {
+   "id": "42381",
+   "name": "Boulogne Pont de Saint-Cloud",
+   "quays": [
+    "21989",
+    "463136"
+   ]
+  },
+  {
+   "id": "42435",
+   "name": "Cardinal Lemoine",
+   "quays": [
+    "21984",
+    "463141"
+   ]
+  },
+  {
+   "id": "42543",
+   "name": "Chardon Lagache",
+   "quays": [
+    "21985"
+   ]
+  },
+  {
+   "id": "42557",
+   "name": "Charles Michels",
+   "quays": [
+    "21986",
+    "463076"
+   ]
+  },
+  {
+   "id": "42674",
+   "name": "Cluny - La Sorbonne",
+   "quays": [
+    "21983",
+    "462944"
+   ]
+  },
+  {
+   "id": "42874",
+   "name": "Duroc",
+   "quays": [
+    "21970",
+    "22229",
+    "463083",
+    "463084"
+   ]
+  },
+  {
+   "id": "462352",
+   "name": "Gare d'Austerlitz",
+   "quays": [
+    "21967",
+    "21981",
+    "463023",
+    "463024"
+   ]
+  },
+  {
+   "id": "462371",
+   "name": "Javel - André Citroën",
+   "quays": [
+    "21972",
+    "462958"
+   ]
+  },
+  {
+   "id": "43493",
+   "name": "Jussieu",
+   "quays": [
+    "21968",
+    "22386",
+    "463077",
+    "463078"
+   ]
+  },
+  {
+   "id": "43566",
+   "name": "La Motte-Picquet - Grenelle",
+   "quays": [
+    "21969",
+    "22162",
+    "22183",
+    "463194",
+    "463201",
+    "463202"
+   ]
+  },
+  {
+   "id": "59379",
+   "name": "Mabillon",
+   "quays": [
+    "21973",
+    "462994"
+   ]
+  },
+  {
+   "id": "44119",
+   "name": "Maubert - Mutualité",
+   "quays": [
+    "21975",
+    "463237"
+   ]
+  },
+  {
+   "id": "44138",
+   "name": "Michel-Ange - Auteuil",
+   "quays": [
+    "21907",
+    "21922",
+    "463238"
+   ]
+  },
+  {
+   "id": "44139",
+   "name": "Michel-Ange - Molitor",
+   "quays": [
+    "21904",
+    "21923",
+    "463239"
+   ]
+  },
+  {
+   "id": "45430",
+   "name": "Mirabeau",
+   "quays": [
+    "21982"
+   ]
+  },
+  {
+   "id": "58716",
+   "name": "Odéon",
+   "quays": [
+    "21978",
+    "22145",
+    "462995",
+    "462998"
+   ]
+  },
+  {
+   "id": "44504",
+   "name": "Porte d'Auteuil",
+   "quays": [
+    "21974",
+    "463234"
+   ]
+  },
+  {
+   "id": "44828",
+   "name": "Sèvres - Babylone",
+   "quays": [
+    "21976",
+    "21980",
+    "462966",
+    "462967"
+   ]
+  },
+  {
+   "id": "51612",
+   "name": "Ségur",
+   "quays": [
+    "21979",
+    "463315"
+   ]
+  },
+  {
+   "id": "45116",
+   "name": "Vaneau",
+   "quays": [
+    "21977",
+    "462959"
+   ]
+  },
+  {
+   "id": "42947",
+   "name": "Église d'Auteuil",
+   "quays": [
+    "21971"
+   ]
+  }
+ ],
+ "11": [
+  {
+   "id": "42230",
+   "name": "Arts et Métiers",
+   "quays": [
+    "21994",
+    "21997",
+    "463108",
+    "463122"
+   ]
+  },
+  {
+   "id": "42311",
+   "name": "Belleville",
+   "quays": [
+    "21998",
+    "22128",
+    "463110",
+    "463111"
+   ]
+  },
+  {
+   "id": "42587",
+   "name": "Châtelet",
+   "quays": [
+    "21959",
+    "21966",
+    "22087",
+    "22092",
+    "22364",
+    "463060",
+    "463079",
+    "463158",
+    "463159",
+    "463160"
+   ]
+  },
+  {
+   "id": "490771",
+   "name": "Coteaux Beauclair",
+   "quays": [
+    "490770",
+    "490792"
+   ]
+  },
+  {
+   "id": "43298",
+   "name": "Goncourt",
+   "quays": [
+    "21996",
+    "463187"
+   ]
+  },
+  {
+   "id": "470524",
+   "name": "Hôtel de Ville",
+   "quays": [
+    "21990",
+    "22091",
+    "463061",
+    "463080"
+   ]
+  },
+  {
+   "id": "43483",
+   "name": "Jourdain",
+   "quays": [
+    "21995",
+    "463192"
+   ]
+  },
+  {
+   "id": "490769",
+   "name": "La Dhuys",
+   "quays": [
+    "490768",
+    "490791"
+   ]
+  },
+  {
+   "id": "44055",
+   "name": "Mairie des Lilas",
+   "quays": [
+    "21999",
+    "463223"
+   ]
+  },
+  {
+   "id": "490767",
+   "name": "Montreuil - Hôpital",
+   "quays": [
+    "490766",
+    "490789"
+   ]
+  },
+  {
+   "id": "44396",
+   "name": "Place des Fêtes",
+   "quays": [
+    "21951",
+    "24682",
+    "463254"
+   ]
+  },
+  {
+   "id": "44529",
+   "name": "Porte des Lilas",
+   "quays": [
+    "21947",
+    "21949",
+    "463262",
+    "463263"
+   ]
+  },
+  {
+   "id": "44580",
+   "name": "Pyrénées",
+   "quays": [
+    "21991",
+    "463287"
+   ]
+  },
+  {
+   "id": "44593",
+   "name": "Rambuteau",
+   "quays": [
+    "21992",
+    "462945"
+   ]
+  },
+  {
+   "id": "490765",
+   "name": "Romainville - Carnot",
+   "quays": [
+    "490764",
+    "490788"
+   ]
+  },
+  {
+   "id": "490773",
+   "name": "Rosny-Bois-Perrier",
+   "quays": [
+    "490772",
+    "490793"
+   ]
+  },
+  {
+   "id": "44617",
+   "name": "République",
+   "quays": [
+    "21902",
+    "21903",
+    "21918",
+    "21937",
+    "22199",
+    "462946",
+    "462960",
+    "462961",
+    "462962",
+    "462963"
+   ]
+  },
+  {
+   "id": "490763",
+   "name": "Serge Gainsbourg",
+   "quays": [
+    "490762",
+    "490787"
+   ]
+  },
+  {
+   "id": "44923",
+   "name": "Télégraphe",
+   "quays": [
+    "21993",
+    "463319"
+   ]
+  }
+ ],
+ "12": [
+  {
+   "id": "42155",
+   "name": "Abbesses",
+   "quays": [
+    "22059",
+    "463116"
+   ]
+  },
+  {
+   "id": "483901",
+   "name": "Aimé Césaire",
+   "quays": [
+    "483900",
+    "483903"
+   ]
+  },
+  {
+   "id": "45704",
+   "name": "Assemblée Nationale",
+   "quays": [
+    "22060",
+    "463123"
+   ]
+  },
+  {
+   "id": "45676",
+   "name": "Concorde",
+   "quays": [
+    "22057",
+    "22085",
+    "22096",
+    "463150",
+    "463151",
+    "463164"
+   ]
+  },
+  {
+   "id": "42751",
+   "name": "Convention",
+   "quays": [
+    "22058",
+    "462949"
+   ]
+  },
+  {
+   "id": "42759",
+   "name": "Corentin Celton",
+   "quays": [
+    "22061",
+    "463153"
+   ]
+  },
+  {
+   "id": "42981",
+   "name": "Falguière",
+   "quays": [
+    "22056",
+    "463173"
+   ]
+  },
+  {
+   "id": "58497",
+   "name": "Front Populaire",
+   "quays": [
+    "24679",
+    "463082"
+   ]
+  },
+  {
+   "id": "479055",
+   "name": "Jules Joffrin",
+   "quays": [
+    "22054",
+    "463065"
+   ]
+  },
+  {
+   "id": "43600",
+   "name": "Lamarck - Caulaincourt",
+   "quays": [
+    "22055",
+    "463205"
+   ]
+  },
+  {
+   "id": "43898",
+   "name": "Madeleine",
+   "quays": [
+    "21961",
+    "21965",
+    "22194",
+    "463063",
+    "463064",
+    "463081"
+   ]
+  },
+  {
+   "id": "483899",
+   "name": "Mairie d'Aubervilliers",
+   "quays": [
+    "483898",
+    "483904"
+   ]
+  },
+  {
+   "id": "44050",
+   "name": "Mairie d'Issy",
+   "quays": [
+    "22062",
+    "463219"
+   ]
+  },
+  {
+   "id": "44075",
+   "name": "Marcadet - Poissonniers",
+   "quays": [
+    "22052",
+    "22132",
+    "462973",
+    "462974"
+   ]
+  },
+  {
+   "id": "44113",
+   "name": "Marx Dormoy",
+   "quays": [
+    "22053",
+    "463236"
+   ]
+  },
+  {
+   "id": "58578",
+   "name": "Montparnasse Bienvenue",
+   "quays": [
+    "22038",
+    "22143",
+    "22156",
+    "22157",
+    "462954",
+    "462955",
+    "462980",
+    "462996"
+   ]
+  },
+  {
+   "id": "44210",
+   "name": "Notre-Dame-de-Lorette",
+   "quays": [
+    "22050",
+    "463062"
+   ]
+  },
+  {
+   "id": "44211",
+   "name": "Notre-Dame-des-Champs",
+   "quays": [
+    "22051",
+    "462965"
+   ]
+  },
+  {
+   "id": "44273",
+   "name": "Pasteur",
+   "quays": [
+    "22039",
+    "22166",
+    "462947",
+    "462948"
+   ]
+  },
+  {
+   "id": "44345",
+   "name": "Pigalle",
+   "quays": [
+    "22040",
+    "22114",
+    "463088",
+    "463089"
+   ]
+  },
+  {
+   "id": "49515",
+   "name": "Porte de Versailles",
+   "quays": [
+    "22042",
+    "463261"
+   ]
+  },
+  {
+   "id": "473459",
+   "name": "Porte de la Chapelle",
+   "quays": [
+    "22041",
+    "463281"
+   ]
+  },
+  {
+   "id": "44609",
+   "name": "Rennes",
+   "quays": [
+    "22049",
+    "462968"
+   ]
+  },
+  {
+   "id": "58717",
+   "name": "Rue du Bac",
+   "quays": [
+    "22043",
+    "462950"
+   ]
+  },
+  {
+   "id": "44867",
+   "name": "Saint-Georges",
+   "quays": [
+    "22044",
+    "463304"
+   ]
+  },
+  {
+   "id": "462374",
+   "name": "Saint-Lazare",
+   "quays": [
+    "21962",
+    "21963",
+    "21964",
+    "22218",
+    "462969",
+    "462970",
+    "462971",
+    "462972"
+   ]
+  },
+  {
+   "id": "44840",
+   "name": "Solférino",
+   "quays": [
+    "22045",
+    "463311"
+   ]
+  },
+  {
+   "id": "44828",
+   "name": "Sèvres - Babylone",
+   "quays": [
+    "21976",
+    "21980",
+    "462966",
+    "462967"
+   ]
+  },
+  {
+   "id": "45170",
+   "name": "Trinité - d'Estienne d'Orves",
+   "quays": [
+    "22046",
+    "463317"
+   ]
+  },
+  {
+   "id": "44995",
+   "name": "Vaugirard",
+   "quays": [
+    "22047",
+    "463321"
+   ]
+  },
+  {
+   "id": "45060",
+   "name": "Volontaires",
+   "quays": [
+    "22048",
+    "462964"
+   ]
+  }
+ ],
+ "13": [
+  {
+   "id": "42231",
+   "name": "Asnières - Gennevilliers - Les Courtilles",
+   "quays": [
+    "22233",
+    "463109"
+   ]
+  },
+  {
+   "id": "463329",
+   "name": "Basilique de Saint-Denis",
+   "quays": [
+    "22240",
+    "463126"
+   ]
+  },
+  {
+   "id": "45487",
+   "name": "Brochant",
+   "quays": [
+    "22231",
+    "462978"
+   ]
+  },
+  {
+   "id": "42447",
+   "name": "Carrefour Pleyel",
+   "quays": [
+    "22239",
+    "462976",
+    "495051"
+   ]
+  },
+  {
+   "id": "42531",
+   "name": "Champs-Élysées - Clemenceau",
+   "quays": [
+    "22090",
+    "22093",
+    "463010",
+    "463011"
+   ]
+  },
+  {
+   "id": "42588",
+   "name": "Châtillon - Montrouge",
+   "quays": [
+    "22237",
+    "463087",
+    "495053",
+    "496645"
+   ]
+  },
+  {
+   "id": "42874",
+   "name": "Duroc",
+   "quays": [
+    "21970",
+    "22229",
+    "463083",
+    "463084"
+   ]
+  },
+  {
+   "id": "43042",
+   "name": "Gabriel Péri",
+   "quays": [
+    "22234",
+    "462953"
+   ]
+  },
+  {
+   "id": "43252",
+   "name": "Garibaldi",
+   "quays": [
+    "22244",
+    "462977"
+   ]
+  },
+  {
+   "id": "43046",
+   "name": "Gaîté",
+   "quays": [
+    "22230",
+    "463184"
+   ]
+  },
+  {
+   "id": "43333",
+   "name": "Guy Môquet",
+   "quays": [
+    "22228",
+    "462952"
+   ]
+  },
+  {
+   "id": "43407",
+   "name": "Invalides",
+   "quays": [
+    "22185",
+    "22193",
+    "463198",
+    "463199",
+    "495052"
+   ]
+  },
+  {
+   "id": "43548",
+   "name": "La Fourche",
+   "quays": [
+    "22227",
+    "462975",
+    "478395"
+   ]
+  },
+  {
+   "id": "43693",
+   "name": "Les Agnettes",
+   "quays": [
+    "22232",
+    "463207"
+   ]
+  },
+  {
+   "id": "43814",
+   "name": "Liège",
+   "quays": [
+    "22225",
+    "463066"
+   ]
+  },
+  {
+   "id": "44012",
+   "name": "Mairie de Clichy",
+   "quays": [
+    "22238",
+    "463086"
+   ]
+  },
+  {
+   "id": "43969",
+   "name": "Mairie de Saint-Ouen",
+   "quays": [
+    "22243",
+    "463212",
+    "480290",
+    "480330"
+   ]
+  },
+  {
+   "id": "413433",
+   "name": "Malakoff - Plateau de Vanves",
+   "quays": [
+    "22235",
+    "463213"
+   ]
+  },
+  {
+   "id": "44069",
+   "name": "Malakoff - Rue Étienne Dolet",
+   "quays": [
+    "22236",
+    "463214"
+   ]
+  },
+  {
+   "id": "43511",
+   "name": "Miromesnil",
+   "quays": [
+    "21924",
+    "22224",
+    "462957",
+    "474397"
+   ]
+  },
+  {
+   "id": "58578",
+   "name": "Montparnasse Bienvenue",
+   "quays": [
+    "22038",
+    "22143",
+    "22156",
+    "22157",
+    "462954",
+    "462955",
+    "462980",
+    "462996"
+   ]
+  },
+  {
+   "id": "44316",
+   "name": "Pernety",
+   "quays": [
+    "22222",
+    "463229"
+   ]
+  },
+  {
+   "id": "44372",
+   "name": "Place de Clichy",
+   "quays": [
+    "22115",
+    "22129",
+    "463252",
+    "463253"
+   ]
+  },
+  {
+   "id": "45322",
+   "name": "Plaisance",
+   "quays": [
+    "22223",
+    "463085"
+   ]
+  },
+  {
+   "id": "473477",
+   "name": "Porte de Clichy",
+   "quays": [
+    "22219",
+    "463278",
+    "480531",
+    "480541"
+   ]
+  },
+  {
+   "id": "44525",
+   "name": "Porte de Saint-Ouen",
+   "quays": [
+    "22220",
+    "462951"
+   ]
+  },
+  {
+   "id": "44526",
+   "name": "Porte de Vanves",
+   "quays": [
+    "22221",
+    "463260"
+   ]
+  },
+  {
+   "id": "473458",
+   "name": "Saint-Denis - Porte de Paris",
+   "quays": [
+    "22241",
+    "463301"
+   ]
+  },
+  {
+   "id": "44860",
+   "name": "Saint-Denis - Université",
+   "quays": [
+    "22242",
+    "463302"
+   ]
+  },
+  {
+   "id": "45139",
+   "name": "Saint-François-Xavier",
+   "quays": [
+    "22217",
+    "463303"
+   ]
+  },
+  {
+   "id": "462374",
+   "name": "Saint-Lazare",
+   "quays": [
+    "21962",
+    "21963",
+    "21964",
+    "22218",
+    "462969",
+    "462970",
+    "462971",
+    "462972"
+   ]
+  },
+  {
+   "id": "45131",
+   "name": "Varenne",
+   "quays": [
+    "22226",
+    "463320"
+   ]
+  }
+ ],
+ "14": [
+  {
+   "id": "490909",
+   "name": "Aéroport d'Orly",
+   "quays": [
+    "490908",
+    "490917"
+   ]
+  },
+  {
+   "id": "58728",
+   "name": "Bercy",
+   "quays": [
+    "21957",
+    "22178",
+    "463128",
+    "463129"
+   ]
+  },
+  {
+   "id": "473111",
+   "name": "Bibliothèque François Mitterrand",
+   "quays": [
+    "21955",
+    "463112"
+   ]
+  },
+  {
+   "id": "490836",
+   "name": "Chevilly-Larue (Marché International)",
+   "quays": [
+    "490835",
+    "490851"
+   ]
+  },
+  {
+   "id": "42587",
+   "name": "Châtelet",
+   "quays": [
+    "21959",
+    "21966",
+    "22087",
+    "22092",
+    "22364",
+    "463060",
+    "463079",
+    "463158",
+    "463159",
+    "463160"
+   ]
+  },
+  {
+   "id": "45234",
+   "name": "Cour Saint-Emilion",
+   "quays": [
+    "21956",
+    "463165"
+   ]
+  },
+  {
+   "id": "43153",
+   "name": "Gare de Lyon",
+   "quays": [
+    "21958",
+    "22083",
+    "463046",
+    "463197"
+   ]
+  },
+  {
+   "id": "490840",
+   "name": "Hôpital Bicêtre",
+   "quays": [
+    "490839",
+    "490849"
+   ]
+  },
+  {
+   "id": "490838",
+   "name": "L'Haÿ-les-Roses",
+   "quays": [
+    "490837",
+    "490850"
+   ]
+  },
+  {
+   "id": "43898",
+   "name": "Madeleine",
+   "quays": [
+    "21961",
+    "21965",
+    "22194",
+    "463063",
+    "463064",
+    "463081"
+   ]
+  },
+  {
+   "id": "43969",
+   "name": "Mairie de Saint-Ouen",
+   "quays": [
+    "22243",
+    "463212",
+    "480290",
+    "480330"
+   ]
+  },
+  {
+   "id": "44057",
+   "name": "Maison Blanche",
+   "quays": [
+    "22385",
+    "463224",
+    "490841",
+    "490848"
+   ]
+  },
+  {
+   "id": "479056",
+   "name": "Olympiades",
+   "quays": [
+    "21954",
+    "463045"
+   ]
+  },
+  {
+   "id": "480287",
+   "name": "Pont Cardinet",
+   "quays": [
+    "480286",
+    "480340"
+   ]
+  },
+  {
+   "id": "473477",
+   "name": "Porte de Clichy",
+   "quays": [
+    "22219",
+    "463278",
+    "480531",
+    "480541"
+   ]
+  },
+  {
+   "id": "44579",
+   "name": "Pyramides",
+   "quays": [
+    "21960",
+    "22375",
+    "463283",
+    "463284"
+   ]
+  },
+  {
+   "id": "490775",
+   "name": "Saint-Denis - Pleyel",
+   "quays": [
+    "490774",
+    "490794"
+   ]
+  },
+  {
+   "id": "462374",
+   "name": "Saint-Lazare",
+   "quays": [
+    "21962",
+    "21963",
+    "21964",
+    "22218",
+    "462969",
+    "462970",
+    "462971",
+    "462972"
+   ]
+  },
+  {
+   "id": "480289",
+   "name": "Saint-Ouen",
+   "quays": [
+    "480288",
+    "480341"
+   ]
+  },
+  {
+   "id": "490834",
+   "name": "Thiais - Orly (Pont de Rungis)",
+   "quays": [
+    "490833",
+    "490852"
+   ]
+  },
+  {
+   "id": "490907",
+   "name": "Villejuif - Gustave Roussy",
+   "quays": [
+    "490906",
+    "490916"
+   ]
+  }
+ ]
+}
