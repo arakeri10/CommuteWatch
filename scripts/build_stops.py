@@ -1,11 +1,11 @@
-"""Build app/datamanagement/stops.json: the stops of every line known by CommuteWatch, with their names.
+"""Build app/data/stops.json: the stops of every line known by CommuteWatch, with their names.
 
 PRIM gives stops as identifiers only, in two formats:
 - trains (RER, Transilien): STIF:StopArea:SP:<stop area>:  (one per station)
 - metro and tram:           STIF:StopPoint:Q:<quay>:       (one per direction; BP instead of
                                                            Q on some tram lines)
 
-Both are grouped by stop area ("zone d'arrêt") using the Île-de-France Mobilités open datamanagement:
+Both are grouped by stop area ("zone d'arrêt") using the Île-de-France Mobilités open data:
 - arrets-lignes: the stops of each line, with their name;
 - arrets: the quays of each stop area. Every quay of a station is kept, because arrets-lignes
   does not list all of them.
@@ -18,14 +18,14 @@ Run it again when lines or stations change:
 """
 
 import json
-from pathlib import Path
+from importlib.resources import files
 
 import httpx
 
 from app.config.config import Config
 
 DATASETS = "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets"
-OUTPUT = Path(__file__).parent.parent / "app" / "data" / "stops.json"
+OUTPUT = files("app") / "data" / "stops.json"
 
 
 def export(client: httpx.Client, dataset: str, where: str, select: str) -> list[dict]:

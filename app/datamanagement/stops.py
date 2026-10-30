@@ -10,9 +10,9 @@ The datamanagement comes from app/data/stops.json, built by scripts/build_stops.
 import json
 import unicodedata
 from functools import cache
-from pathlib import Path
+from importlib.resources import files
 
-DATA = Path(__file__).parent / "data" / "stops.json"
+DATA = files("app") / "data" / "stops.json"
 
 
 def _normalize(name: str) -> str:
