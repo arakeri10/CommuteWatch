@@ -3,7 +3,7 @@
 from collections.abc import Collection
 from datetime import datetime
 
-from app.delay import compute_delay
+from app.datamanagement.delay import compute_delay
 
 # A pass is shown as delayed from this many minutes late, as on station displays.
 DELAYED_FROM_MINUTES = 1
