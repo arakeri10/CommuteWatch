@@ -1,13 +1,13 @@
 import pytest
 
-from app.delay import compute_delay
+from app.datamanagement.delay import compute_delay
 
 # Rules tested here:
 # - inputs are SIRI timestamps (ISO 8601) as returned by PRIM, e.g. "2026-10-07T08:42:00.000Z"
 # - result is a whole number of minutes: positive = late, negative = early
 # - partial minutes are truncated toward zero (4 min 59 s late -> 4)
 # - a missing timestamp (None or "") means the delay is unknown -> None
-# - an unreadable timestamp is a bug in the data -> ValueError
+# - an unreadable timestamp is a bug in the datamanagement -> ValueError
 
 
 @pytest.mark.parametrize(

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from app.passes import parse_passes, summarize
+from app.datamanagement.passes import parse_passes, summarize
 
 FIXTURE = Path(__file__).parent / "fixtures" / "estimated_timetable_rer_a.json"
 

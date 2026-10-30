@@ -1,6 +1,6 @@
 import pytest
 
-from app.config import Config
+from app.config.config import Config
 
 
 def test_prim_api_key_is_read_from_env(monkeypatch):

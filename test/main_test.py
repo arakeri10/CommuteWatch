@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main
-from app.config import Config
+from app.config.config import Config
 from app.main import app
-from app.prim_api import PRIMUnavailableError
+from app.prim.prim_api import PRIMUnavailableError
 
 client = TestClient(app)
 config = Config()

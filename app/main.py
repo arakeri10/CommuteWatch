@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
-from app.config import Config
+from app.config.config import (Config)
 from app.database.db import Base, check_database, get_engine
 from app.datamanagement.disruptions import parse_disruptions
 from app.datamanagement.passes import parse_passes, summarize

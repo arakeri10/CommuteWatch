@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from app.disruptions import parse_disruptions
+from app.datamanagement.disruptions import parse_disruptions
 
 FIXTURE = Path(__file__).parent / "fixtures" / "general_message_rer_a.json"
 

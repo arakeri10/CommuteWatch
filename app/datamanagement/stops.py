@@ -4,7 +4,7 @@ PRIM identifies a stop by its stop area for trains (STIF:StopArea:SP:<area>:) an
 for metro and tram (STIF:StopPoint:Q:<quay>:, one quay per direction). Both are turned into the
 stop area, so a station has one id and one name whatever the direction.
 
-The datamanagement comes from app/datamanagement/stops.json, built by scripts/build_stops.py.
+The datamanagement comes from app/data/stops.json, built by scripts/build_stops.py.
 """
 
 import json
@@ -12,7 +12,7 @@ import unicodedata
 from functools import cache
 from pathlib import Path
 
-DATA = Path(__file__).parent / "datamanagement" / "stops.json"
+DATA = Path(__file__).parent / "data" / "stops.json"
 
 
 def _normalize(name: str) -> str:

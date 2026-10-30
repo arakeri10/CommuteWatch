@@ -1,4 +1,4 @@
-from app import db
+from app.database import db
 
 
 def test_check_database_is_false_without_password(monkeypatch):
