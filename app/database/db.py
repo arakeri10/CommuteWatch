@@ -1,13 +1,17 @@
 """Connection to PostgreSQL."""
 
+import logging
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
+from fastapi import FastAPI
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Session
 
 from app.config.config import Config
 
+logger = logging.getLogger(__name__)
 
 class Base(DeclarativeBase):
     pass
@@ -35,3 +39,15 @@ def check_database() -> bool:
         return True
     except (SQLAlchemyError, ValueError):
         return False
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Create the tables at startup (does nothing if they already exist)."""
+    try:
+        Base.metadata.create_all(get_engine())
+    except (SQLAlchemyError, ValueError) as error:
+        logger.warning("Database unavailable, history disabled: %s", error)
+    yield
+
+app = FastAPI(title="CommuteWatch", lifespan=lifespan)

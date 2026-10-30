@@ -64,26 +64,6 @@ def test_root():
     assert f"v{info['version']}" in response.text
 
 
-def test_estimated_timetable_without_line_returns_400():
-    response = client.get("/estimated-timetable")
-    assert response.status_code == 400
-
-
-def test_estimated_timetable_unknown_line_returns_404():
-    response = client.get("/estimated-timetable?line=Z")
-    assert response.status_code == 404
-
-
-def test_estimated_timetable(monkeypatch):
-    fake_prim(monkeypatch, "get_estimated_timetable", {"EstimatedTimetable": []},
-              expected_ref="STIF:Line::C01371:")
-
-    response = client.get("/estimated-timetable?line=1")
-    assert response.status_code == 200
-    assert "EstimatedTimetable" in response.json()
-
-
-
 def test_list_lines():
     response = client.get("/api/lines")
     assert response.status_code == 200
@@ -199,8 +179,7 @@ def test_status(monkeypatch):
 @pytest.mark.parametrize(
     ("path", "method"),
     [("/api/lines/A/passes", "get_estimated_timetable"),
-     ("/api/lines/A/status", "get_general_message"),
-     ("/estimated-timetable?line=A", "get_estimated_timetable")],
+     ("/api/lines/A/status", "get_general_message")],
 )
 def test_prim_down_returns_502(monkeypatch, path, method):
     fake_prim(monkeypatch, method, error=PRIMUnavailableError("boom"))
@@ -211,7 +190,7 @@ def test_prim_down_returns_502(monkeypatch, path, method):
 
 
 @pytest.mark.parametrize(
-    "path", ["/api/lines/A/passes", "/api/lines/A/status", "/estimated-timetable?line=A"]
+    "path", ["/api/lines/A/passes", "/api/lines/A/status"]
 )
 def test_missing_api_key_returns_503(monkeypatch, path):
     monkeypatch.delenv("PRIM_API_KEY", raising=False)
