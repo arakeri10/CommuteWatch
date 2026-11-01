@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: arakeri10/commu:latest
+    image: arakeri10/commutewatch:latest
     ports:
       - "8000:8000"
     env_file: .env
