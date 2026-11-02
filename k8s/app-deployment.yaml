@@ -24,7 +24,7 @@ spec:
                 name: commutewatch-config
       containers:
         - name: commutewatch
-          image: arakeri10/commutewatch:latest
+          image: arakeri10/commutewatch:2.0.0
           ports:
             - containerPort: 8000
           envFrom:
