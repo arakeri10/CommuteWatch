@@ -195,7 +195,7 @@ Without a reachable database, the integration tests are skipped instead of faili
 
 ## CI pipeline
 
-The [GitHub Actions workflow](.github/workflows/python-app.yml) runs on every push and pull
+The [GitHub Actions workflow](.github/workflows/ci-cd.yml) runs on every push and pull
 request to `master`: it starts a PostgreSQL 18 service, installs the dependencies, runs
 `ruff check .` and then `pytest --cov`. A failing lint or test blocks the pull request.
 
