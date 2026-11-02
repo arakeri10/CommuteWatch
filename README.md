@@ -5,22 +5,21 @@ Real-time delays and disruptions for the RER, Transilien, metro and tram lines o
 
 CommuteWatch reads live data from [PRIM (Île-de-France Mobilités)](https://prim.iledefrance-mobilites.fr),
 computes the delay of every train itself, stores what it observes in PostgreSQL and serves it
-through a small REST API. The project is also the support of a DevOps pipeline: automated tests,
-CI, Docker, Docker Compose and infrastructure as code with Vagrant and Ansible.
+through a REST API. It is the support of a DevOps pipeline: automated tests, CI, Docker, Docker
+Compose and infrastructure as code with Vagrant and Ansible.
 
 ## Table of contents
 
 - [Work performed](#work-performed)
 - [Architecture](#architecture)
-- [Repository structure](#repository-structure)
 - [Installation](#installation)
 - [Usage](#usage)
 - [API](#api)
-- [Stop data](#stop-data)
 - [Testing](#testing)
 - [CI pipeline](#ci-pipeline)
 - [Docker and Docker Compose](#docker-and-docker-compose)
 - [Infrastructure as code: Vagrant and Ansible](#infrastructure-as-code-vagrant-and-ansible)
+- [Helm](#helm)
 - [Screenshots](#screenshots)
 - [Links](#links)
 - [Authors](#authors)
@@ -30,127 +29,47 @@ CI, Docker, Docker Compose and infrastructure as code with Vagrant and Ansible.
 | Part of the subject | Status | What was done |
 |---|---|---|
 | 1. Web application | Done | FastAPI application using live PRIM data, PostgreSQL storage, health check |
-| Tests | Done | 155 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
-| 2. CI/CD | CI done, CD to do | GitHub Actions: lint (ruff), tests and coverage, against a real PostgreSQL service |
+| Tests | Done | 160 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
+| 2. CI/CD | CI done, CD done | GitHub Actions: lint (ruff), tests and coverage, against a real PostgreSQL service |
 | 3. Vagrant + Ansible | Done | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check |
-| 4. Docker image | Image done, Docker Hub push to do | `Dockerfile` + `.dockerignore`, image `arakeri10/commutewatch` |
+| 4. Docker image | Image done, Docker Hub push done | `Dockerfile` + `.dockerignore`, image `arakeri10/commutewatch` |
 | 5. Docker Compose | Done | App + PostgreSQL with health check and persistent volume |
 | 6. Kubernetes | Done | |
 | 7. Istio (bonus) | To do | |
 | 8. Monitoring (bonus) | To do | |
-| Helm (bonus) | To do | |
+| Helm (bonus) | Done | Chart deploying the app and PostgreSQL, configurable with `values.yaml`, secrets given at install time |
 
 ### Application features
 
-- **Lines**: 45 lines grouped by mode: RER A–E, Transilien H–V, trams T1–T14 and metro 1–14
-  (with 3bis and 7bis).
-- **Next passes**: next departures of a line, from the PRIM *Estimated Timetable* (SIRI) API,
-  optionally filtered by stop.
-- **Stop names**: PRIM only gives stop identifiers, in several formats (a stop area per station
-  for trains, a quay per direction for metro and tram). CommuteWatch turns them into one station
-  with its name, using the Île-de-France Mobilités open data (see [Stop data](#stop-data)). The
-  stop filter accepts a name, ignoring case, accents and dashes (`?stop=chatelet les halles`), a
-  stop id (`?stop=45102`) or a PRIM identifier. A station keeps both directions.
-- **Delay computation**: CommuteWatch compares the scheduled and expected times itself, because
-  PRIM often reports late trains as `ON_TIME`. Each pass gets a status: `on_time`, `delayed`
-  (from 1 minute late), `early`, `cancelled` or `unknown`. A summary gives the number of passes per
-  status and the average and maximum delays.
-- **Disruptions**: incidents and planned works of a line, from the PRIM *General Message* API.
-- **History and reliability**: every pass and disruption that is read is stored in PostgreSQL.
-  `/history` uses them to compute the on-time rate, the average and maximum delay, the number of
-  cancellations and the number of disruptions, for the whole period and hour by hour
-  (Paris time).
-- **No duplicates**: the same pass (train + stop + scheduled time) or the same disruption is stored
-  only once. Reading it again updates it (PostgreSQL `INSERT ... ON CONFLICT DO UPDATE`).
-- **Health check**: `/health` checks the database connection and returns `503` when it is down.
-  It does not call PRIM, so a PRIM outage does not make the app look broken.
-- **Resilience**:
-  - The live endpoints keep working when the database is down; only the history is lost.
-  - A PRIM outage returns a clean `502`, and a missing API key returns `503`.
-  - The tables are created at startup, and the app still starts without a database.
-- **Configuration and secrets**: everything comes from environment variables (`.env`, never
-  committed). The database URL is built by the application, and passwords with special
-  characters are rejected.
-- **Home page** with links to the main endpoints, and interactive API documentation at `/docs`
-  (Swagger UI generated by FastAPI).
+- **45 lines**: RER A–E, Transilien H–V, trams T1–T14 and metro 1–14 (with 3bis and 7bis).
+- **Next passes** of a line, optionally filtered by station (name, id or PRIM identifier).
+- **Delay computation**: CommuteWatch compares scheduled and expected times itself, because PRIM
+  often reports late trains as `ON_TIME`. Each pass gets a status (`on_time`, `delayed`, `early`,
+  `cancelled`, `unknown`).
+- **Station names**: PRIM only gives identifiers; they are turned into station names with the
+  Île-de-France Mobilités open data ([app/data/stops.json](app/data/stops.json), rebuilt with
+  `python -m scripts.build_stops`).
+- **Disruptions**: incidents and planned works of a line.
+- **History and reliability**: every pass and disruption is stored in PostgreSQL, without
+  duplicates. `/history` gives the on-time rate, delays, cancellations and disruptions, overall and
+  hour by hour.
+- **Health check and resilience**: `/health` checks the database. The live endpoints keep working
+  when the database is down; a PRIM outage returns `502`, a missing API key `503`.
+- **Configuration**: everything comes from environment variables (`.env`, never committed).
 
 ## Architecture
 
 ```text
-            Île-de-France Mobilités / PRIM
-                 |                  |
-        Estimated Timetable   General Message
-                 |                  |
-                 +--------+---------+
-                          |
-  +-----------------------|--------------------------------+
-  |  CommuteWatch         v              (Python / FastAPI) |
-  |                 +-----------+                           |
-  |                 |   prim/   |  PRIM HTTP client         |
-  |                 +-----+-----+                           |
-  |                       v                                 |
-  |             +------------------+                        |
-  |             | datamanagement/  |  passes, delays,       |
-  |             +--------+---------+  disruptions, stops    |
-  |                      v                                  |
-  |  +---------+   +-----------+                            |
-  |  | config/ |-->|  main.py  |<-- api/ (route helpers)    |
-  |  +---------+   +-----+-----+    HTTP routes             |
-  |                      v                                  |
-  |                +-----------+                            |
-  |                | database/ |  engine, tables, queries   |
-  |                +-----+-----+                            |
-  +----------------------|----------------------------------+
-                         v
-                   PostgreSQL 18
-              (passes, disruptions)
-```
-
-The code is split into packages, one per role. `app/main.py` only creates the application and
-declares the routes; everything else lives in the packages below.
-
-| Package / file | Role |
-|---|---|
-| `app/main.py` | FastAPI application and routes only |
-| `app/api/helpers.py` | Route helpers: unknown line or stop : 404, PRIM errors : 502/503, history storage that never breaks the live answer |
-| `app/config/config.py` | Lines, modes, PRIM references, environment variables |
-| `app/prim/prim_api.py` | PRIM HTTP client (`PRIMUnavailableError` on failure) |
-| `app/datamanagement/passes.py` | SIRI response : flat list of passes with delay and status |
-| `app/datamanagement/delay.py` | Delay between two timestamps, in whole minutes |
-| `app/datamanagement/disruptions.py` | SIRI general messages : list of disruptions |
-| `app/datamanagement/stops.py` | PRIM stop identifiers : station id and name, stop filter |
-| `app/database/db.py` | SQLAlchemy engine, session, database check and table creation at startup |
-| `app/database/models.py` | Tables `pass_observations` and `disruptions` |
-| `app/database/repository.py` | Upserts and reliability statistics |
-| `app/data/stops.json` | Stations of every line, built by `scripts/build_stops.py` |
-
-## Repository structure
-
-```text
-.github/workflows/python-app.yml   CI pipeline
-app/                               application source code
-  main.py                          FastAPI application and routes
-  api/                             route helpers (404, PRIM errors, history storage)
-  config/                          configuration (lines, environment variables)
-  prim/                            PRIM API client
-  datamanagement/                  parsing of PRIM data: passes, delays, disruptions, stops
-  database/                        PostgreSQL connection, tables and queries
-  templates/index.html             home page
-  data/stops.json                  stations of every line
-scripts/build_stops.py             builds app/data/stops.json from IDFM open data
-test/                              tests
-  fixtures/                        recorded PRIM responses used by the tests
-iac/
-  Vagrantfile                      VM definition
-  ansible/playbook.yml             provisioning
-  ansible/templates/               systemd unit and environment file
-Dockerfile
-.dockerignore
-docker-compose.yml
-.env.example                       environment template
-pyproject.toml                     pytest, ruff and coverage settings
-requirements.txt                   runtime dependencies
-requirements-dev.txt               test and lint dependencies
+   Browser / curl
+         |
+         v
+  +-------------------------+        +---------------------------+
+  |  CommuteWatch           | -----> |  PRIM (Île-de-France      |
+  |  Python 3.12 / FastAPI  |  HTTP  |  Mobilités) live data     |
+  +-------------------------+        +---------------------------+
+         |
+         v
+  PostgreSQL 18 (passes, disruptions)
 ```
 
 ## Installation
@@ -158,7 +77,7 @@ requirements-dev.txt               test and lint dependencies
 Prerequisites:
 
 - [Python 3.12](https://www.python.org/downloads/)
-- [Docker](https://docs.docker.com/get-docker/) (for PostgreSQL, Docker and Docker Compose)
+- [Docker](https://docs.docker.com/get-docker/)
 - [Vagrant](https://developer.hashicorp.com/vagrant/install) and
   [VirtualBox](https://www.virtualbox.org/wiki/Downloads) (for the VM only)
 - A free PRIM API key: create an account on <https://prim.iledefrance-mobilites.fr>
@@ -178,8 +97,7 @@ Prerequisites:
    pip install -r requirements-dev.txt
    ```
 
-3. Configure the environment: copy the template and fill in your PRIM API key and a PostgreSQL
-   password:
+3. Copy the environment template, then fill in your PRIM API key and a PostgreSQL password:
 
    ```bash
    cp .env.example .env
@@ -195,36 +113,25 @@ Prerequisites:
    | `POSTGRES_HOST` | Database host | `localhost` |
    | `POSTGRES_PORT` | Database port | `5432` |
 
-   > **PostgreSQL already installed on your machine?** It already uses port `5432`, so the
-   > Docker container cannot use it. Set `POSTGRES_PORT=5433` in your `.env` and map the
-   > container to this port in `docker-compose.yml` (`"5433:5432"` instead of `"5432:5432"`).
+   > If PostgreSQL is already installed on your machine, port `5432` is taken: set
+   > `POSTGRES_PORT=5433` in `.env` and use `"5433:5432"` in `docker-compose.yml`.
 
 ## Usage
 
-1. Start PostgreSQL:
+All commands are run from the root of the repository.
 
-   ```bash
-   docker compose up -d postgres
-   ```
+```bash
+docker compose up -d postgres                        # start PostgreSQL
+python -m uvicorn app.main:app --env-file .env       # start the application
+```
 
-2. Start the application:
-
-   ```bash
-   python -m uvicorn app.main:app --env-file .env
-   ```
-
-3. Open <http://localhost:8000> in a browser, or <http://localhost:8000/docs> for the
-   interactive API documentation.
-
-Examples:
+Open <http://localhost:8000>, or <http://localhost:8000/docs> for the interactive API
+documentation. Examples:
 
 ```bash
 curl http://localhost:8000/health
-curl "http://localhost:8000/api/lines?mode=rer"
 curl "http://localhost:8000/api/lines/A/passes?limit=5"
-curl http://localhost:8000/api/lines/B/stops
 curl "http://localhost:8000/api/lines/B/passes?stop=Chatelet%20les%20Halles&limit=5"
-curl http://localhost:8000/api/lines/A/status
 curl "http://localhost:8000/api/lines/A/history?days=7"
 ```
 
@@ -238,20 +145,10 @@ curl "http://localhost:8000/api/lines/A/history?days=7"
 | `GET /info` | Application name and version |
 | `GET /api/lines?mode=` | Known lines, optionally filtered by mode (`rer`, `transilien`, `tram`, `metro`) |
 | `GET /api/lines/{id}` | One line, e.g. `/api/lines/A` |
-| `GET /api/lines/{id}/stops` | Stations of a line, sorted by name |
-| `GET /api/lines/{id}/passes?stop=&limit=` | Next passes with the computed delay and a summary (`limit` from 1 to 500, default 50) |
-| `GET /api/lines/{id}/status` | Disruptions and planned works published by PRIM |
-| `GET /api/lines/{id}/history?days=&stop=` | Reliability over the last `days` days (1 to 90, default 7), optionally for one stop |
-
-`stop` is a station name (`Châtelet - Les Halles`, `chatelet les halles`), its id (`45102`, from
-`/stops`) or a PRIM identifier. An unknown stop returns `404`.
-
-
-`/health` when everything works:
-
-```json
-{ "status": "healthy", "database": "up" }
-```
+| `GET /api/lines/{id}/stops` | Stations of a line |
+| `GET /api/lines/{id}/passes?stop=&limit=` | Next passes with the computed delay and a summary |
+| `GET /api/lines/{id}/status` | Disruptions and planned works |
+| `GET /api/lines/{id}/history?days=&stop=` | Reliability over the last `days` days (1 to 90) |
 
 A pass returned by `/passes`:
 
@@ -267,21 +164,6 @@ A pass returned by `/passes`:
 }
 ```
 
-The summary returned by `/history`, also given hour by hour in `byHour`:
-
-```json
-{
-  "passes": 70,
-  "averageDelayMinutes": 1.3,
-  "maxDelayMinutes": 13,
-  "onTimeRate": 82.5,
-  "delayed": 11,
-  "cancelled": 1
-}
-```
-
-Errors:
-
 | Code | Meaning |
 |---|---|
 | `404` | Unknown line, or unknown stop on this line |
@@ -289,144 +171,70 @@ Errors:
 | `502` | PRIM is unreachable |
 | `503` | `PRIM_API_KEY` is not set, or the database is down (`/health`, `/history`) |
 
-## Stop data
+## Testing
 
-PRIM gives stops as identifiers only:
-
-| Mode | PRIM identifier | Meaning |
-|---|---|---|
-| RER, Transilien | `STIF:StopArea:SP:45877:` | the station (stop area 45877) |
-| Metro, tram | `STIF:StopPoint:Q:22074:` | one quay, i.e. one direction (`BP` instead of `Q` on some tram lines) |
-
-[app/data/stops.json](app/data/stops.json) lists the stations of every line with their quays. It
-is built from two Île-de-France Mobilités open datasets:
-[arrets-lignes](https://data.iledefrance-mobilites.fr/explore/dataset/arrets-lignes/) (stops of
-each line, with names) and [arrets](https://data.iledefrance-mobilites.fr/explore/dataset/arrets/)
-(stop area of each quay). It is committed, so the application does not depend on another service.
-Build it again when stations change:
+Start PostgreSQL first (`docker compose up -d postgres`). The tests read the `.env` file
+themselves.
 
 ```bash
-python -m scripts.build_stops
-```
-
-
-Run the whole test suite with coverage (PostgreSQL must be running for the integration tests,
-see [Usage](#usage)):
-
-```bash
-pytest --cov
-```
-
-Run only the integration tests, or everything except them:
-
-```bash
-pytest -m integration
-pytest -m "not integration"
+pytest --cov                   # all tests with coverage
+pytest -m "not integration"    # without the PostgreSQL tests
+ruff check .                   # lint
 ```
 
 Without a reachable database, the integration tests are skipped instead of failing.
+**Warning:** they empty the tables, so do not run them against a database you want to keep.
 
-**Warning:** the integration tests empty the tables before each test. Do not run them against a
-database whose history you want to keep.
-
-| Level | File | What is tested |
-|---|---|---|
-| Unit | `test/delay_test.py` | Delay computation: minutes, rounding, midnight, time zones, missing times |
-| Unit | `test/passes_test.py` | SIRI parsing, statuses, stop filter, summary (with real PRIM fixtures) |
-| Unit | `test/disruptions_test.py` | Parsing of disruptions |
-| Unit | `test/stops_test.py` | Stop names from every PRIM format, search by name or id, every line has stations |
-| Unit | `test/prim_api_test.py` | PRIM client requests and failures (timeout, HTTP errors) |
-| Configuration | `test/config_test.py` | Environment variables, missing or invalid passwords, database URL, lines and modes |
-| API | `test/main_test.py` | Every endpoint, status codes and validation; PRIM and the database are mocked |
-| Resilience | `test/main_test.py`, `test/db_test.py` | Database down: `/health` → `503`, `/passes` still works, `/history` → `503`. PRIM down → `502`, no key → `503` |
-| Integration | `test/integration_test.py` | Real PostgreSQL: insertion, upsert without duplicates, reliability statistics, disruptions |
-
-SQLite is not used for the integration tests on purpose: PostgreSQL's `ON CONFLICT` upsert does
-not behave the same way there.
-
-Lint:
-
-```bash
-ruff check .
-```
+| Level | What is tested |
+|---|---|
+| Unit | Delay computation, PRIM data parsing (with recorded PRIM responses), station names, PRIM client errors |
+| Configuration | Environment variables, missing or invalid passwords |
+| API | Every endpoint, status codes and validation (PRIM and the database are mocked) |
+| Resilience | Database down, PRIM down, missing API key |
+| Integration | Real PostgreSQL: storage without duplicates, reliability statistics |
 
 ## CI pipeline
 
-The [GitHub Actions workflow](.github/workflows/python-app.yml) runs on every push and on every
-pull request to `master`:
-
-```text
-push / pull request
-        |
-        v
-  PostgreSQL 18 service (health-checked)
-        |
-        v
-  pip install -r requirements-dev.txt
-        |
-        v
-  ruff check .
-        |
-        v
-  pytest --cov (unit, API, configuration, resilience, integration)
-```
-
-A failing lint or test blocks the pull request.
+The [GitHub Actions workflow](.github/workflows/python-app.yml) runs on every push and pull
+request to `master`: it starts a PostgreSQL 18 service, installs the dependencies, runs
+`ruff check .` and then `pytest --cov`. A failing lint or test blocks the pull request.
 
 ## Docker and Docker Compose
 
-The [Dockerfile](Dockerfile) builds a small image based on `python:3.12-slim`:
-
-- it runs as the unprivileged `nobody` user;
-- the [.dockerignore](.dockerignore) uses an allow-list: only `requirements.txt` and `app/` are
-  sent to the build;
-- no secret is stored in the image: the PRIM key is given at runtime.
-
-Build and run the image alone (with a PostgreSQL reachable by the container):
+The [Dockerfile](Dockerfile) builds a small image based on `python:3.12-slim`. It runs as an
+unprivileged user, only `requirements.txt` and `app/` are sent to the build
+([.dockerignore](.dockerignore)), and no secret is stored in the image.
 
 ```bash
 docker build -t arakeri10/commutewatch:1.0.0 .
 docker run -p 8000:8000 --env-file .env arakeri10/commutewatch:1.0.0
 ```
 
-The [docker-compose.yml](docker-compose.yml) starts the whole stack:
-
-- `app`: CommuteWatch on port `8000`, started only once PostgreSQL is healthy;
-- `postgres`: PostgreSQL 18 with a health check (`pg_isready`) and a persistent volume
-  `postgres_data`. Port `5432` is published for the local integration tests (stop any PostgreSQL
-  already running on your machine first).
+The [docker-compose.yml](docker-compose.yml) starts the app on port `8000` and PostgreSQL 18 with
+a health check and a persistent volume. The app starts only once PostgreSQL is healthy.
 
 ```bash
 docker compose up -d --build
 docker compose ps
-curl http://localhost:8000/health
 docker compose down        # add -v to also delete the database volume
 ```
 
 ## Infrastructure as code: Vagrant and Ansible
 
-The [Vagrantfile](iac/Vagrantfile) creates one Ubuntu 24.04 VM (`bento/ubuntu-24.04`, 1 CPU,
-1 GB RAM):
+The [Vagrantfile](iac/Vagrantfile) creates an Ubuntu 24.04 VM (1 CPU, 1 GB RAM). The repository
+is synced to `/opt/commutewatch` and port `8000` is forwarded to `localhost:8000`. Ansible runs
+inside the VM (`ansible_local`), so it does not need to be installed on Windows.
 
-- the root of the repository is synced to `/opt/commutewatch`;
-- port `8000` of the VM is forwarded to `localhost:8000`;
-- provisioning runs the Ansible playbook inside the VM (`ansible_local`), so Ansible does not need
-  to be installed on Windows.
+The [playbook](iac/ansible/playbook.yml):
 
-The [playbook](iac/ansible/playbook.yml) installs and runs:
+1. installs Python 3, venv and pip;
+2. installs PostgreSQL and creates its user and database;
+3. installs the application in a virtualenv and runs it as a systemd service that restarts on
+   failure; secrets are written to `/etc/commutewatch.env`, readable by root only;
+4. checks that `/health` answers `healthy` with the database `up`, and that the app reaches PRIM.
 
-1. **Language runtime**: Python 3, venv and pip.
-2. **Database**: PostgreSQL, started and enabled, with its own user and database.
-3. **Application**: dependencies in a virtualenv, and a systemd service
-   ([template](iac/ansible/templates/commutewatch.service.j2)) that restarts on failure. Its
-   settings and secrets are written to `/etc/commutewatch.env`, readable by root only.
-4. **Health check**: waits for `/health` to answer `200`, then checks that the app is `healthy`
-   and the database `up`. When a PRIM key is given, it also checks that the app reaches PRIM
-   (`/api/lines/A/status` answers `200`).
-
-The PRIM key is read by the Vagrantfile from the `PRIM_API_KEY` environment variable, or else
-from the `.env` file at the root of the repository (see [Installation](#installation)). It is
-never committed. Without a key, the VM still works but `/passes` and `/status` answer `503`.
+The PRIM key is read from the `PRIM_API_KEY` environment variable or from the `.env` file. Running
+the playbook again changes nothing (`changed=0`): it is idempotent.
 
 ```bash
 cd iac
@@ -436,19 +244,74 @@ vagrant ssh             # open a shell in the VM
 vagrant destroy -f      # delete the VM
 ```
 
-Then open <http://localhost:8000> in a browser.
+## Helm
+
+The [Helm chart](helm/commutewatch) deploys the same stack as the [k8s/](k8s) manifests (the app,
+PostgreSQL with a persistent volume, a ConfigMap and a Secret) in one command. `k8s/` holds the
+raw manifests, `helm/` the same deployment as a configurable chart: do not deploy both on the same
+cluster, they use the same resource names and node port.
+
+Prerequisites: a running cluster (`minikube start`), [kubectl](https://kubernetes.io/docs/tasks/tools/)
+and [Helm](https://helm.sh/docs/intro/install/).
+
+```bash
+helm lint helm/commutewatch                     # check the chart
+helm install cw helm/commutewatch --set secrets.primApiKey=YOUR_KEY --set secrets.postgresPassword=YOUR_PASSWORD
+kubectl get pods                                # 2 commutewatch pods and 1 postgres pod, "Running"
+minikube service commutewatch --url             # URL of the application
+```
+
+The secrets are given at install time and never committed; the install fails if
+`secrets.postgresPassword` is missing.
+
+```bash
+helm upgrade cw helm/commutewatch --reuse-values --set app.replicas=3   # update a value
+helm history cw                                                        # revisions
+helm rollback cw 1                                                     # back to revision 1
+helm uninstall cw                                                      # delete everything
+```
+
+Main values ([values.yaml](helm/commutewatch/values.yaml)):
+
+| Value | Default | Role |
+|---|---|---|
+| `app.image.repository` | `arakeri10/commutewatch` | Docker image of the application |
+| `app.image.tag` | `appVersion` of `Chart.yaml` | Image version (must exist on Docker Hub) |
+| `app.replicas` | `2` | Number of application pods |
+| `app.nodePort` | `30080` | Port to reach the application from outside the cluster |
+| `postgres.database`, `postgres.user` | `commutewatch` | Database name and user |
+| `postgres.storage` | `1Gi` | Size of the database volume |
+| `secrets.primApiKey` | empty | PRIM API key |
+| `secrets.postgresPassword` | empty (required) | Database password |
+
+The container port, the health check paths and the PostgreSQL service stay fixed: they must
+match the application and each other. PostgreSQL always runs as a single pod, because several
+pods would write to the same volume.
 
 ## Screenshots
 
-Screenshots are stored in the [image/](image/) folder.
+### Application
 
-<!-- Add the screenshots here, for example:
-![Home page](image/home.png)
-![Swagger UI](image/swagger.png)
-![CI run](image/ci.png)
+![Swagger UI](image/swaggerui.png)
+![Health check](image/health.png)
+![Next passes](image/passes.png)
+![History](image/history.png)
+
+### Tests and CI
+
+![Tests and coverage](image/tests.png)
+![CI run](image/CI.png)
+![CI run, details](image/CIrunbis.png)
+
+### Docker Compose
+
 ![docker compose ps](image/compose.png)
-![Vagrant provisioning](image/vagrant.png)
--->
+
+### Vagrant and Ansible
+
+![Vagrant provisioning](image/vagrant1.png)
+![Vagrant provisioning, health checks](image/vagrant2.png)
+![Inside the VM](image/vagrantssh.png)
 
 ## Links
 
@@ -458,5 +321,5 @@ Screenshots are stored in the [image/](image/) folder.
 
 ## Authors
 
-- Aurélie Jolivet 
+- Aurélie Jolivet
 - Raphaël Perroy
