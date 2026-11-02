@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commutewatch
+  labels:
+    app: commutewatch
+spec:
+  replicas: {{ .Values.app.replicas }}
+  selector:
+    matchLabels:
+      app: commutewatch
+  template:
+    metadata:
+      labels:
+        app: commutewatch
+        version: v1
+    spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: {{ .Values.postgres.image }}
+          command: ["sh", "-c", "until pg_isready -h $POSTGRES_HOST -p $POSTGRES_PORT; do sleep 2; done"]
+          envFrom:
+            - configMapRef:
+                name: commutewatch-config
+      containers:
+        - name: commutewatch
+          image: "{{ .Values.app.image.repository }}:{{ .Values.app.image.tag | default .Chart.AppVersion }}"
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: commutewatch-config
+            - secretRef:
+                name: commutewatch-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /info
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
