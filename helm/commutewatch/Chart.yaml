@@ -1,0 +1,9 @@
+apiVersion: v2
+name: commutewatch
+description: CommuteWatch and its PostgreSQL database
+
+type: application
+
+version: 0.2.0
+
+appVersion: "2.0.0"

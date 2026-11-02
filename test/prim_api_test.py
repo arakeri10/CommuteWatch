@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from app import prim_api
-from app.prim_api import PRIMAPI, PRIMUnavailableError
+from app.prim import prim_api
+from app.prim.prim_api import PRIMAPI, PRIMUnavailableError
 
 
 def fake_get(response=None, error=None, seen=None):

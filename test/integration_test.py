@@ -5,9 +5,9 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import delete, func, select
 
-from app import db
-from app.models import Disruption, PassObservation
-from app.repository import get_history, save_disruptions, save_passes
+from app.database import db
+from app.database.models import Disruption, PassObservation
+from app.database.repository import get_history, save_disruptions, save_passes
 
 pytestmark = [
     pytest.mark.integration,

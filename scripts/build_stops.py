@@ -18,14 +18,14 @@ Run it again when lines or stations change:
 """
 
 import json
-from pathlib import Path
+from importlib.resources import files
 
 import httpx
 
-from app.config import Config
+from app.config.config import Config
 
 DATASETS = "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets"
-OUTPUT = Path(__file__).parent.parent / "app" / "data" / "stops.json"
+OUTPUT = files("app") / "data" / "stops.json"
 
 
 def export(client: httpx.Client, dataset: str, where: str, select: str) -> list[dict]:

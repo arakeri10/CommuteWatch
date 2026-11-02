@@ -5,8 +5,8 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 
-from app.db import get_session
-from app.models import Disruption, PassObservation
+from app.database.db import get_session
+from app.database.models import Disruption, PassObservation
 
 PARIS = "Europe/Paris"
 

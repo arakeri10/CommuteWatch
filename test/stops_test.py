@@ -1,7 +1,7 @@
 import pytest
 
-from app.config import Config
-from app.stops import find_stop, get_stops, resolve_stop, stop_refs, with_stop_names
+from app.config.config import Config
+from app.datamanagement.stops import find_stop, get_stops, resolve_stop, stop_refs, with_stop_names
 
 
 def test_every_line_has_stops():
