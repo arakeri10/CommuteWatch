@@ -19,6 +19,7 @@ Compose and infrastructure as code with Vagrant and Ansible.
 - [CI pipeline](#ci-pipeline)
 - [Docker and Docker Compose](#docker-and-docker-compose)
 - [Infrastructure as code: Vagrant and Ansible](#infrastructure-as-code-vagrant-and-ansible)
+- [Helm](#helm)
 - [Screenshots](#screenshots)
 - [Links](#links)
 - [Authors](#authors)
@@ -29,14 +30,14 @@ Compose and infrastructure as code with Vagrant and Ansible.
 |---|---|---|
 | 1. Web application | Done | FastAPI application using live PRIM data, PostgreSQL storage, health check |
 | Tests | Done | 160 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
-| 2. CI/CD | CI done, CD to do | GitHub Actions: lint (ruff), tests and coverage, against a real PostgreSQL service |
+| 2. CI/CD | CI done, CD done | GitHub Actions: lint (ruff), tests and coverage, against a real PostgreSQL service |
 | 3. Vagrant + Ansible | Done | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check |
-| 4. Docker image | Image done, Docker Hub push to do | `Dockerfile` + `.dockerignore`, image `arakeri10/commutewatch` |
+| 4. Docker image | Image done, Docker Hub push done | `Dockerfile` + `.dockerignore`, image `arakeri10/commutewatch` |
 | 5. Docker Compose | Done | App + PostgreSQL with health check and persistent volume |
 | 6. Kubernetes | Done | |
 | 7. Istio (bonus) | To do | |
 | 8. Monitoring (bonus) | To do | |
-| Helm (bonus) | To do | |
+| Helm (bonus) | Done | Chart deploying the app and PostgreSQL, configurable with `values.yaml`, secrets given at install time |
 
 ### Application features
 
@@ -242,6 +243,50 @@ vagrant provision       # run the playbook again
 vagrant ssh             # open a shell in the VM
 vagrant destroy -f      # delete the VM
 ```
+
+## Helm
+
+The [Helm chart](helm/commutewatch) deploys the same stack as the [k8s/](k8s) manifests (the app,
+PostgreSQL with a persistent volume, a ConfigMap and a Secret) in one command. `k8s/` holds the
+raw manifests, `helm/` the same deployment as a configurable chart: do not deploy both on the same
+cluster, they use the same resource names and node port.
+
+Prerequisites: a running cluster (`minikube start`), [kubectl](https://kubernetes.io/docs/tasks/tools/)
+and [Helm](https://helm.sh/docs/intro/install/).
+
+```bash
+helm lint helm/commutewatch                     # check the chart
+helm install cw helm/commutewatch --set secrets.primApiKey=YOUR_KEY --set secrets.postgresPassword=YOUR_PASSWORD
+kubectl get pods                                # 2 commutewatch pods and 1 postgres pod, "Running"
+minikube service commutewatch --url             # URL of the application
+```
+
+The secrets are given at install time and never committed; the install fails if
+`secrets.postgresPassword` is missing.
+
+```bash
+helm upgrade cw helm/commutewatch --reuse-values --set app.replicas=3   # update a value
+helm history cw                                                        # revisions
+helm rollback cw 1                                                     # back to revision 1
+helm uninstall cw                                                      # delete everything
+```
+
+Main values ([values.yaml](helm/commutewatch/values.yaml)):
+
+| Value | Default | Role |
+|---|---|---|
+| `app.image.repository` | `arakeri10/commutewatch` | Docker image of the application |
+| `app.image.tag` | `appVersion` of `Chart.yaml` | Image version (must exist on Docker Hub) |
+| `app.replicas` | `2` | Number of application pods |
+| `app.nodePort` | `30080` | Port to reach the application from outside the cluster |
+| `postgres.database`, `postgres.user` | `commutewatch` | Database name and user |
+| `postgres.storage` | `1Gi` | Size of the database volume |
+| `secrets.primApiKey` | empty | PRIM API key |
+| `secrets.postgresPassword` | empty (required) | Database password |
+
+The container port, the health check paths and the PostgreSQL service stay fixed: they must
+match the application and each other. PostgreSQL always runs as a single pod, because several
+pods would write to the same volume.
 
 ## Screenshots
 
