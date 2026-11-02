@@ -1,0 +1,17 @@
+app:
+  image:
+    repository: arakeri10/commutewatch
+    tag: "" 
+  replicas: 2
+  nodePort: 30080
+
+postgres:
+  image: postgres:18
+  database: commutewatch
+  user: commutewatch
+  storage: 1Gi
+
+# Jamais commités : donnés avec --set à l'installation
+secrets:
+  primApiKey: ""
+  postgresPassword: ""
