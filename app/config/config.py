@@ -90,7 +90,7 @@ class Config:
         if not password.isascii() or not password.isalnum():
             raise ValueError("POSTGRES_PASSWORD must contain only letters and digits")
 
-        user = os.getenv("POSTGRES_USER", "commute")
+        user = os.getenv("POSTGRES_USER", "commutewatch")
         host = os.getenv("POSTGRES_HOST", "localhost")
         port = os.getenv("POSTGRES_PORT", "5432")
         db = os.getenv("POSTGRES_DB", "commutewatch")
