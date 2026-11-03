@@ -49,5 +49,3 @@ async def lifespan(app: FastAPI):
     except (SQLAlchemyError, ValueError) as error:
         logger.warning("Database unavailable, history disabled: %s", error)
     yield
-
-app = FastAPI(title="CommuteWatch", lifespan=lifespan)
