@@ -2,7 +2,7 @@ import os
 
 
 class Config:
-    _app_version: str = os.getenv("APP_VERSION", "1.0.0")
+    _app_version: str = os.getenv("APP_VERSION", "dev")
     _app_name: str = "CommuteWatch"
 
     _lines_by_mode: dict[str, dict[str, str]] = {
