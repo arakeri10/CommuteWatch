@@ -119,3 +119,11 @@ def test_has_line():
 def test_unknown_line_raises_key_error():
     with pytest.raises(KeyError):
         Config().get_line("Z")
+
+def test_database_url_uses_default_user(monkeypatch):
+    monkeypatch.delenv("POSTGRES_USER", raising=False)
+    monkeypatch.setenv("POSTGRES_PASSWORD", "secret")
+
+    config = Config()
+
+    assert config.database_url.startswith("postgresql+psycopg://commutewatch:")
