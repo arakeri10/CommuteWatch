@@ -5,8 +5,8 @@ Real-time delays and disruptions for the RER, Transilien, metro and tram lines o
 
 CommuteWatch reads live data from [PRIM (Île-de-France Mobilités)](https://prim.iledefrance-mobilites.fr),
 computes the delay of every train itself, stores what it observes in PostgreSQL and serves it
-through a REST API. It is the support of a DevOps pipeline: automated tests, CI, Docker, Docker
-Compose and infrastructure as code with Vagrant and Ansible.
+through a REST API. It is the support of a DevOps pipeline: automated tests, CI/CD to Docker Hub,
+Docker Compose, Kubernetes with a Helm chart, and infrastructure as code with Vagrant and Ansible.
 
 ## Table of contents
 
@@ -16,9 +16,10 @@ Compose and infrastructure as code with Vagrant and Ansible.
 - [Usage](#usage)
 - [API](#api)
 - [Testing](#testing)
-- [CI pipeline](#ci-pipeline)
-- [Docker and Docker Compose](#docker-and-docker-compose)
+- [CI/CD pipeline](#cicd-pipeline)
 - [Infrastructure as code: Vagrant and Ansible](#infrastructure-as-code-vagrant-and-ansible)
+- [Docker and Docker Compose](#docker-and-docker-compose)
+- [Kubernetes](#kubernetes)
 - [Helm](#helm)
 - [Screenshots](#screenshots)
 - [Links](#links)
@@ -29,12 +30,12 @@ Compose and infrastructure as code with Vagrant and Ansible.
 | Part of the subject | Status | What was done |
 |---|---|---|
 | 1. Web application | Done | FastAPI application using live PRIM data, PostgreSQL storage, health check |
-| Tests | Done | 160 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
-| 2. CI/CD | CI done, CD done | GitHub Actions: lint (ruff), tests and coverage, against a real PostgreSQL service |
+| Tests | Done | 155 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
+| 2. CI/CD | Done | GitHub Actions: lint and tests against a real PostgreSQL service, then the image is built and pushed to Docker Hub |
 | 3. Vagrant + Ansible | Done | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check |
-| 4. Docker image | Image done, Docker Hub push done | `Dockerfile` + `.dockerignore`, image `arakeri10/commutewatch` |
+| 4. Docker image | Done | `Dockerfile` + `.dockerignore`, image [`arakeri10/commutewatch`](https://hub.docker.com/r/arakeri10/commutewatch) on Docker Hub |
 | 5. Docker Compose | Done | App + PostgreSQL with health check and persistent volume |
-| 6. Kubernetes | Done | |
+| 6. Kubernetes | Done | Minikube: deployments, services, persistent volume and claim, ConfigMap, Secret, probes |
 | 7. Istio (bonus) | To do | |
 | 8. Monitoring (bonus) | To do | |
 | Helm (bonus) | Done | Chart deploying the app and PostgreSQL, configurable with `values.yaml`, secrets given at install time |
@@ -106,7 +107,6 @@ Prerequisites:
    | Variable | Description | Default |
    |---|---|---|
    | `PRIM_API_KEY` | PRIM API key | required |
-   | `APP_VERSION` | Version shown by `/info` | `1.0.0` |
    | `POSTGRES_USER` | Database user | `commutewatch` |
    | `POSTGRES_PASSWORD` | Database password (letters and digits only) | required |
    | `POSTGRES_DB` | Database name | `commutewatch` |
@@ -173,17 +173,8 @@ A pass returned by `/passes`:
 
 ## Testing
 
-Start PostgreSQL first (`docker compose up -d postgres`). The tests read the `.env` file
-themselves.
-
-```bash
-pytest --cov                   # all tests with coverage
-pytest -m "not integration"    # without the PostgreSQL tests
-ruff check .                   # lint
-```
-
-Without a reachable database, the integration tests are skipped instead of failing.
-**Warning:** they empty the tables, so do not run them against a database you want to keep.
+The tests are split into five levels. Only the integration tests need a real PostgreSQL
+database: the other levels mock PRIM and the database.
 
 | Level | What is tested |
 |---|---|
@@ -193,31 +184,87 @@ Without a reachable database, the integration tests are skipped instead of faili
 | Resilience | Database down, PRIM down, missing API key |
 | Integration | Real PostgreSQL: storage without duplicates, reliability statistics |
 
-## CI pipeline
+### Without a database
 
-The [GitHub Actions workflow](.github/workflows/ci-cd.yml) runs on every push and pull
-request to `master`: it starts a PostgreSQL 18 service, installs the dependencies, runs
-`ruff check .` and then `pytest --cov`. A failing lint or test blocks the pull request.
-
-## Docker and Docker Compose
-
-The [Dockerfile](Dockerfile) builds a small image based on `python:3.12-slim`. It runs as an
-unprivileged user, only `requirements.txt` and `app/` are sent to the build
-([.dockerignore](.dockerignore)), and no secret is stored in the image.
+The unit, configuration, API and resilience tests need neither Docker nor PostgreSQL:
 
 ```bash
-docker build -t arakeri10/commutewatch:1.0.0 .
-docker run -p 8000:8000 --env-file .env arakeri10/commutewatch:1.0.0
+pytest -m "not integration"    # leaves out the PostgreSQL tests
 ```
 
-The [docker-compose.yml](docker-compose.yml) starts the app on port `8000` and PostgreSQL 18 with
-a health check and a persistent volume. The app starts only once PostgreSQL is healthy.
+This command also leaves the database untouched when the container is running.
+
+### All the tests, with PostgreSQL
+
+**Start the PostgreSQL container before running `pytest`.** Without a reachable database, the
+integration tests are skipped instead of failing, so a forgotten container goes unnoticed.
+
+1. Start the PostgreSQL container and wait until it is healthy:
+
+   ```bash
+   docker compose up -d --wait postgres
+   ```
+
+2. Create the test database (need to be executed only once). The integration tests **empty the tables**, so they run
+   against a separate database, `commutewatch_test`, as the CI does:
+
+   ```bash
+   docker compose exec postgres createdb -U commutewatch commutewatch_test
+   ```
+
+3. Run all the tests with coverage. The tests read the `.env` file themselves; `POSTGRES_DB`,
+   **on the same line**, points them to the test database instead of the one in `.env`:
+
+   ```bash
+   POSTGRES_DB=commutewatch_test pytest --cov
+   ```
+
+   The result must show `155 passed` and no `skipped`.
+
+### Lint
 
 ```bash
-docker compose up -d --build
-docker compose ps
-docker compose down        # add -v to also delete the database volume
+ruff check .
 ```
+
+## CI/CD pipeline
+
+The [GitHub Actions workflow](.github/workflows/ci-cd.yml) has two jobs:
+
+```mermaid
+flowchart TD
+    E["Push on any branch<br>Pull request to master"] --> T
+
+    subgraph T ["test"]
+        T1["PostgreSQL 18 service"] --> T2["ruff check ."] --> T3["pytest --cov"]
+    end
+
+    T -- "failed" --> X["Pull request blocked<br>nothing is published"]
+    T -- "passed, and it is a push on<br>master or release tag vX.Y.Z" --> D
+
+    subgraph D ["deliver"]
+        D1["docker build"] --> D2["docker push"]
+    end
+
+    D --> H[("Docker Hub<br>arakeri10/commutewatch<br>latest, sha-..., X.Y.Z")]
+```
+
+- **`test`** runs on every push and on every pull request to `master`. A failing lint or test
+  blocks the pull request (`master` only accepts changes through pull requests).
+- **`deliver`** runs only when `test` passes, after a merge on `master` or a release tag. It pushes
+  the image to [Docker Hub](https://hub.docker.com/r/arakeri10/commutewatch):
+
+  | Event | Image tags | Version shown by `/info` |
+  |---|---|---|
+  | Merge on `master` | `latest`, `sha-<commit>` | `latest` |
+  | Release `vX.Y.Z` | `X.Y.Z`, `latest`, `sha-<commit>` | `X.Y.Z` |
+
+  The version is set once, by the git tag, and passed to the image build (`--build-arg APP_VERSION`).
+  The Docker Hub credentials are GitHub secrets (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`).
+
+The pipeline does continuous delivery: each release is ready to run from Docker Hub. Deployment is
+done by hand (`kubectl apply -f k8s/` or `helm upgrade`), because the Minikube cluster runs locally
+and cannot be reached from GitHub-hosted runners.
 
 ## Infrastructure as code: Vagrant and Ansible
 
@@ -242,6 +289,67 @@ vagrant up              # create and provision the VM
 vagrant provision       # run the playbook again
 vagrant ssh             # open a shell in the VM
 vagrant destroy -f      # delete the VM
+```
+
+## Docker and Docker Compose
+
+The [Dockerfile](Dockerfile) builds a small image based on `python:3.12-slim`. It runs as an
+unprivileged user, only `requirements.txt` and `app/` are sent to the build
+([.dockerignore](.dockerignore)), and no secret is stored in the image.
+
+Run the image published by the CD:
+
+```bash
+docker run -p 8000:8000 --env-file .env arakeri10/commutewatch:2.0.0
+```
+
+Or build it yourself; the version shown by `/info` is given at build time (`dev` by default):
+
+```bash
+docker build --build-arg APP_VERSION=2.0.0 -t commutewatch:2.0.0 .
+```
+
+The [docker-compose.yml](docker-compose.yml) starts the app on port `8000` and PostgreSQL 18 with
+a health check and a persistent volume. The app starts only once PostgreSQL is healthy.
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose down
+```
+
+## Kubernetes
+
+The [k8s/](k8s/) manifests deploy the application and PostgreSQL on Minikube:
+
+| File | Content |
+|---|---|
+| `configmap.yaml` | Database host, port, name and user |
+| `postgres-pv.yaml` | PV (1 GiB, `hostPath` `/data/postgres`, `Retain`) and its PVC |
+| `postgres-deployment.yaml` | PostgreSQL 18, 1 replica, `Recreate` strategy, `pg_isready` readiness probe |
+| `postgres-service.yaml` | ClusterIP `postgres` |
+| `app-deployment.yaml` | 2 replicas of `arakeri10/commutewatch:2.0.0`, init container, readiness and liveness probes |
+| `app-service.yaml` | NodePort `30080` |
+
+Design choices:
+
+- Readiness on `/health` (checks the database), liveness on `/info` (does not): a database outage
+  takes the pods out of the service without restarting them.
+- The init container waits for PostgreSQL, because the application creates its tables at startup.
+- `Recreate` for PostgreSQL: two pods never write to the same volume.
+- Fixed image tag, published by the CD on each release.
+- The secrets are not committed: they are created with `kubectl`.
+
+```bash
+minikube start --driver=docker
+kubectl create secret generic commutewatch-secrets \
+  --from-literal=POSTGRES_PASSWORD=<letters and digits> \
+  --from-literal=PRIM_API_KEY=<your PRIM key>
+kubectl apply -f k8s/
+kubectl get pods,svc,pv,pvc
+curl http://$(minikube ip):30080/info
+
+kubectl delete -f k8s/                                      # clean up (data kept in /data/postgres until minikube delete)
 ```
 
 ## Helm
@@ -290,28 +398,33 @@ pods would write to the same volume.
 
 ## Screenshots
 
-### Application
+### 1. Application
 
 ![Swagger UI](image/swaggerui.png)
 ![Health check](image/health.png)
 ![Next passes](image/passes.png)
 ![History](image/history.png)
 
-### Tests and CI
+### 2. Tests and CI
 
 ![Tests and coverage](image/tests.png)
 ![CI run](image/CI.png)
 ![CI run, details](image/CIrunbis.png)
 
-### Docker Compose
-
-![docker compose ps](image/compose.png)
-
-### Vagrant and Ansible
+### 3. Vagrant and Ansible
 
 ![Vagrant provisioning](image/vagrant1.png)
 ![Vagrant provisioning, health checks](image/vagrant2.png)
 ![Inside the VM](image/vagrantssh.png)
+
+### 4. Docker Compose
+
+![docker compose ps](image/compose.png)
+
+### Kubernetes
+
+![kubectl get pods,svc,pv,pvc](image/k8s-resources.png)
+![Application on Minikube](image/k8s-info.png)
 
 ## Links
 
@@ -321,5 +434,7 @@ pods would write to the same volume.
 
 ## Authors
 
-- Aurélie Jolivet
-- Raphaël Perroy
+- Aurélie Jolivet ([@aureliejlvt](https://github.com/aureliejlvt))
+- Raphaël Perroy ([@arakeri10](https://github.com/arakeri10))
+
+ECE Ing4 CYB, group Gr01

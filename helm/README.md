@@ -24,7 +24,6 @@ helm version
 ```bash
 git clone https://github.com/arakeri10/DevopsWithSRE.git
 cd DevopsWithSRE
-git switch feat/helm
 ```
 
 ## 2. Démarrer le cluster

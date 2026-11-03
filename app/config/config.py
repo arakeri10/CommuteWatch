@@ -2,7 +2,7 @@ import os
 
 
 class Config:
-    _app_version: str = os.getenv("APP_VERSION", "1.0.0")
+    _app_version: str = os.getenv("APP_VERSION", "dev")
     _app_name: str = "CommuteWatch"
 
     _lines_by_mode: dict[str, dict[str, str]] = {
@@ -90,7 +90,7 @@ class Config:
         if not password.isascii() or not password.isalnum():
             raise ValueError("POSTGRES_PASSWORD must contain only letters and digits")
 
-        user = os.getenv("POSTGRES_USER", "commute")
+        user = os.getenv("POSTGRES_USER", "commutewatch")
         host = os.getenv("POSTGRES_HOST", "localhost")
         port = os.getenv("POSTGRES_PORT", "5432")
         db = os.getenv("POSTGRES_DB", "commutewatch")
