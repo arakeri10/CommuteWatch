@@ -275,3 +275,8 @@ def test_history_returns_503_when_database_is_down(monkeypatch):
 
     monkeypatch.setattr(main, "get_history", broken_history)
     assert client.get("/api/lines/A/history").status_code == 503
+
+def test_root_offers_every_line_in_the_selector():
+    response = client.get("/")
+    for line in Config().get_lines():
+        assert f'<option value="{line["id"]}">' in response.text
