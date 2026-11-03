@@ -5,39 +5,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ name }}</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
-        footer { margin-top: 3rem; color: #666; font-size: 0.9rem; }
+        :root {
+            --bg: #f5f7fa; --card: #ffffff; --text: #1f2933; --muted: #616e7c;
+            --accent: #0b6e99; --accent-hover: #095a7d; --border: #d9e2ec;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #11161c; --card: #1b232c; --text: #e4e7eb; --muted: #9aa5b1;
+                --accent: #3fa7d6; --accent-hover: #67bbe0; --border: #2c3a47;
+            }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+        main { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        h1 { margin: 0; font-size: 2rem; }
+        .version { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 600; }
+        .lead { color: var(--muted); }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin: 2rem 0; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+        .card label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        select, button { font: inherit; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+        select { flex: 1 1 8rem; background: var(--card); color: var(--text); }
+        button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+        button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        button.secondary { background: transparent; color: var(--accent); }
+        button.secondary:hover { background: var(--accent); color: #fff; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        nav a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); text-decoration: none; }
+        nav a:hover { border-color: var(--accent); }
+        footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
     </style>
 </head>
 <body>
-    <h1>{{ name }}</h1>
-    <p>Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around.</p>
+<main>
+    <header>
+        <h1>{{ name }}</h1>
+        <span class="version">v{{ version }}</span>
+    </header>
+    <p class="lead">Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around.</p>
 
-    <p>
-        <label for="line">Line</label>
-        <select id="line">
-            {% for mode, group in lines | groupby("mode") %}
-            <optgroup label="{{ mode | upper }}">
-                {% for line in group %}<option value="{{ line.id }}">{{ line.id }}</option>{% endfor %}
-            </optgroup>
-            {% endfor %}
-        </select>
-        <button type="button" onclick="openLine('passes?limit=10')">Next passes</button>
-        <button type="button" onclick="openLine('status')">Disruptions</button>
-    </p>
+    <section class="card">
+        <label for="line">Choose a line</label>
+        <div class="controls">
+            <select id="line">
+                {% for mode, group in lines | groupby("mode") %}
+                <optgroup label="{{ mode | upper }}">
+                    {% for line in group %}<option value="{{ line.id }}">{{ line.id }}</option>{% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+            <button type="button" onclick="openLine('passes?limit=10')">Next passes</button>
+            <button type="button" class="secondary" onclick="openLine('status')">Disruptions</button>
+        </div>
+    </section>
 
-    <ul>
-        <li><a href="/health">Health</a></li>
-        <li><a href="/info">Info</a></li>
-        <li><a href="/api/lines">Lines</a></li>
-        <li><a href="/docs">API docs</a></li>
-    </ul>
-    <footer>{{ name }} v{{ version }}</footer>
+    <nav>
+        <ul>
+            <li><a href="/health">Health</a></li>
+            <li><a href="/info">Info</a></li>
+            <li><a href="/api/lines">Lines</a></li>
+            <li><a href="/docs">API docs</a></li>
+        </ul>
+    </nav>
 
-    <script>
-        function openLine(page) {
-            location.href = "/api/lines/" + document.getElementById("line").value + "/" + page;
-        }
-    </script>
+    <footer>Live data from PRIM, Île-de-France Mobilités</footer>
+</main>
+
+<script>
+    function openLine(page) {
+        location.href = "/api/lines/" + document.getElementById("line").value + "/" + page;
+    }
+</script>
 </body>
 </html>
