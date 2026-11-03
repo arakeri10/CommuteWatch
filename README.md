@@ -30,7 +30,7 @@ Docker Compose, Kubernetes with a Helm chart, and infrastructure as code with Va
 | Part of the subject | Status | What was done |
 |---|---|---|
 | 1. Web application | Done | FastAPI application using live PRIM data, PostgreSQL storage, health check |
-| Tests | Done | 155 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
+| Tests | Done | 156 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
 | 2. CI/CD | Done | GitHub Actions: lint and tests against a real PostgreSQL service, then the image is built and pushed to Docker Hub |
 | 3. Vagrant + Ansible | Done | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check |
 | 4. Docker image | Done | `Dockerfile` + `.dockerignore`, image [`arakeri10/commutewatch`](https://hub.docker.com/r/arakeri10/commutewatch) on Docker Hub |
@@ -219,7 +219,7 @@ integration tests are skipped instead of failing, so a forgotten container goes 
    POSTGRES_DB=commutewatch_test pytest --cov
    ```
 
-   The result must show `155 passed` and no `skipped`.
+   The result must show `156 passed` and no `skipped`.
 
 ### Lint
 
