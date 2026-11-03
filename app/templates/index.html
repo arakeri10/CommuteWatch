@@ -12,14 +12,32 @@
 <body>
     <h1>{{ name }}</h1>
     <p>Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around.</p>
+
+    <p>
+        <label for="line">Line</label>
+        <select id="line">
+            {% for mode, group in lines | groupby("mode") %}
+            <optgroup label="{{ mode | upper }}">
+                {% for line in group %}<option value="{{ line.id }}">{{ line.id }}</option>{% endfor %}
+            </optgroup>
+            {% endfor %}
+        </select>
+        <button type="button" onclick="openLine('passes?limit=10')">Next passes</button>
+        <button type="button" onclick="openLine('status')">Disruptions</button>
+    </p>
+
     <ul>
         <li><a href="/health">Health</a></li>
         <li><a href="/info">Info</a></li>
         <li><a href="/api/lines">Lines</a></li>
-        <li><a href="/api/lines/A/passes?limit=10">RER A: next passes and delays</a></li>
-        <li><a href="/api/lines/A/status">RER A: disruptions</a></li>
         <li><a href="/docs">API docs</a></li>
     </ul>
     <footer>{{ name }} v{{ version }}</footer>
+
+    <script>
+        function openLine(page) {
+            location.href = "/api/lines/" + document.getElementById("line").value + "/" + page;
+        }
+    </script>
 </body>
 </html>

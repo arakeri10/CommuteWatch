@@ -21,7 +21,9 @@ app = FastAPI(title="CommuteWatch", lifespan=lifespan)
 
 @app.get("/", response_class=HTMLResponse)
 def root(request: Request):
-    return templates.TemplateResponse(request, "index.html", config.get_information())
+    return templates.TemplateResponse(
+        request, "index.html", {**config.get_information(), "lines": config.get_lines()}
+    )
 
 
 @app.get("/health")
