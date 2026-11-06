@@ -27,18 +27,18 @@ Docker Compose, Kubernetes with a Helm chart, and infrastructure as code with Va
 
 ## Work performed
 
-| Part of the subject | Status | What was done |
-|---|---|---|
-| 1. Web application | Done | FastAPI application using live PRIM data, PostgreSQL storage, health check |
-| Tests | Done | 156 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage) |
-| 2. CI/CD | Done | GitHub Actions: lint and tests against a real PostgreSQL service, then the image is built and pushed to Docker Hub |
-| 3. Vagrant + Ansible | Done | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check |
-| 4. Docker image | Done | `Dockerfile` + `.dockerignore`, image [`arakeri10/commutewatch`](https://hub.docker.com/r/arakeri10/commutewatch) on Docker Hub |
-| 5. Docker Compose | Done | App + PostgreSQL with health check and persistent volume |
-| 6. Kubernetes | Done | Minikube: deployments, services, persistent volume and claim, ConfigMap, Secret, probes |
-| 7. Istio (bonus) | To do | |
-| 8. Monitoring (bonus) | To do | |
-| Helm (bonus) | Done | Chart deploying the app and PostgreSQL, configurable with `values.yaml`, secrets given at install time |
+| Part of the subject   | Status | What was done                                                                                                                   |
+|-----------------------|--------|---------------------------------------------------------------------------------------------------------------------------------|
+| 1. Web application    | Done   | FastAPI application using live PRIM data, PostgreSQL storage, health check                                                      |
+| Tests                 | Done   | 157 tests: unit, API, configuration, resilience and PostgreSQL integration (98 % coverage)                                      |
+| 2. CI/CD              | Done   | GitHub Actions: lint and tests against a real PostgreSQL service, then the image is built and pushed to Docker Hub              |
+| 3. Vagrant + Ansible  | Done   | Ubuntu 24.04 VM provisioned with Python, PostgreSQL, the app (systemd) and a health check                                       |
+| 4. Docker image       | Done   | `Dockerfile` + `.dockerignore`, image [`arakeri10/commutewatch`](https://hub.docker.com/r/arakeri10/commutewatch) on Docker Hub |
+| 5. Docker Compose     | Done   | App + PostgreSQL with health check and persistent volume                                                                        |
+| 6. Kubernetes         | Done   | Minikube: deployments, services, persistent volume and claim, ConfigMap, Secret, probes                                         |
+| 7. Istio (bonus)      | To do  |                                                                                                                                 |
+| 8. Monitoring (bonus) | To do  |                                                                                                                                 |
+| Helm (bonus)          | Done   | Chart deploying the app and PostgreSQL, configurable with `values.yaml`, secrets given at install time                          |
 
 ### Application features
 
@@ -104,14 +104,14 @@ Prerequisites:
    cp .env.example .env
    ```
 
-   | Variable | Description | Default |
-   |---|---|---|
-   | `PRIM_API_KEY` | PRIM API key | required |
-   | `POSTGRES_USER` | Database user | `commutewatch` |
-   | `POSTGRES_PASSWORD` | Database password (letters and digits only) | required |
-   | `POSTGRES_DB` | Database name | `commutewatch` |
-   | `POSTGRES_HOST` | Database host | `localhost` |
-   | `POSTGRES_PORT` | Database port | `5432` |
+   | Variable            | Description                                 | Default        |
+   |---------------------|---------------------------------------------|----------------|
+   | `PRIM_API_KEY`      | PRIM API key                                | required       |
+   | `POSTGRES_USER`     | Database user                               | `commutewatch` |
+   | `POSTGRES_PASSWORD` | Database password (letters and digits only) | required       |
+   | `POSTGRES_DB`       | Database name                               | `commutewatch` |
+   | `POSTGRES_HOST`     | Database host                               | `localhost`    |
+   | `POSTGRES_PORT`     | Database port                               | `5432`         |
 
    > If PostgreSQL is already installed on your machine, port `5432` is taken: set
    > `POSTGRES_PORT=5433` in `.env` and use `"5433:5432"` in `docker-compose.yml`.
@@ -137,18 +137,18 @@ curl "http://localhost:8000/api/lines/A/history?days=7"
 
 ## API
 
-| Endpoint | Description |
-|---|---|
-| `GET /` | Home page |
-| `GET /docs` | Interactive API documentation (Swagger UI) |
-| `GET /health` | Application and database health (does not call PRIM) |
-| `GET /info` | Application name and version |
-| `GET /api/lines?mode=` | Known lines, optionally filtered by mode (`rer`, `transilien`, `tram`, `metro`) |
-| `GET /api/lines/{id}` | One line, e.g. `/api/lines/A` |
-| `GET /api/lines/{id}/stops` | Stations of a line |
-| `GET /api/lines/{id}/passes?stop=&limit=` | Next passes with the computed delay and a summary |
-| `GET /api/lines/{id}/status` | Disruptions and planned works |
-| `GET /api/lines/{id}/history?days=&stop=` | Reliability over the last `days` days (1 to 90) |
+| Endpoint                                  | Description                                                                     |
+|-------------------------------------------|---------------------------------------------------------------------------------|
+| `GET /`                                   | Home page                                                                       |
+| `GET /docs`                               | Interactive API documentation (Swagger UI)                                      |
+| `GET /health`                             | Application and database health (does not call PRIM)                            |
+| `GET /info`                               | Application name and version                                                    |
+| `GET /api/lines?mode=`                    | Known lines, optionally filtered by mode (`rer`, `transilien`, `tram`, `metro`) |
+| `GET /api/lines/{id}`                     | One line, e.g. `/api/lines/A`                                                   |
+| `GET /api/lines/{id}/stops`               | Stations of a line                                                              |
+| `GET /api/lines/{id}/passes?stop=&limit=` | Next passes with the computed delay and a summary                               |
+| `GET /api/lines/{id}/status`              | Disruptions and planned works                                                   |
+| `GET /api/lines/{id}/history?days=&stop=` | Reliability over the last `days` days (1 to 90)                                 |
 
 A pass returned by `/passes`:
 
@@ -164,11 +164,11 @@ A pass returned by `/passes`:
 }
 ```
 
-| Code | Meaning |
-|---|---|
-| `404` | Unknown line, or unknown stop on this line |
-| `422` | Invalid parameter (e.g. `limit=0`, `days=100`) |
-| `502` | PRIM is unreachable |
+| Code  | Meaning                                                                    |
+|-------|----------------------------------------------------------------------------|
+| `404` | Unknown line, or unknown stop on this line                                 |
+| `422` | Invalid parameter (e.g. `limit=0`, `days=100`)                             |
+| `502` | PRIM is unreachable                                                        |
 | `503` | `PRIM_API_KEY` is not set, or the database is down (`/health`, `/history`) |
 
 ## Testing
@@ -176,13 +176,13 @@ A pass returned by `/passes`:
 The tests are split into five levels. Only the integration tests need a real PostgreSQL
 database: the other levels mock PRIM and the database.
 
-| Level | What is tested |
-|---|---|
-| Unit | Delay computation, PRIM data parsing (with recorded PRIM responses), station names, PRIM client errors |
-| Configuration | Environment variables, missing or invalid passwords |
-| API | Every endpoint, status codes and validation (PRIM and the database are mocked) |
-| Resilience | Database down, PRIM down, missing API key |
-| Integration | Real PostgreSQL: storage without duplicates, reliability statistics |
+| Level         | What is tested                                                                                         |
+|---------------|--------------------------------------------------------------------------------------------------------|
+| Unit          | Delay computation, PRIM data parsing (with recorded PRIM responses), station names, PRIM client errors |
+| Configuration | Environment variables, missing or invalid passwords                                                    |
+| API           | Every endpoint, status codes and validation (PRIM and the database are mocked)                         |
+| Resilience    | Database down, PRIM down, missing API key                                                              |
+| Integration   | Real PostgreSQL: storage without duplicates, reliability statistics                                    |
 
 ### Without a database
 
@@ -219,7 +219,7 @@ integration tests are skipped instead of failing, so a forgotten container goes 
    POSTGRES_DB=commutewatch_test pytest --cov
    ```
 
-   The result must show `156 passed` and no `skipped`.
+   The result must show `157 passed` and no `skipped`.
 
 ### Lint
 
@@ -254,10 +254,10 @@ flowchart TD
 - **`deliver`** runs only when `test` passes, after a merge on `master` or a release tag. It pushes
   the image to [Docker Hub](https://hub.docker.com/r/arakeri10/commutewatch):
 
-  | Event | Image tags | Version shown by `/info` |
-  |---|---|---|
-  | Merge on `master` | `latest`, `sha-<commit>` | `latest` |
-  | Release `vX.Y.Z` | `X.Y.Z`, `latest`, `sha-<commit>` | `X.Y.Z` |
+  | Event             | Image tags                        | Version shown by `/info` |
+  |-------------------|-----------------------------------|--------------------------|
+  | Merge on `master` | `latest`, `sha-<commit>`          | `latest`                 |
+  | Release `vX.Y.Z`  | `X.Y.Z`, `latest`, `sha-<commit>` | `X.Y.Z`                  |
 
   The version is set once, by the git tag, and passed to the image build (`--build-arg APP_VERSION`).
   The Docker Hub credentials are GitHub secrets (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`).
@@ -322,14 +322,14 @@ docker compose down
 
 The [k8s/](k8s/) manifests deploy the application and PostgreSQL on Minikube:
 
-| File | Content |
-|---|---|
-| `configmap.yaml` | Database host, port, name and user |
-| `postgres-pv.yaml` | PV (1 GiB, `hostPath` `/data/postgres`, `Retain`) and its PVC |
-| `postgres-deployment.yaml` | PostgreSQL 18, 1 replica, `Recreate` strategy, `pg_isready` readiness probe |
-| `postgres-service.yaml` | ClusterIP `postgres` |
-| `app-deployment.yaml` | 2 replicas of `arakeri10/commutewatch:2.0.0`, init container, readiness and liveness probes |
-| `app-service.yaml` | NodePort `30080` |
+| File                       | Content                                                                                     |
+|----------------------------|---------------------------------------------------------------------------------------------|
+| `configmap.yaml`           | Database host, port, name and user                                                          |
+| `postgres-pv.yaml`         | PV (1 GiB, `hostPath` `/data/postgres`, `Retain`) and its PVC                               |
+| `postgres-deployment.yaml` | PostgreSQL 18, 1 replica, `Recreate` strategy, `pg_isready` readiness probe                 |
+| `postgres-service.yaml`    | ClusterIP `postgres`                                                                        |
+| `app-deployment.yaml`      | 2 replicas of `arakeri10/commutewatch:2.0.0`, init container, readiness and liveness probes |
+| `app-service.yaml`         | NodePort `30080`                                                                            |
 
 Design choices:
 
@@ -369,7 +369,7 @@ kubectl get pods                                # 2 commutewatch pods and 1 post
 minikube service commutewatch --url             # URL of the application
 ```
 
-The secrets are given at install time and never committed; the install fails if
+The secrets are given at install time and never committed; the installation fails if
 `secrets.postgresPassword` is missing.
 
 ```bash
@@ -381,16 +381,16 @@ helm uninstall cw                                                      # delete 
 
 Main values ([values.yaml](helm/commutewatch/values.yaml)):
 
-| Value | Default | Role |
-|---|---|---|
-| `app.image.repository` | `arakeri10/commutewatch` | Docker image of the application |
-| `app.image.tag` | `appVersion` of `Chart.yaml` | Image version (must exist on Docker Hub) |
-| `app.replicas` | `2` | Number of application pods |
-| `app.nodePort` | `30080` | Port to reach the application from outside the cluster |
-| `postgres.database`, `postgres.user` | `commutewatch` | Database name and user |
-| `postgres.storage` | `1Gi` | Size of the database volume |
-| `secrets.primApiKey` | empty | PRIM API key |
-| `secrets.postgresPassword` | empty (required) | Database password |
+| Value                                | Default                      | Role                                                   |
+|--------------------------------------|------------------------------|--------------------------------------------------------|
+| `app.image.repository`               | `arakeri10/commutewatch`     | Docker image of the application                        |
+| `app.image.tag`                      | `appVersion` of `Chart.yaml` | Image version (must exist on Docker Hub)               |
+| `app.replicas`                       | `2`                          | Number of application pods                             |
+| `app.nodePort`                       | `30080`                      | Port to reach the application from outside the cluster |
+| `postgres.database`, `postgres.user` | `commutewatch`               | Database name and user                                 |
+| `postgres.storage`                   | `1Gi`                        | Size of the database volume                            |
+| `secrets.primApiKey`                 | empty                        | PRIM API key                                           |
+| `secrets.postgresPassword`           | empty (required)             | Database password                                      |
 
 The container port, the health check paths and the PostgreSQL service stay fixed: they must
 match the application and each other. PostgreSQL always runs as a single pod, because several
@@ -405,11 +405,11 @@ pods would write to the same volume.
 ![Next passes](image/passes.png)
 ![History](image/history.png)
 
-### 2. Tests and CI
+### 2. Tests and CI/CD
 
 ![Tests and coverage](image/tests.png)
 ![CI run](image/CI.png)
-![CI run, details](image/CIrunbis.png)
+![CI/CD run, details](image/CICD.png)
 
 ### 3. Vagrant and Ansible
 
@@ -421,7 +421,11 @@ pods would write to the same volume.
 
 ![docker compose ps](image/compose.png)
 
-### Kubernetes
+### 5. Docker Hub
+
+![Docker Hub tags: latest and sha-1c84b2f share the same digest](image/dockerhub.png)
+
+### 6. Kubernetes
 
 ![kubectl get pods,svc,pv,pvc](image/k8s-resources.png)
 ![Application on Minikube](image/k8s-info.png)

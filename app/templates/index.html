@@ -5,21 +5,271 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ name }}</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
-        footer { margin-top: 3rem; color: #666; font-size: 0.9rem; }
+        :root {
+            --bg: #f5f7fa; --card: #ffffff; --text: #1f2933; --muted: #616e7c;
+            --accent: #0b6e99; --accent-hover: #095a7d; --border: #d9e2ec;
+            --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23616e7c' stroke-width='2'/%3E%3C/svg%3E");
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #11161c; --card: #1b232c; --text: #e4e7eb; --muted: #9aa5b1;
+                --accent: #3fa7d6; --accent-hover: #67bbe0; --border: #2c3a47;
+                --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa5b1' stroke-width='2'/%3E%3C/svg%3E");
+            }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+        main { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+        header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+        h1 { margin: 0; font-size: 2rem; }
+        .version { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 600; }
+        .lead { color: var(--muted); }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin: 2rem 0; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+        .card label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+        .actions button { flex: 1 1 auto; white-space: nowrap; }
+        select, button { font: inherit; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+        select {
+            flex: 1 1 10rem; appearance: none; cursor: pointer; font-weight: 600; font-size: 1.05rem;
+            color: var(--text); border: 2px solid var(--accent); padding-right: 2.5rem;
+            background: color-mix(in srgb, var(--accent) 8%, var(--card)) var(--chevron) no-repeat right 0.9rem center;
+        }
+        select:hover { background-color: color-mix(in srgb, var(--accent) 15%, var(--card)); }
+        select:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 1px; }
+        optgroup { font-weight: 700; color: var(--muted); }
+        option { font-weight: 400; color: var(--text); }
+        [hidden] { display: none !important; }
+        [data-mode="metro"] { --mode: #3b82f6; }
+        [data-mode="rer"] { --mode: #ef4444; }
+        [data-mode="tram"] { --mode: #10b981; }
+        [data-mode="transilien"] { --mode: #a855f7; }
+        .dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; flex: none; background: var(--mode, var(--muted)); }
+        .picker { position: relative; flex: 1 1 12rem; }
+        .picker-button {
+            width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left;
+            font-size: 1.05rem; color: var(--text); border: 2px solid var(--accent); padding-right: 2.5rem;
+            background: color-mix(in srgb, var(--accent) 8%, var(--card)) var(--chevron) no-repeat right 0.9rem center;
+        }
+        .picker-button:hover, .picker-button[aria-expanded="true"] {
+            border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 15%, var(--card));
+        }
+        .picker-panel {
+            position: absolute; z-index: 10; top: calc(100% + 0.4rem); left: 0; right: 0; padding: 0.5rem;
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        }
+        .picker-filter {
+            width: 100%; margin-bottom: 0.5rem; padding: 0.5rem 0.75rem; font: inherit; color: var(--text);
+            background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .picker-filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+        .picker-list { list-style: none; margin: 0; padding: 0; max-height: 18rem; overflow-y: auto; }
+        .picker-group {
+            padding: 0.6rem 0.6rem 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: var(--muted);
+        }
+        .picker-option { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 8px; cursor: pointer; }
+        .picker-option.active { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+        .picker-option[aria-selected="true"] { font-weight: 700; color: var(--accent); }
+        .picker-empty { padding: 0.6rem; color: var(--muted); }
+        button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+        button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        button.secondary { background: transparent; color: var(--accent); }
+        button.secondary:hover { background: var(--accent); color: #fff; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        nav a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); text-decoration: none; }
+        nav a:hover { border-color: var(--accent); }
+        footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
     </style>
 </head>
 <body>
-    <h1>{{ name }}</h1>
-    <p>Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around.</p>
-    <ul>
-        <li><a href="/health">Health</a></li>
-        <li><a href="/info">Info</a></li>
-        <li><a href="/api/lines">Lines</a></li>
-        <li><a href="/api/lines/A/passes?limit=10">RER A: next passes and delays</a></li>
-        <li><a href="/api/lines/A/status">RER A: disruptions</a></li>
-        <li><a href="/docs">API docs</a></li>
-    </ul>
-    <footer>{{ name }} v{{ version }}</footer>
+<main>
+    <header>
+        <h1>{{ name }}</h1>
+        <span class="version">v{{ version }}</span>
+    </header>
+    <p class="lead">Real-time delays and disruptions for metro, RER, train, bus and tram in Paris and around.</p>
+
+    <section class="card">
+        <label for="line">Choose a line</label>
+        <div class="controls">
+            {% set mode_names = {"rer": "RER", "transilien": "Transilien", "tram": "Tram", "metro": "Metro"} %}
+            <select id="line">
+                {% for mode, group in lines | groupby("mode") %}
+                <optgroup label="{{ mode_names[mode] }}" data-mode="{{ mode }}">
+                    {% for line in group %}<option value="{{ line.id }}">{{ mode_names[mode] }} {{ line.id }}</option>{% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="actions">
+            <button type="button" onclick="openLine('passes?limit=10')">Next passes</button>
+            <button type="button" class="secondary" onclick="openLine('status')">Disruptions</button>
+            <button type="button" class="secondary" onclick="openLine('history?days=7')">History</button>
+            <button type="button" class="secondary" onclick="openLine('stops')">Stops</button>
+            <button type="button" class="secondary" onclick="openLine('')">Details</button>
+        </div>
+    </section>
+
+    <nav>
+        <ul>
+            <li><a href="/health">Health</a></li>
+            <li><a href="/info">Info</a></li>
+            <li><a href="/api/lines">Lines</a></li>
+            <li><a href="/docs">API docs</a></li>
+        </ul>
+    </nav>
+
+    <footer>Live data from PRIM, Île-de-France Mobilités</footer>
+</main>
+
+<script>
+    function openLine(page) {
+        const line = "/api/lines/" + document.getElementById("line").value;
+        location.href = page ? line + "/" + page : line;
+    }
+
+    // Replaces the native <select> with a styled, filterable list. The <select> stays the source of
+    // truth (openLine reads it) and remains the fallback when JavaScript is disabled.
+    (function () {
+        const select = document.getElementById("line");
+        const picker = document.createElement("div");
+        picker.className = "picker";
+        picker.innerHTML = `
+            <button type="button" class="picker-button" id="line-picker" aria-haspopup="listbox" aria-expanded="false"></button>
+            <div class="picker-panel" hidden>
+                <input class="picker-filter" type="search" placeholder="Filter lines…" aria-label="Filter lines" autocomplete="off">
+                <ul class="picker-list" role="listbox" aria-label="Lines"></ul>
+            </div>`;
+        select.before(picker);
+        select.hidden = true;
+        document.querySelector('label[for="line"]').htmlFor = "line-picker";
+
+        const trigger = picker.querySelector(".picker-button");
+        const panel = picker.querySelector(".picker-panel");
+        const filter = picker.querySelector(".picker-filter");
+        const list = picker.querySelector(".picker-list");
+        const empty = document.createElement("li");
+        empty.className = "picker-empty";
+        empty.textContent = "No line matches";
+
+        function dot(mode) {
+            const span = document.createElement("span");
+            span.className = "dot";
+            span.dataset.mode = mode;
+            return span;
+        }
+
+        for (const group of select.querySelectorAll("optgroup")) {
+            const header = document.createElement("li");
+            header.className = "picker-group";
+            header.dataset.mode = group.dataset.mode;
+            header.textContent = group.label;
+            list.append(header);
+            for (const option of group.querySelectorAll("option")) {
+                const item = document.createElement("li");
+                item.className = "picker-option";
+                item.setAttribute("role", "option");
+                item.dataset.value = option.value;
+                item.dataset.mode = group.dataset.mode;
+                item.append(dot(group.dataset.mode), option.textContent);
+                list.append(item);
+            }
+        }
+        list.append(empty);
+
+        const options = () => [...list.querySelectorAll(".picker-option:not([hidden])")];
+
+        function showSelection() {
+            const option = select.selectedOptions[0];
+            trigger.replaceChildren(dot(option.parentElement.dataset.mode), option.textContent);
+            for (const item of list.querySelectorAll(".picker-option")) {
+                item.setAttribute("aria-selected", item.dataset.value === select.value);
+            }
+        }
+
+        function setActive(item) {
+            list.querySelector(".active")?.classList.remove("active");
+            if (item) {
+                item.classList.add("active");
+                item.scrollIntoView({ block: "nearest" });
+            }
+        }
+
+        function applyFilter() {
+            const query = filter.value.trim().toLowerCase();
+            for (const item of list.querySelectorAll(".picker-option")) {
+                item.hidden = !item.textContent.toLowerCase().includes(query);
+            }
+            for (const header of list.querySelectorAll(".picker-group")) {
+                header.hidden = !list.querySelector(`.picker-option[data-mode="${header.dataset.mode}"]:not([hidden])`);
+            }
+            empty.hidden = options().length > 0;
+            list.scrollTop = 0;
+            setActive(options()[0]);
+        }
+
+        function open() {
+            panel.hidden = false;
+            trigger.setAttribute("aria-expanded", "true");
+            filter.value = "";
+            applyFilter();
+            setActive(list.querySelector('[aria-selected="true"]'));
+            filter.focus();
+        }
+
+        function close(focusTrigger) {
+            panel.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+            if (focusTrigger) trigger.focus();
+        }
+
+        function choose(item) {
+            select.value = item.dataset.value;
+            showSelection();
+            close(true);
+        }
+
+        trigger.addEventListener("click", () => (panel.hidden ? open() : close(true)));
+        trigger.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                open();
+            }
+        });
+        filter.addEventListener("input", applyFilter);
+        filter.addEventListener("keydown", (event) => {
+            const visible = options();
+            const index = visible.indexOf(list.querySelector(".active"));
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                setActive(visible[Math.min(Math.max(index + step, 0), visible.length - 1)]);
+            } else if (event.key === "Enter") {
+                event.preventDefault();
+                if (visible[index]) choose(visible[index]);
+            } else if (event.key === "Escape") {
+                close(true);
+            } else if (event.key === "Tab") {
+                close(false);
+            }
+        });
+        list.addEventListener("mousemove", (event) => {
+            const item = event.target.closest(".picker-option");
+            if (item && !item.classList.contains("active")) setActive(item);
+        });
+        list.addEventListener("click", (event) => {
+            const item = event.target.closest(".picker-option");
+            if (item) choose(item);
+        });
+        document.addEventListener("click", (event) => {
+            if (!picker.contains(event.target)) close(false);
+        });
+
+        select.value = "A";
+        showSelection();
+    })();
+</script>
 </body>
 </html>
