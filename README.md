@@ -439,4 +439,4 @@ pods would write to the same volume.
 ## Authors
 
 - [@aureliejlvt](https://github.com/aureliejlvt)
-- ([@Arakeri10](https://github.com/arakeri10))
+- [@Arakeri10](https://github.com/arakeri10)

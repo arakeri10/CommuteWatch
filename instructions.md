@@ -3,8 +3,8 @@
 ## Deadline
 
 <!-- Place the date here. -->
-- Ing4 CYB Gr01 (fr): 30/11/2026 at 11:59:59 PM.
-- Ing4 CYB Gr02 (fr): 11/12/2026 at 11:59:59 PM.
+- Group 1 (fr): 30/11/2026 at 11:59:59 PM.
+- Group 2 (fr): 11/12/2026 at 11:59:59 PM.
 
 ## Opportunities
 
