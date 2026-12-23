@@ -438,7 +438,5 @@ pods would write to the same volume.
 
 ## Authors
 
-- Aurélie Jolivet ([@aureliejlvt](https://github.com/aureliejlvt))
-- Raphaël Perroy ([@arakeri10](https://github.com/arakeri10))
-
-ECE Ing4 CYB, group Gr01
+- [@aureliejlvt](https://github.com/aureliejlvt)
+- ([@Arakeri10](https://github.com/arakeri10))
